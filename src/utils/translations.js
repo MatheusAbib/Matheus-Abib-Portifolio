@@ -27,10 +27,10 @@ const translations = {
     header_cv: "CV",
 
     hero_title: "Bem-vindo!",
-    hero_prefix: "Olá! Eu sou",
+    hero_prefix: "Portfólio de",
     hero_name: "Matheus Abib",
     hero_available: "Disponível para projetos",
-    hero_tv_welcome: "Bem-vindo ao meu portfólio!",
+    hero_tv_welcome: "Seja bem-vindo!",
     hero_tv_restart: "Reiniciar animação",
 
     hero_tag_frontend: "Front-end",
@@ -40,7 +40,7 @@ const translations = {
 
     hero_role: "Desenvolvedor de software",
 
-    hero_desc_1: "Sou <strong>desenvolvedor de software</strong> com experiência na criação de aplicações <strong>front-end e back-end</strong>. Atuo no desenvolvimento de soluções para a administração pública, utilizando Angular, TypeScript e Spring Boot, além de desenvolver projetos independentes com foco em funcionalidade, desempenho e experiência do usuário.",
+    hero_desc_1: "<strong>Desenvolvedor de software</strong> com experiência na criação de aplicações <strong>front-end e back-end</strong>. Atuo no desenvolvimento de soluções para a administração pública, utilizando Angular, TypeScript e Spring Boot, além de desenvolver projetos independentes com foco em funcionalidade, desempenho e experiência do usuário.",
     hero_desc_2: "Sou graduado em <strong>Análise e Desenvolvimento de Sistemas</strong> pela Fatec de Mogi das Cruzes (2023–2026), onde construí minha base como desenvolvedor. Atualmente curso <strong>Engenharia de Software</strong> na Universidade de Mogi das Cruzes, aprofundando meus conhecimentos em arquitetura de software e desenvolvimento de sistemas.",
     hero_desc_3: "Tenho experiência com <strong>Scrum e Kanban</strong>, incluindo organização de sprints e acompanhamento de tarefas, além de <strong>levantamento de requisitos</strong>, documentação de regras de negócio, modelagem de processos com BPMN e controle de qualidade.",
     hero_desc_4: "Neste portfólio, <strong>desenvolvido em React</strong>, apresento meus projetos, experiências profissionais, conhecimentos técnicos e minha evolução como desenvolvedor.",

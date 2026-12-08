@@ -66,14 +66,7 @@
   bottom: 28px;
   left: 24px;
   width: 1px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    var(--accent-color) 12%,
-    var(--hairline) 50%,
-    var(--accent-color) 88%,
-    transparent
-  );
+  background: #f5f3ee63;
   opacity: 0.75;
 }
 
@@ -106,17 +99,12 @@
   height: 49px;
   border: 1px solid var(--hairline);
   border-radius: 50%;
-  background: #1c1c1a9c;
+  background: #1c1c1a8f;
   color: var(--fg-muted);
   font-family: var(--heading-font);
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: -0.02em;
-}
-
-.journey-item-active .journey-timeline-marker {
-  border-color: var(--accent-color);
-  color: var(--accent-color);
 }
 
 .journey-card {
