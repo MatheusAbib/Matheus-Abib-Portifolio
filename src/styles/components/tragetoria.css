@@ -106,7 +106,7 @@
   height: 49px;
   border: 1px solid var(--hairline);
   border-radius: 50%;
-  background: var(--background-color);
+  background: #1c1c1a9c;
   color: var(--fg-muted);
   font-family: var(--heading-font);
   font-size: 0.85rem;

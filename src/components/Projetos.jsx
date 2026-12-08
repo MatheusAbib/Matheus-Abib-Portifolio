@@ -82,20 +82,20 @@ const PROJECTS = [
     priority: 2
   },
 
-    {
-    id: 5,
-    title: 'Imperatore - Sistema de Gestão',
-    title_key: 'project_imperator',
-    description_key: 'project_imperator_desc',
-    category: 'Ferramenta',
-    filter: 'motion',
-    stack: 'fullstack',
-    image: '/assets/img/portfolio/imperatore.png',
-    github: 'https://github.com/MatheusAbib/Imperatore-Sistema-de-Gestao-saas',
-    tags: ['React', 'Node.js', 'Express', 'MySQL', 'JWT'],
-    priority: 0,
-    featured: true
-  },
+  //   {
+  //   id: 5,
+  //   title: 'Imperatore - Sistema de Gestão',
+  //   title_key: 'project_imperator',
+  //   description_key: 'project_imperator_desc',
+  //   category: 'Ferramenta',
+  //   filter: 'motion',
+  //   stack: 'fullstack',
+  //   image: '/assets/img/portfolio/imperatore.png',
+  //   github: 'https://github.com/MatheusAbib/Imperatore-Sistema-de-Gestao-saas',
+  //   tags: ['React', 'Node.js', 'Express', 'MySQL', 'JWT'],
+  //   priority: 0,
+  //   featured: true
+  // },
 
 
   {
@@ -199,20 +199,6 @@ const PROJECTS = [
     priority: 2
   },
 
-  // {
-  //   id: 13,
-  //   title: 'Calendario',
-  //   title_key: 'project_calendario',
-  //   description_key: 'project_calendario_desc',
-  //   category: 'Ferramenta',
-  //   filter: 'motion',
-  //   stack: 'frontend-only',
-  //   image: '/assets/img/portfolio/Calendario.png',
-  //   github: 'https://github.com/MatheusAbib/Calendario',
-  //   live: 'https://matheusabib.github.io/Calendario/',
-  //   tags: ['HTML', 'CSS', 'JavaScript'],
-  //   priority: 2
-  // },
   {
     id: 14,
     title: 'Figma & Power BI',
