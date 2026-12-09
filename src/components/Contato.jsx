@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import SectionLabel from '../services/SectionLabel';
+import Section from './shared/Section';
+import Panel from './shared/Panel';
 
 const initialFormData = {
   name: '',
@@ -38,22 +39,22 @@ const ContactForm = () => {
 
     switch (name) {
       case 'name':
-        return normalizedValue ? '' : 'Nome é obrigatório';
+        return normalizedValue ? '' : 'form_required_name';
 
       case 'email':
         if (!normalizedValue) {
-          return 'Email é obrigatório';
+          return 'form_required_email';
         }
 
         return emailRegex.test(normalizedValue)
           ? ''
-          : 'Email inválido';
+          : 'form_invalid_email';
 
       case 'subject':
-        return normalizedValue ? '' : 'Assunto é obrigatório';
+        return normalizedValue ? '' : 'form_required_subject';
 
       case 'message':
-        return normalizedValue ? '' : 'Mensagem é obrigatória';
+        return normalizedValue ? '' : 'form_required_message';
 
       default:
         return '';
@@ -151,7 +152,7 @@ const ContactForm = () => {
     }
 
     if (!validateForm()) {
-      setResponseMessage('Por favor, corrija os erros no formulário.');
+      setResponseMessage('form_invalid');
       setResponseType('error');
       return;
     }
@@ -175,13 +176,13 @@ const ContactForm = () => {
         throw new Error('Erro ao enviar formulário');
       }
 
-      setResponseMessage('Mensagem enviada com sucesso! Obrigado.');
+      setResponseMessage('form_success');
       setResponseType('success');
       setFormData({ ...initialFormData });
       setFieldErrors({ ...initialFieldErrors });
     } catch (error) {
       setResponseMessage(
-        'Ocorreu um erro ao enviar sua mensagem. Tente novamente ou entre em contato diretamente.'
+        'form_error'
       );
       setResponseType('error');
     } finally {
@@ -221,7 +222,7 @@ const ContactForm = () => {
       icon: 'bi bi-whatsapp',
       label: 'WhatsApp',
       value: '(11) 97507-2008',
-      href: 'https://wa.me/11975072008'
+      href: 'https://wa.me/5511975072008'
     },
     {
       id: 'email',
@@ -281,9 +282,9 @@ const ContactForm = () => {
         <button
           key={contact.id}
           type="button"
-          className="contact-link"
+          className={`contact-link contact-link-${contact.id}`}
           onClick={contact.action}
-          aria-label="Copiar endereço de email"
+          aria-label={t('contact_copy_email')}
         >
           {content}
         </button>
@@ -296,7 +297,7 @@ const ContactForm = () => {
         href={contact.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="contact-link"
+        className={`contact-link contact-link-${contact.id}`}
       >
         {content}
       </a>
@@ -319,219 +320,78 @@ const ContactForm = () => {
           aria-hidden="true"
         ></i>
 
-        {fieldErrors[field]}
+        {t(fieldErrors[field])}
       </span>
     );
   };
 
-  return (
-    <section
-      id="form-section"
-      className="contact-section section" data-aos="fade-up"
+  const overlay = showNotification && (
+    <div
+      className="email-notification show"
+      role="status"
+      aria-live="polite"
     >
-      <div className="container">
-        <SectionLabel sectionId="form-section" />
+      <i
+        className="bi bi-check-circle-fill"
+        aria-hidden="true"
+      ></i>
 
-        <div className="section-title" data-aos="fade-up">
-          <h2 data-translate="contact_form_title">
-            {t('contact_form_title')}
-          </h2>
-        </div>
+      <span data-translate="email_copied">
+        {t('email_copied')}
+      </span>
+    </div>
+  );
 
-        <div
-          className="contact-wrapper"
-          data-aos-delay="100"
-        >
-          <aside className="contact-info">
-            <div className="contact-info-header">
-              <div className="contact-info-icon">
-                <i
-                  className="bi bi-chat-dots"
-                  aria-hidden="true"
-                ></i>
-              </div>
+  return (
+    <Section
+      id="form-section"
+      className="contact-section"
+      titleKey="contact_section_title"
+      afterContent={overlay}
+    >
+      <Panel title={t('contact_panel_title')} className="contact-panel">
+      <div
+        className="contact-wrapper"
+        data-aos-delay="100"
+      >
+        <aside className="contact-info">
+          <h4 className="contact-column-title">{t('contact_info_title')}</h4>
 
-              <h3 data-translate="contact_info_title">
-                {t('contact_info_title')}
-              </h3>
+          <div className="contact-info-links">
+            {contactLinks.map(renderContactLink)}
+          </div>
+        </aside>
 
-              <p data-translate="contact_info_text">
-                {t('contact_info_text')}
-              </p>
-            </div>
+        <div className="contact-form-container">
+          <h4 className="contact-column-title">{t('contact_form_title')}</h4>
+          <form
+            id="emailForm"
+            className="contact-form"
+            name="contact"
+            method="POST"
+            onSubmit={handleSubmit}
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            noValidate
+          >
+            <input
+              type="hidden"
+              name="form-name"
+              value="contact"
+            />
 
-            <div className="contact-info-links">
-              {contactLinks.map(renderContactLink)}
-            </div>
-          </aside>
+            <p className="d-none">
+              <label>
+                Não preencha este campo se for humano:
+                <input name="bot-field" />
+              </label>
+            </p>
 
-          <div className="contact-form-container">
-            <form
-              id="emailForm"
-              className="contact-form"
-              name="contact"
-              method="POST"
-              onSubmit={handleSubmit}
-              data-netlify="true"
-              netlify-honeypot="bot-field"
-              noValidate
-            >
-              <input
-                type="hidden"
-                name="form-name"
-                value="contact"
-              />
-
-              <p className="d-none">
-                <label>
-                  Não preencha este campo se for humano:
-                  <input name="bot-field" />
-                </label>
-              </p>
-
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="name">
-                    <span data-translate="form_name">
-                      {t('form_name')}
-                    </span>
-
-                    <span className="required">*</span>
-                  </label>
-
-                  <div className="input-wrapper">
-                    <i
-                      className="input-icon bi bi-person"
-                      aria-hidden="true"
-                    ></i>
-
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      className={`form-input ${fieldErrors.name ? 'error' : ''}`}
-                      value={formData.name}
-                      onChange={handleChange}
-                      onBlur={handleBlur}
-                      placeholder={t('form_placeholder_name')}
-                      autoComplete="name"
-                      aria-invalid={Boolean(fieldErrors.name)}
-                      aria-describedby={
-                        fieldErrors.name ? 'name-error' : undefined
-                      }
-                      required
-                    />
-                  </div>
-
-                  {renderFieldError('name')}
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="email">
-                    <span data-translate="form_email">
-                      {t('form_email')}
-                    </span>
-
-                    <span className="required">*</span>
-                  </label>
-
-                  <div className="input-wrapper">
-                    <i
-                      className="input-icon bi bi-envelope"
-                      aria-hidden="true"
-                    ></i>
-
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      className={`form-input ${fieldErrors.email ? 'error' : ''}`}
-                      value={formData.email}
-                      onChange={handleChange}
-                      onBlur={handleBlur}
-                      placeholder={t('form_placeholder_email')}
-                      autoComplete="email"
-                      aria-invalid={Boolean(fieldErrors.email)}
-                      aria-describedby={
-                        fieldErrors.email ? 'email-error' : undefined
-                      }
-                      required
-                    />
-                  </div>
-
-                  {renderFieldError('email')}
-                </div>
-              </div>
-
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="subject">
-                    <span data-translate="form_subject">
-                      {t('form_subject')}
-                    </span>
-
-                    <span className="required">*</span>
-                  </label>
-
-                  <div className="input-wrapper">
-                    <i
-                      className="input-icon bi bi-tag"
-                      aria-hidden="true"
-                    ></i>
-
-                    <input
-                      type="text"
-                      id="subject"
-                      name="subject"
-                      className={`form-input ${fieldErrors.subject ? 'error' : ''}`}
-                      value={formData.subject}
-                      onChange={handleChange}
-                      onBlur={handleBlur}
-                      placeholder={t('form_placeholder_subject')}
-                      aria-invalid={Boolean(fieldErrors.subject)}
-                      aria-describedby={
-                        fieldErrors.subject ? 'subject-error' : undefined
-                      }
-                      required
-                    />
-                  </div>
-
-                  {renderFieldError('subject')}
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="phone">
-                    <span data-translate="form_phone">
-                      {t('form_phone')}
-                    </span>
-                  </label>
-
-                  <div className="input-wrapper">
-                    <i
-                      className="input-icon bi bi-telephone"
-                      aria-hidden="true"
-                    ></i>
-
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      className="form-input"
-                      value={formData.phone}
-                      onChange={handlePhoneInput}
-                      placeholder={t('form_placeholder_phone')}
-                      autoComplete="tel"
-                      inputMode="tel"
-                      maxLength={15}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="form-group full-width">
-                <label htmlFor="message">
-                  <span data-translate="form_message">
-                    {t('form_message')}
+            <div className="form-row">
+              <div className="form-group">
+                <label htmlFor="name">
+                  <span data-translate="form_name">
+                    {t('form_name')}
                   </span>
 
                   <span className="required">*</span>
@@ -539,104 +399,225 @@ const ContactForm = () => {
 
                 <div className="input-wrapper">
                   <i
-                    className="input-icon bi bi-chat-left-text"
+                    className="input-icon bi bi-person"
                     aria-hidden="true"
                   ></i>
 
-                  <textarea
-                    id="message"
-                    name="message"
-                    className={`form-input ${fieldErrors.message ? 'error' : ''}`}
-                    rows={5}
-                    value={formData.message}
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    className={`form-input ${fieldErrors.name ? 'error' : ''}`}
+                    value={formData.name}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    placeholder={t('form_placeholder_message')}
-                    aria-invalid={Boolean(fieldErrors.message)}
+                    placeholder={t('form_placeholder_name')}
+                    autoComplete="name"
+                    aria-invalid={Boolean(fieldErrors.name)}
                     aria-describedby={
-                      fieldErrors.message ? 'message-error' : undefined
+                      fieldErrors.name ? 'name-error' : undefined
                     }
                     required
-                  ></textarea>
+                  />
                 </div>
 
-                {renderFieldError('message')}
+                {renderFieldError('name')}
               </div>
 
-              <button
-                type="submit"
-                className={`submit-btn ${isSubmitting ? 'loading' : ''}`}
-                disabled={isSubmitting || !isFormValid}
-              >
-                {isSubmitting ? (
-                  <>
-                    <span
-                      className="spinner"
-                      aria-hidden="true"
-                    ></span>
-
-                    <span data-translate="form_loading">
-                      {t('form_loading')}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span data-translate="form_submit">
-                      {t('form_submit')}
-                    </span>
-
-                    <i
-                      className="bi bi-send"
-                      aria-hidden="true"
-                    ></i>
-                  </>
-                )}
-              </button>
-
-              {responseMessage && (
-                <div
-                  className={`form-response ${responseType}`}
-                  role={responseType === 'error' ? 'alert' : 'status'}
-                  aria-live={responseType === 'error' ? 'assertive' : 'polite'}
-                >
-                  <span className="form-response-icon">
-                    <i
-                      className={
-                        responseType === 'success'
-                          ? 'bi bi-check-circle'
-                          : 'bi bi-exclamation-circle'
-                      }
-                      aria-hidden="true"
-                    ></i>
+              <div className="form-group">
+                <label htmlFor="email">
+                  <span data-translate="form_email">
+                    {t('form_email')}
                   </span>
 
-                  <span className="form-response-text">
-                    {responseMessage}
-                  </span>
+                  <span className="required">*</span>
+                </label>
+
+                <div className="input-wrapper">
+                  <i
+                    className="input-icon bi bi-envelope"
+                    aria-hidden="true"
+                  ></i>
+
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    className={`form-input ${fieldErrors.email ? 'error' : ''}`}
+                    value={formData.email}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    placeholder={t('form_placeholder_email')}
+                    autoComplete="email"
+                    aria-invalid={Boolean(fieldErrors.email)}
+                    aria-describedby={
+                      fieldErrors.email ? 'email-error' : undefined
+                    }
+                    required
+                  />
                 </div>
+
+                {renderFieldError('email')}
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="form-group">
+                <label htmlFor="subject">
+                  <span data-translate="form_subject">
+                    {t('form_subject')}
+                  </span>
+
+                  <span className="required">*</span>
+                </label>
+
+                <div className="input-wrapper">
+                  <i
+                    className="input-icon bi bi-tag"
+                    aria-hidden="true"
+                  ></i>
+
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    className={`form-input ${fieldErrors.subject ? 'error' : ''}`}
+                    value={formData.subject}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    placeholder={t('form_placeholder_subject')}
+                    aria-invalid={Boolean(fieldErrors.subject)}
+                    aria-describedby={
+                      fieldErrors.subject ? 'subject-error' : undefined
+                    }
+                    required
+                  />
+                </div>
+
+                {renderFieldError('subject')}
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="phone">
+                  <span data-translate="form_phone">
+                    {t('form_phone')}
+                  </span>
+                </label>
+
+                <div className="input-wrapper">
+                  <i
+                    className="input-icon bi bi-telephone"
+                    aria-hidden="true"
+                  ></i>
+
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    className="form-input"
+                    value={formData.phone}
+                    onChange={handlePhoneInput}
+                    placeholder={t('form_placeholder_phone')}
+                    autoComplete="tel"
+                    inputMode="tel"
+                    maxLength={15}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="form-group full-width">
+              <label htmlFor="message">
+                <span data-translate="form_message">
+                  {t('form_message')}
+                </span>
+
+                <span className="required">*</span>
+              </label>
+
+              <div className="input-wrapper">
+                <i
+                  className="input-icon bi bi-chat-left-text"
+                  aria-hidden="true"
+                ></i>
+
+                <textarea
+                  id="message"
+                  name="message"
+                  className={`form-input ${fieldErrors.message ? 'error' : ''}`}
+                  rows={5}
+                  value={formData.message}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  placeholder={t('form_placeholder_message')}
+                  aria-invalid={Boolean(fieldErrors.message)}
+                  aria-describedby={
+                    fieldErrors.message ? 'message-error' : undefined
+                  }
+                  required
+                ></textarea>
+              </div>
+
+              {renderFieldError('message')}
+            </div>
+
+            <button
+              type="submit"
+              className={`submit-btn ${isSubmitting ? 'loading' : ''}`}
+              disabled={isSubmitting || !isFormValid}
+            >
+              {isSubmitting ? (
+                <>
+                  <span
+                    className="spinner"
+                    aria-hidden="true"
+                  ></span>
+
+                  <span data-translate="form_loading">
+                    {t('form_loading')}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span data-translate="form_submit">
+                    {t('form_submit')}
+                  </span>
+
+                  <i
+                    className="bi bi-send"
+                    aria-hidden="true"
+                  ></i>
+                </>
               )}
-            </form>
-          </div>
+            </button>
+
+            {responseMessage && (
+              <div
+                className={`form-response ${responseType}`}
+                role={responseType === 'error' ? 'alert' : 'status'}
+                aria-live={responseType === 'error' ? 'assertive' : 'polite'}
+              >
+                <span className="form-response-icon">
+                  <i
+                    className={
+                      responseType === 'success'
+                        ? 'bi bi-check-circle'
+                        : 'bi bi-exclamation-circle'
+                    }
+                    aria-hidden="true"
+                  ></i>
+                </span>
+
+                <span className="form-response-text">
+                  {t(responseMessage)}
+                </span>
+              </div>
+            )}
+          </form>
         </div>
       </div>
-
-      {showNotification && (
-        <div
-          className="email-notification show"
-          role="status"
-          aria-live="polite"
-        >
-          <i
-            className="bi bi-check-circle-fill"
-            aria-hidden="true"
-          ></i>
-
-          <span data-translate="email_copied">
-            {t('email_copied')}
-          </span>
-        </div>
-      )}
-    </section>
+      </Panel>
+    </Section>
   );
 };
 

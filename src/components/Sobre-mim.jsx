@@ -1,294 +1,186 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import SectionLabel from '../services/SectionLabel';
+import Section from './shared/Section';
+import Panel from './shared/Panel';
+import CurriculumDropdown from './shared/CurriculumDropdown';
+
+const EMAIL = 'matheus.abib.ma@gmail.com';
+
+const SOCIAL_LINKS = [
+  { name: 'GitHub', icon: 'bi-github', href: 'https://github.com/MatheusAbib', tooltip: '/MatheusAbib' },
+  { name: 'LinkedIn', icon: 'bi-linkedin', href: 'https://www.linkedin.com/in/matheusabib/', tooltip: '/in/matheusabib' },
+  { name: 'WhatsApp', icon: 'bi-whatsapp', href: 'https://wa.me/5511975072008', tooltip: '(11) 97507-2008' }
+];
+
+const PROFILE_LABELS = {
+  "pt": {
+    "summary": "Informações profissionais",
+    "experience": "Desenvolvimento de software",
+    "education": "Formação acadêmica",
+    "skills": "Competências complementares",
+    "location": "Localização",
+    "specialty": "Especialidade",
+    "development": "Desenvolvimento full-stack",
+    "languages": "Idiomas",
+    "portuguese": "Português",
+    "english": "Inglês",
+    "italian": "Italiano",
+    "native": "Nativo",
+    "advanced": "Avançado",
+    "beginner": "Iniciante"
+  },
+  "en": {
+    "summary": "Professional information",
+    "experience": "Software development",
+    "education": "Education",
+    "skills": "Complementary skills",
+    "location": "Location",
+    "specialty": "Specialty",
+    "development": "Full-stack development",
+    "languages": "Languages",
+    "portuguese": "Portuguese",
+    "english": "English",
+    "italian": "Italian",
+    "native": "Native",
+    "advanced": "Advanced",
+    "beginner": "Beginner"
+  }
+};
+
+const AboutActions = ({ onCopyEmail }) => {
+  const { language } = useTranslation();
+  const copyLabel = language === 'pt' ? 'Copiar e-mail' : 'Copy email';
+
+  return (
+    <div className="about-actions">
+      <CurriculumDropdown />
+      <div className="about-socials">
+        {SOCIAL_LINKS.map((link) => (
+          <a
+            key={link.name}
+            className="about-social-link"
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-tooltip={link.tooltip}
+            aria-label={link.name}
+          >
+            <i className={`bi ${link.icon}`} aria-hidden="true" />
+          </a>
+        ))}
+        <button type="button" className="about-social-link" onClick={onCopyEmail} data-tooltip={EMAIL} aria-label={copyLabel}>
+          <i className="bi bi-envelope" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  );
+};
+
+const Biography = () => {
+  const { language, translateHTML } = useTranslation();
+  const labels = PROFILE_LABELS[language] || PROFILE_LABELS.pt;
+  const topics = [
+    { key: 'hero_desc_1', label: labels.experience },
+    { key: 'hero_desc_2', label: labels.education },
+    { key: 'hero_desc_3', label: labels.skills }
+  ];
+
+  return (
+    <div className="about-biography">
+      {topics.map(({ key, label }, index) => (
+        <div className="about-topic" key={key}>
+          <h3>
+            <span className="about-topic-number" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            {label}
+          </h3>
+          <p dangerouslySetInnerHTML={translateHTML(key)} />
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const ProfileGroup = ({ icon, title, children }) => (
+  <div className="about-profile-group">
+    <dt>
+      <span className="about-profile-icon" aria-hidden="true">
+        <i className={`bi ${icon}`} />
+      </span>
+      {title}
+    </dt>
+    {children}
+  </div>
+);
+
+const AboutProfile = ({ onCopyEmail }) => {
+  const { language } = useTranslation();
+  const labels = PROFILE_LABELS[language] || PROFILE_LABELS.pt;
+  const languages = [
+    [labels.portuguese, labels.native],
+    [labels.english, labels.advanced],
+    [labels.italian, labels.beginner]
+  ];
+
+  return (
+    <Panel as="aside" className="about-profile" aria-labelledby="about-profile-title" title={labels.summary} titleId="about-profile-title">
+      <dl className="about-profile-list">
+        <ProfileGroup icon="bi-geo-alt" title={labels.location}>
+          <dd>Mogi das Cruzes, SP</dd>
+        </ProfileGroup>
+        <ProfileGroup icon="bi-code-slash" title={labels.specialty}>
+          <dd>{labels.development}</dd>
+        </ProfileGroup>
+        <ProfileGroup icon="bi-translate" title={labels.languages}>
+          <dd>
+            <ul className="about-profile-languages">
+              {languages.map(([name, level]) => (
+                <li key={name}><span>{name}</span><small>{level}</small></li>
+              ))}
+            </ul>
+          </dd>
+        </ProfileGroup>
+      </dl>
+      <AboutActions onCopyEmail={onCopyEmail} />
+    </Panel>
+  );
+};
 
 const SobreMim = () => {
   const { t } = useTranslation();
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
-
-  const dropdownRef = useRef(null);
   const notificationTimeoutRef = useRef(null);
 
-  const features = [
-    {
-      icon: 'bi-code-square',
-      title: 'feature_1_title',
-      text: 'feature_1_text'
-    },
-    {
-      icon: 'bi-kanban',
-      title: 'feature_2_title',
-      text: 'feature_2_text'
-    },
-    {
-      icon: 'bi-graph-up',
-      title: 'feature_3_title',
-      text: 'feature_3_text'
-    }
-  ];
-
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setIsDropdownOpen(false);
-      }
-    };
-
-    const handleEscape = (event) => {
-      if (event.key === 'Escape') {
-        setIsDropdownOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleEscape);
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleEscape);
-    };
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (notificationTimeoutRef.current) {
-        clearTimeout(notificationTimeoutRef.current);
-      }
-    };
-  }, []);
+  useEffect(() => () => clearTimeout(notificationTimeoutRef.current), []);
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('matheus.abib.ma@gmail.com');
-
+      await navigator.clipboard.writeText(EMAIL);
+      clearTimeout(notificationTimeoutRef.current);
       setShowNotification(true);
-
-      if (notificationTimeoutRef.current) {
-        clearTimeout(notificationTimeoutRef.current);
-      }
-
-      notificationTimeoutRef.current = setTimeout(() => {
-        setShowNotification(false);
-      }, 5000);
+      notificationTimeoutRef.current = setTimeout(() => setShowNotification(false), 5000);
     } catch {
-      window.location.href = 'mailto:matheus.abib.ma@gmail.com';
+      window.location.href = `mailto:${EMAIL}`;
     }
   };
 
+  const notification = showNotification && (
+    <div className="email-notification show" role="status">
+      <i className="bi bi-check-circle-fill" aria-hidden="true" />
+      <span>{t('email_copied')}</span>
+    </div>
+  );
+
   return (
-    <section id="sobre-mim" className="sobre-mim section">
-      <div className="container">
-        
-        <SectionLabel sectionId="sobre-mim" />
-             <div className="section-title" data-aos="fade-up">
-            <h2
-              className="sobre-mim-title"
-              data-translate="about_title"
-            >
-              {t('about_title')}
-            </h2>
-            </div>
-        <div className="sobre-mim-grid">
-          
-          <div className="sobre-mim-left">
-
-
-            <div className="sobre-mim-features">
-              {features.map((feature, index) => (
-                <article
-                  key={feature.title}
-                  className="feature-card"
-                  data-aos="fade-up"
-                  data-aos-delay={index * 100}
-                >
-                  <div className="feature-header">
-                    <div className="feature-icon">
-                      <i className={`bi ${feature.icon}`} aria-hidden="true" />
-                    </div>
-
-                    <h3 data-translate={feature.title}>
-                      {t(feature.title)}
-                    </h3>
-                  </div>
-
-                  <div className="feature-text">
-                    <p
-                      data-translate={feature.text}
-                      dangerouslySetInnerHTML={{
-                        __html: t(feature.text)
-                      }}
-                    />
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div className="sobre-mim-content">
-            <div className="sobre-mim-text-card" data-aos="fade-up">
-              <div className="sobre-mim-texto">
-                <p
-                  className="desktop-text"
-                  data-translate="hero_desc_1"
-                  dangerouslySetInnerHTML={{
-                    __html: t('hero_desc_1')
-                  }}
-                />
-
-                <p
-                  className="desktop-text"
-                  data-translate="hero_desc_2"
-                  dangerouslySetInnerHTML={{
-                    __html: t('hero_desc_2')
-                  }}
-                />
-
-                <p
-                  className="desktop-text"
-                  data-translate="hero_desc_3"
-                  dangerouslySetInnerHTML={{
-                    __html: t('hero_desc_3')
-                  }}
-                />
-
-                <p
-                  className="desktop-text"
-                  data-translate="hero_desc_4"
-                  dangerouslySetInnerHTML={{
-                    __html: t('hero_desc_4')
-                  }}
-                />
-
-                <p className="mobile-text" data-translate="hero_desc_mobile_1">
-                  {t('hero_desc_mobile_1')}
-                </p>
-
-                <p className="mobile-text" data-translate="hero_desc_mobile_2">
-                  {t('hero_desc_mobile_2')}
-                </p>
-
-                <p className="mobile-text" data-translate="hero_desc_mobile_3">
-                  {t('hero_desc_mobile_3')}
-                </p>
-
-                <p className="mobile-text" data-translate="hero_desc_mobile_4">
-                  {t('hero_desc_mobile_4')}
-                </p>
-              </div>
-            </div>
-
-            <div className="sobre-mim-footer">
-              <div className="sobre-mim-actions-left">
-                <div className="dropdown" ref={dropdownRef}>
-                  <button
-                    className="btn-primary"
-                    type="button"
-                    onClick={() => setIsDropdownOpen((current) => !current)}
-                    aria-expanded={isDropdownOpen}
-                    aria-haspopup="true"
-                  >
-                    <i className="bi bi-download" aria-hidden="true" />
-                    <span data-translate="cv_button">
-                      {t('cv_button')}
-                    </span>
-                    <i className="bi bi-chevron-down" aria-hidden="true" />
-                  </button>
-
-                  {isDropdownOpen && (
-                    <ul className="dropdown-menu show">
-                      <li>
-                        <a
-                          className="dropdown-item"
-                          href="/assets/CV/matheus_abib_curriculo.pdf"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => setIsDropdownOpen(false)}
-                        >
-                          <i className="bi bi-flag" aria-hidden="true" />
-                          <span data-translate="cv_portuguese">
-                            {t('cv_portuguese')}
-                          </span>
-                        </a>
-                      </li>
-
-                      <li>
-                        <a
-                          className="dropdown-item"
-                          href="/assets/CV/matheus_abib_resume.pdf"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => setIsDropdownOpen(false)}
-                        >
-                          <i className="bi bi-globe2" aria-hidden="true" />
-                          <span data-translate="cv_english">
-                            {t('cv_english')}
-                          </span>
-                        </a>
-                      </li>
-                    </ul>
-                  )}
-                </div>
-              </div>
-
-              <div className="sobre-mim-social">
-                <a
-                  href="https://github.com/MatheusAbib"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-icon-btn"
-                  data-tooltip="/MatheusAbib"
-                  aria-label="GitHub"
-                >
-                  <i className="bi bi-github" aria-hidden="true" />
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/matheusabib/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-icon-btn"
-                  data-tooltip="/in/matheusabib"
-                  aria-label="LinkedIn"
-                >
-                  <i className="bi bi-linkedin" aria-hidden="true" />
-                </a>
-
-                <a
-                  href="https://wa.me/11975072008"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-icon-btn"
-                  data-tooltip="(11) 97507-2008"
-                  aria-label="WhatsApp"
-                >
-                  <i className="bi bi-whatsapp" aria-hidden="true" />
-                </a>
-
-                <button
-                  type="button"
-                  className="social-icon-btn"
-                  onClick={copyEmail}
-                  data-tooltip="matheus.abib.ma@gmail.com"
-                  aria-label="Copiar e-mail"
-                >
-                  <i className="bi bi-envelope" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          </div>
+    <Section id="sobre-mim" className="sobre-mim" titleKey="about_title" afterContent={notification}>
+      <div className="about-layout">
+        <div className="about-introduction">
+          <Biography />
         </div>
+        <AboutProfile onCopyEmail={copyEmail} />
       </div>
-
-      {showNotification && (
-        <div className="email-notification show" role="status">
-          <i className="bi bi-check-circle-fill" aria-hidden="true" />
-          <span data-translate="email_copied">
-            {t('email_copied')}
-          </span>
-        </div>
-      )}
-    </section>
+    </Section>
   );
 };
 

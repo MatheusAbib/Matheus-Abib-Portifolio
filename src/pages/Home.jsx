@@ -18,9 +18,7 @@ const Home = () => {
         <Inicio />
         <SobreMim />
         <Tragetoria />
-        <div id="skills">
-          <HardSkills />
-        </div>
+        <HardSkills />
         <Certificates />
         <Publicacao />
         <Portfolio />

@@ -1,202 +1,73 @@
 import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import SectionLabel from '../services/SectionLabel';
+import Section from './shared/Section';
+import Panel from './shared/Panel';
+
+const categories = [
+  { key: 'frontend', label: 'Front-end', items: [
+    ['Angular', 'logos:angular-icon', '#dd0031'],
+    ['React', 'logos:react', '#61dafb'],
+    ['TypeScript', 'logos:typescript-icon', '#3178c6'],
+    ['JavaScript', 'logos:javascript', '#f7df1e'],
+    ['HTML', 'vscode-icons:file-type-html', '#e34f26'],
+    ['CSS', 'simple-icons:css3', '#2983c4'],
+    ['SCSS', 'logos:sass', '#cc6699']
+  ] },
+  { key: 'backend', label: 'Back-end', items: [
+    ['Java', 'logos:java', '#d38756'],
+    ['Spring Boot', 'logos:spring-icon', '#6db33f'],
+    ['Node.js', 'logos:nodejs-icon', '#539e43'],
+    ['Express', 'simple-icons:express', 'var(--fg)']
+  ] },
+  { key: 'mobile', label: 'Mobile', items: [
+    ['Flutter', 'logos:flutter-icon', '#42a5f5'],
+    ['Dart', 'logos:dart', '#168bc0']
+  ] },
+  { key: 'database', label: 'Banco de dados', english: 'Databases', items: [
+    ['MySQL', 'logos:mysql-icon', '#327c9c'],
+    ['SQL', 'mdi:database', '#8b9bc0']
+  ] },
+  { key: 'tools', label: 'Ferramentas', english: 'Tools', items: [
+    ['Git', 'logos:git-icon', '#f05032'],
+    ['Figma', 'logos:figma', '#a259ff'],
+    ['Trello', 'logos:trello', '#0079bf'],
+    ['Power BI', 'simple-icons:powerbi', '#e8bd26'],
+    ['Inteligência Artificial', 'mdi:robot-outline', '#a1aebc', 'tool_ai']
+  ] }
+];
+
+const SkillItem = ({ item, t }) => {
+  const [name, icon, color, translationKey] = item;
+  return (
+    <li className="inventory-skill" style={{ '--skill-color': color }}>
+      <iconify-icon icon={icon} width="36" height="36" aria-hidden="true" />
+      <span>{translationKey ? t(translationKey) : name}</span>
+    </li>
+  );
+};
+
+const SkillCategory = ({ category, index, t, language }) => (
+  <div className="inventory-category">
+    <div className="inventory-category-heading">
+      <span className="inventory-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      <h3>{language === 'en' && category.english ? category.english : category.label}</h3>
+    </div>
+    <ul className="inventory-items">
+      {category.items.map(item => <SkillItem key={item[0]} item={item} t={t} />)}
+    </ul>
+  </div>
+);
 
 const HardSkills = () => {
-  const { t } = useTranslation();
-
-  const frontend = [
-    { icon: 'fab fa-html5', name: 'HTML', color: '#E34F26' },
-    { icon: 'fab fa-css3-alt', name: 'CSS', color: '#2983c4' },
-    { icon: 'devicon-sass-original', name: 'SCSS', color: '#CC6699' },
-    { icon: 'fab fa-js-square', name: 'JavaScript', color: '#F7DF1E' },
-    { icon: 'devicon-typescript-plain', name: 'TypeScript', color: '#4085cf' }
-  ];
-
-  const frameworks = [
-    { icon: 'fab fa-react', name: 'React', color: '#61DAFB' },
-    { icon: 'fab fa-angular', name: 'Angular', color: '#DD0031' },
-    {
-      name: 'Spring Boot',
-      isIconify: true,
-      iconifyIcon: 'logos:spring-icon'
-    },
-    {
-      name: 'Express',
-      isIconify: true,
-      iconifyIcon: 'simple-icons:express'
-    },
-    {
-      name: 'Flutter',
-      isIconify: true,
-      iconifyIcon: 'simple-icons:flutter'
-    },
-    {
-      name: 'Dart',
-      isIconify: true,
-      iconifyIcon: 'logos:dart'
-    }
-  ];
-
-  const backend = [
-    { icon: 'fab fa-node', name: 'Node.js', color: '#4CA54C' },
-    {
-      name: 'MySQL',
-      isIconify: true,
-      iconifyIcon: 'simple-icons:mysql',
-      color: '#ffffff'
-    }
-  ];
-
-  const tools = [
-    { icon: 'fab fa-git-alt', name: 'Git', color: '#F05032' },
-    { icon: 'fab fa-figma', name: 'Figma', color: '#F24E1E' },
-    { icon: 'bi bi-kanban', name: 'Trello', color: '#3390c5' },
-    { icon: 'bi bi-graph-up', name: 'Power BI', color: '#F2C811' },
-    {
-      icon: 'bi bi-robot',
-      name: 'Inteligência Artificial',
-      translateKey: 'tool_ai',
-      color: '#c1ceda'
-    }
-  ];
-
-  const categories = [
-    {
-      key: 'frontend',
-      label: 'Front-end',
-      icon: 'bi bi-window',
-      techs: frontend
-    },
-    {
-      key: 'backend',
-      label: 'Back-end',
-      icon: 'bi bi-server',
-      techs: backend
-    },
-    {
-      key: 'frameworks',
-      label: 'Frameworks',
-      icon: 'bi bi-grid-3x3-gap-fill',
-      techs: frameworks
-    },
-    {
-      key: 'tools',
-      label: 'Ferramentas',
-      icon: 'bi bi-tools',
-      techs: tools
-    }
-  ];
-
-  const renderSkillIcon = (tech) => {
-    if (tech.isIconify) {
-      return (
-        <iconify-icon
-          icon={tech.iconifyIcon}
-          width="32"
-          height="32"
-          style={{
-            color: tech.color || 'inherit'
-          }}
-        ></iconify-icon>
-      );
-    }
-
-    if (tech.icon && tech.icon.endsWith('.svg')) {
-      return (
-        <img
-          src={tech.icon}
-          alt=""
-          className="skill-icon-img"
-        />
-      );
-    }
-
-    return (
-      <i
-        className={tech.icon}
-        style={{ color: tech.color }}
-        aria-hidden="true"
-      ></i>
-    );
-  };
-
+  const { t, language } = useTranslation();
   return (
-    <section id="skills" className="skills-section">
-      <div className="container">
-        <SectionLabel sectionId="skills" />
-
-        <div className="section-title" data-aos="fade-up">
-          <h2 data-translate="tech_title">
-            {t('tech_title')}
-          </h2>
-        </div>
-
-        <div className="skills-grid">
-          {categories.map((category, categoryIndex) => (
-            <article
-              key={category.key}
-              className={`skill-category skill-category-${category.key}`}
-              data-aos="fade-up"
-              data-aos-delay={categoryIndex * 100}
-            >
-              <div className="category-head">
-                <div className="category-icon">
-                  <i
-                    className={category.icon}
-                    aria-hidden="true"
-                  ></i>
-                </div>
-
-                <div className="category-info">
-                  <h3
-                    className="category-name"
-                    data-translate={`${category.key}_title`}
-                  >
-                    {t(`${category.key}_title`)}
-                  </h3>
-                </div>
-
-                <span
-                  className="category-badge"
-                  aria-label={`${category.techs.length} tecnologias`}
-                >
-                  {String(category.techs.length).padStart(2, '0')}
-                </span>
-              </div>
-
-              <div className="skill-items">
-                {category.techs.map((tech) => {
-                  const skillName = tech.translateKey
-                    ? t(tech.translateKey)
-                    : tech.name;
-
-                  return (
-                    <div
-                      key={`${category.key}-${tech.name}`}
-                      className="skill-item"
-                      data-tooltip={skillName}
-                      title={skillName}
-                    >
-                      <div className="skill-icon">
-                        {renderSkillIcon(tech)}
-                      </div>
-
-                      <span
-                        className="skill-name"
-                        data-translate={tech.translateKey || undefined}
-                      >
-                        {skillName}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
+    <Section id="skills" className="skills-section" titleKey="tech_title">
+      <Panel className="skills-inventory" data-aos="fade-up">
+        {categories.map((category, index) => (
+          <SkillCategory key={category.key} category={category} index={index} t={t} language={language} />
+        ))}
+      </Panel>
+    </Section>
   );
 };
 

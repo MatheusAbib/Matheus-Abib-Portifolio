@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import SectionLabel from '../services/SectionLabel';
+import Section from './shared/Section';
 
 const PROJECTS = [
   {
@@ -19,7 +19,7 @@ const PROJECTS = [
     featured: true
   },
 
-    {
+  {
     id: 1,
     title: 'Jornal de Receitas',
     title_key: 'project_receitas',
@@ -33,8 +33,6 @@ const PROJECTS = [
     tags: ['React', 'Java', 'SpringBoot', 'JavaScript', 'MySQL'],
     priority: 1
   },
-
-
 
   {
     id: 2,
@@ -96,7 +94,6 @@ const PROJECTS = [
   //   priority: 0,
   //   featured: true
   // },
-
 
   {
     id: 6,
@@ -169,7 +166,6 @@ const PROJECTS = [
     priority: 2
   },
 
-  
   {
     id: 11,
     title: 'UNO',
@@ -266,28 +262,28 @@ const Portfolio = () => {
 
   const totalProjects = filteredProjects.length;
   useEffect(() => {
-  const activeSlide = activeSlideRef.current;
+    const activeSlide = activeSlideRef.current;
 
-  if (!activeSlide) return;
+    if (!activeSlide) return;
 
-  const updateHeight = () => {
-    const height = activeSlide.offsetHeight;
+    const updateHeight = () => {
+      const height = activeSlide.offsetHeight;
 
-    if (height > 0) {
-      setCarouselHeight(Math.ceil(height) + 8);
-    }
-  };
+      if (height > 0) {
+        setCarouselHeight(Math.ceil(height) + 8);
+      }
+    };
 
-  updateHeight();
+    updateHeight();
 
-  const observer = new ResizeObserver(updateHeight);
+    const observer = new ResizeObserver(updateHeight);
 
-  observer.observe(activeSlide);
+    observer.observe(activeSlide);
 
-  return () => {
-    observer.disconnect();
-  };
-}, [activeIndex, activeFilter]);
+    return () => {
+      observer.disconnect();
+    };
+  }, [activeIndex, activeFilter]);
 
   const goToProject = (index) => {
     if (!totalProjects) return;
@@ -375,269 +371,263 @@ const Portfolio = () => {
     return difference;
   };
 
-  return (
-    <section id="portfolio" className="portfolio-section">
-      <div className="container">
-        <SectionLabel sectionId="portfolio" />
+  const showcase = (
+    <div className="portfolio-showcase">
+      <div className="portfolio-showcase-heading">
+        <div className="portfolio-showcase-heading-left">
+          <span className="portfolio-showcase-eyebrow">
+            {t('portfolio_showcase_eyebrow')}
+          </span>
 
-        <div className="section-title" data-aos="fade-up">
-          <h2 data-translate="portfolio_title">
-            {t('portfolio_title')}
-          </h2>
-        </div>
+          <div className="portfolio-showcase-count">
+            <span className="portfolio-current-number">
+              {String(activeIndex + 1).padStart(2, '0')}
+            </span>
 
-        <div className="portfolio-controls">
-          <div className="portfolio-controls-left">
-            <div className="portfolio-filters" role="group">
-              {FILTERS.map((filter) => (
-                <button
-                  key={filter.key}
-                  type="button"
-                  className={`portfolio-filter ${
-                    activeFilter === filter.key ? 'filter-active' : ''
-                  }`}
-                  onClick={() => handleFilterClick(filter.key)}
-                  aria-pressed={activeFilter === filter.key}
-                >
-                  {t(filter.label)}
-                </button>
-              ))}
-            </div>
+            <span className="portfolio-count-separator">/</span>
 
-            <span className="projects-count">
-              {totalProjects} {t('projects_count')}
+            <span className="portfolio-total-number">
+              {String(totalProjects).padStart(2, '0')}
             </span>
           </div>
-
-          <a
-            href="https://github.com/MatheusAbib"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="github-badge"
-          >
-            <i className="bi bi-github"></i>
-            <span>{t('see_more_github')}</span>
-            <i className="bi bi-arrow-up-right"></i>
-          </a>
         </div>
+
       </div>
 
-      <div className="portfolio-showcase">
-        <div className="portfolio-showcase-heading">
-          <div className="portfolio-showcase-heading-left">
-<span className="portfolio-showcase-eyebrow">
-  {t('portfolio_showcase_eyebrow')}
-</span>
+      <div
+        className="portfolio-carousel"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onKeyDown={handleKeyDown}
+        tabIndex={0}
+        role="region"
+        aria-roledescription="carrossel"
+        aria-label={t('portfolio_title')}
+      >
+        <div
+          className="portfolio-carousel-track"
+          style={carouselHeight > 0 ? { height: carouselHeight } : undefined}
+        >
+          {filteredProjects.map((project, index) => {
+            const relativePosition = getRelativePosition(
+              index,
+              activeIndex,
+              totalProjects
+            );
 
-            <div className="portfolio-showcase-count">
-              <span className="portfolio-current-number">
-                {String(activeIndex + 1).padStart(2, '0')}
-              </span>
+            const isActive = relativePosition === 0;
+            const isPrevious = relativePosition === -1;
+            const isNext = relativePosition === 1;
+            const isVisible = isActive || isPrevious || isNext;
 
-              <span className="portfolio-count-separator">/</span>
+            const positionClass = isActive
+              ? 'is-active'
+              : isPrevious
+                ? 'is-previous'
+                : isNext
+                  ? 'is-next'
+                  : relativePosition < 0
+                    ? 'is-hidden-left'
+                    : 'is-hidden-right';
 
-              <span className="portfolio-total-number">
-                {String(totalProjects).padStart(2, '0')}
-              </span>
-            </div>
-          </div>
+            return (
+              <article
+                key={project.id}
+                ref={isActive ? activeSlideRef : null}
+                className={`portfolio-slide ${positionClass}`}
+                aria-hidden={!isActive}
+                onClick={() => {
+                  if (isActive) {
+                    openProject(project);
+                  } else if (isVisible) {
+                    goToProject(index);
+                  }
+                }}
+              >
+                <div className="portfolio-slide-inner">
+                  <div className="portfolio-project-visual">
+                    <div className="portfolio-project-image">
+                      {!loadedImages[project.id] && (
+                        <div className="image-loader">
+                          <div className="loader-spinner"></div>
+                        </div>
+                      )}
 
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className={
+                          loadedImages[project.id]
+                            ? 'loaded'
+                            : 'loading'
+                        }
+                        loading={isVisible ? 'eager' : 'lazy'}
+                        onLoad={() => handleImageLoad(project.id)}
+                      />
+                    </div>
 
+                    {project.featured && (
+                      <span className="portfolio-featured-label">
+                        <i className="bi bi-star-fill"></i>
+                        Destaque
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="portfolio-project-details">
+                    <div className="portfolio-project-meta">
+                      <span className="portfolio-project-category">
+                        <span className="portfolio-category-dot"></span>
+                        {t(
+                          CATEGORY_KEYS[project.category] ||
+                          'category_site'
+                        )}
+                      </span>
+
+                      <span className="portfolio-project-stack">
+                        <i className="bi bi-code-slash"></i>
+                        {project.stack === 'fullstack'
+                          ? 'Full Stack'
+                          : 'Front-end'}
+                      </span>
+                    </div>
+
+                    <h3 className="portfolio-project-title">
+                      {t(project.title_key)}
+                    </h3>
+
+                    <p className="portfolio-project-description">
+                      {t(project.description_key)}
+                    </p>
+
+                    <div className="portfolio-project-tags">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="portfolio-tech-tag"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="portfolio-project-actions">
+                      {project.live && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="portfolio-project-button portfolio-project-button-primary"
+                          tabIndex={isActive ? 0 : -1}
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          <span>Ver projeto</span>
+                          <i className="bi bi-arrow-up-right"></i>
+                        </a>
+                      )}
+
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="portfolio-project-button portfolio-project-button-secondary"
+                          tabIndex={isActive ? 0 : -1}
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          <i className="bi bi-github"></i>
+                          <span>GitHub</span>
+                          <i className="bi bi-arrow-up-right"></i>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
-        <div
-  className="portfolio-carousel"
-  onTouchStart={handleTouchStart}
-  onTouchEnd={handleTouchEnd}
-  onKeyDown={handleKeyDown}
-  tabIndex={0}
-  role="region"
-  aria-roledescription="carrossel"
-  aria-label={t('portfolio_title')}
->
-  <div
-    className="portfolio-carousel-track"
-    style={carouselHeight > 0 ? { height: carouselHeight } : undefined}
-  >
-    {filteredProjects.map((project, index) => {
-      const relativePosition = getRelativePosition(
-        index,
-        activeIndex,
-        totalProjects
-      );
+        <div className="portfolio-navigation portfolio-navigation-sides">
+          <button
+            type="button"
+            className="portfolio-nav-button portfolio-nav-prev"
+            onClick={goToPrevious}
+            disabled={totalProjects <= 1}
+            aria-label="Projeto anterior"
+          >
+            <i className="bi bi-arrow-left"></i>
+          </button>
 
-      const isActive = relativePosition === 0;
-      const isPrevious = relativePosition === -1;
-      const isNext = relativePosition === 1;
-      const isVisible = isActive || isPrevious || isNext;
-
-      const positionClass = isActive
-        ? 'is-active'
-        : isPrevious
-          ? 'is-previous'
-          : isNext
-            ? 'is-next'
-            : relativePosition < 0
-              ? 'is-hidden-left'
-              : 'is-hidden-right';
-
-      return (
-        <article
-          key={project.id}
-          ref={isActive ? activeSlideRef : null}
-          className={`portfolio-slide ${positionClass}`}
-          aria-hidden={!isActive}
-          onClick={() => {
-            if (isActive) {
-              openProject(project);
-            } else if (isVisible) {
-              goToProject(index);
-            }
-          }}
-        >
-          <div className="portfolio-slide-inner">
-            <div className="portfolio-project-visual">
-              <div className="portfolio-project-image">
-                {!loadedImages[project.id] && (
-                  <div className="image-loader">
-                    <div className="loader-spinner"></div>
-                  </div>
-                )}
-
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className={
-                    loadedImages[project.id]
-                      ? 'loaded'
-                      : 'loading'
-                  }
-                  loading={isVisible ? 'eager' : 'lazy'}
-                  onLoad={() => handleImageLoad(project.id)}
-                />
-              </div>
-
-              {project.featured && (
-                <span className="portfolio-featured-label">
-                  <i className="bi bi-star-fill"></i>
-                  Destaque
-                </span>
-              )}
-            </div>
-
-            <div className="portfolio-project-details">
-              <div className="portfolio-project-meta">
-                <span className="portfolio-project-category">
-                  <span className="portfolio-category-dot"></span>
-                  {t(
-                    CATEGORY_KEYS[project.category] ||
-                      'category_site'
-                  )}
-                </span>
-
-                <span className="portfolio-project-stack">
-                  <i className="bi bi-code-slash"></i>
-                  {project.stack === 'fullstack'
-                    ? 'Full Stack'
-                    : 'Front-end'}
-                </span>
-              </div>
-
-              <h3 className="portfolio-project-title">
-                {t(project.title_key)}
-              </h3>
-
-              <p className="portfolio-project-description">
-                {t(project.description_key)}
-              </p>
-
-              <div className="portfolio-project-tags">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="portfolio-tech-tag"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <div className="portfolio-project-actions">
-                {project.live && (
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="portfolio-project-button portfolio-project-button-primary"
-                    tabIndex={isActive ? 0 : -1}
-                    onClick={(event) => event.stopPropagation()}
-                  >
-                    <span>Ver projeto</span>
-                    <i className="bi bi-arrow-up-right"></i>
-                  </a>
-                )}
-
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="portfolio-project-button portfolio-project-button-secondary"
-                    tabIndex={isActive ? 0 : -1}
-                    onClick={(event) => event.stopPropagation()}
-                  >
-                    <i className="bi bi-github"></i>
-                    <span>GitHub</span>
-                    <i className="bi bi-arrow-up-right"></i>
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        </article>
-      );
-    })}
-  </div>
-
-  <div className="portfolio-navigation portfolio-navigation-sides">
-    <button
-      type="button"
-      className="portfolio-nav-button portfolio-nav-prev"
-      onClick={goToPrevious}
-      disabled={totalProjects <= 1}
-      aria-label="Projeto anterior"
-    >
-      <i className="bi bi-arrow-left"></i>
-    </button>
-
-    <button
-      type="button"
-      className="portfolio-nav-button portfolio-nav-next"
-      onClick={goToNext}
-      disabled={totalProjects <= 1}
-      aria-label="Próximo projeto"
-    >
-      <i className="bi bi-arrow-right"></i>
-    </button>
-  </div>
-</div>
-        <div className="portfolio-carousel-footer">
-          <div className="portfolio-pagination">
-            {filteredProjects.map((project, index) => (
-              <button
-                key={project.id}
-                type="button"
-                className={`portfolio-pagination-dot ${
-                  index === activeIndex ? 'is-active' : ''
+          <button
+            type="button"
+            className="portfolio-nav-button portfolio-nav-next"
+            onClick={goToNext}
+            disabled={totalProjects <= 1}
+            aria-label="Próximo projeto"
+          >
+            <i className="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+      <div className="portfolio-carousel-footer">
+        <div className="portfolio-pagination">
+          {filteredProjects.map((project, index) => (
+            <button
+              key={project.id}
+              type="button"
+              className={`portfolio-pagination-dot ${index === activeIndex ? 'is-active' : ''
                 }`}
-                onClick={() => goToProject(index)}
-                aria-label={`Ir para ${project.title}`}
-              ></button>
+              onClick={() => goToProject(index)}
+              aria-label={`Ir para ${project.title}`}
+            ></button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <Section
+      id="portfolio"
+      className="portfolio-section"
+      titleKey="portfolio_title"
+      afterContent={showcase}
+    >
+      <div className="portfolio-controls">
+        <div className="portfolio-controls-left">
+          <div className="portfolio-filters" role="group">
+            {FILTERS.map((filter) => (
+              <button
+                key={filter.key}
+                type="button"
+                className={`portfolio-filter ${activeFilter === filter.key ? 'filter-active' : ''
+                  }`}
+                onClick={() => handleFilterClick(filter.key)}
+                aria-pressed={activeFilter === filter.key}
+              >
+                {t(filter.label)}
+              </button>
             ))}
           </div>
+
+          <span className="projects-count">
+            {totalProjects} {t('projects_count')}
+          </span>
         </div>
+
+        <a
+          href="https://github.com/MatheusAbib"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="github-badge"
+        >
+          <i className="bi bi-github"></i>
+          <span>{t('see_more_github')}</span>
+          <i className="bi bi-arrow-up-right"></i>
+        </a>
       </div>
-    </section>
+    </Section>
   );
 };
 

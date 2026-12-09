@@ -1,115 +1,83 @@
-import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import SectionLabel from '../services/SectionLabel';
+import Section from './shared/Section';
+import Panel from './shared/Panel';
 
-const Journey = () => {
-  const { t } = useTranslation();
+const experiences = [
+  { id: 'exp_2', active: true },
+  { id: 'exp_1' }
+];
 
-  const experiences = [
-    {
-      number: '01',
-      icon: 'bi-headset',
-      title_key: 'exp_1_title',
-      role_key: 'exp_1_role',
-      period_key: 'exp_1_period',
-      description_key: 'exp_1_text',
-      isActive: false
-    },
-    {
-      number: '02',
-      icon: 'bi-code-square',
-      title_key: 'exp_2_title',
-      role_key: 'exp_2_role',
-      period_key: 'exp_2_period',
-      description_key: 'exp_2_text',
-      isActive: true
-    }
-  ];
+const education = [
+  {
+    id: 'journey_education_umc',
+    active: true,
+    topics: [
+      ['Engenharia de requisitos', 'Requirements engineering'],
+      ['UML', 'UML'], ['Java', 'Java'], ['Flutter', 'Flutter'], ['Dart', 'Dart'],
+      ['SQL', 'SQL'], ['Power BI', 'Power BI'], ['Scrum', 'Scrum'],
+      ['Engenharia de software', 'Software engineering'],
+      ['Front-end', 'Front-end'], ['Back-end', 'Back-end']
+    ]
+  },
+  {
+    id: 'journey_education_fatec',
+    topics: [
+      ['Java', 'Java'], ['Spring Boot', 'Spring Boot'], ['C#', 'C#'],
+      ['HTML e CSS', 'HTML and CSS'], ['Bootstrap', 'Bootstrap'],
+      ['MySQL', 'MySQL'], ['SQL', 'SQL'], ['UML', 'UML'],
+      ['Engenharia de requisitos', 'Requirements engineering'],
+      ['UI/UX', 'UI/UX'], ['Figma', 'Figma'],
+      ['Controle de qualidade', 'Quality assurance'], ['Linux', 'Linux'],
+      ['Inteligência artificial', 'Artificial intelligence']
+    ]
+  }
+];
+
+const JourneyTopics = ({ topics }) => {
+  const { language } = useTranslation();
 
   return (
-    <section id="journey" className="journey-section">
-      <div className="section-glow"></div>
-      <div className="section-waves-enhanced"></div>
-
-      <div className="section-orbs">
-        <div className="orb orb-1"></div>
-        <div className="orb orb-2"></div>
-        <div className="orb orb-3"></div>
-      </div>
-
-      <div className="container">
-        <SectionLabel sectionId="journey" />
-
-        <div className="section-title" data-aos="fade-up">
-          <h2 data-translate="journey_title">
-            {t('journey_title')}
-          </h2>
-        </div>
-
-        <div className="journey-list">
-          <div className="journey-container">
-            {experiences.map((exp, index) => (
-              <article
-                key={exp.number}
-                className={`journey-item ${exp.isActive ? 'journey-item-active' : ''}`}
-                data-aos="fade-up"
-                data-aos-delay={100 + index * 100}
-              >
-                <div className="journey-timeline" aria-hidden="true">
-                  <div className="journey-timeline-marker">
-                    <span>{exp.number}</span>
-                  </div>
-                </div>
-
-                <div className="journey-card">
-                  <div className="journey-body">
-                    <div className="journey-card-header">
-                      <div className="journey-icon">
-                        <i className={`bi ${exp.icon}`} aria-hidden="true"></i>
-                      </div>
-
-                      <div className="journey-heading">
-                        <h3 data-translate={exp.title_key}>
-                          {t(exp.title_key)}
-                        </h3>
-
-                        <span
-                          className="journey-role"
-                          data-translate={exp.role_key}
-                        >
-                          {t(exp.role_key)}
-                        </span>
-                      </div>
-
-                      <div className="journey-period-wrapper">
-
-                        <span
-                          className="journey-period"
-                          data-translate={exp.period_key}
-                        >
-                          {t(exp.period_key)}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="journey-card-divider"></div>
-
-                    <div
-                      className="journey-content"
-                      data-translate={exp.description_key}
-                      dangerouslySetInnerHTML={{
-                        __html: t(exp.description_key)
-                      }}
-                    />
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
+    <ul className="journey-topics">
+      {topics.map(([pt, en]) => <li key={pt}>{language === 'en' ? en : pt}</li>)}
+    </ul>
   );
 };
+
+const JourneyEntry = ({ entry }) => {
+  const { t } = useTranslation();
+
+  return (
+    <article className={`journey-entry${entry.active ? ' journey-entry-active' : ''}`}>
+      <span className="journey-period">{t(`${entry.id}_period`)}</span>
+      <h4>{t(`${entry.id}_title`)}</h4>
+      <p className="journey-role">{t(`${entry.id}_role`)}</p>
+      <div className="journey-content" dangerouslySetInnerHTML={{ __html: t(`${entry.id}_text`) }} />
+      {entry.topics?.length > 0 && <JourneyTopics topics={entry.topics} />}
+    </article>
+  );
+};
+
+const JourneyColumn = ({ titleKey, entries, type }) => {
+  const { t } = useTranslation();
+
+  return (
+    <Panel className={`journey-column journey-column-${type}`} data-aos="fade-up" title={t(titleKey)}>
+      <div className="journey-column-body">
+        <div className="journey-entries">
+          {entries.map(entry => <JourneyEntry key={entry.id} entry={entry} />)}
+        </div>
+      </div>
+    </Panel>
+  );
+};
+
+const Journey = () => (
+  <Section id="journey" className="journey-section" titleKey="journey_title" decoration={<div className="section-waves-enhanced" aria-hidden="true" />}>
+    <div className="journey-layout">
+      <JourneyColumn titleKey="journey_work" entries={experiences} type="work" />
+      <JourneyColumn titleKey="journey_education" entries={education} type="education" />
+    </div>
+  </Section>
+);
 
 export default Journey;

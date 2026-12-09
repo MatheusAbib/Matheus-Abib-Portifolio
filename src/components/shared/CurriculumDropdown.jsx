@@ -1,0 +1,73 @@
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { useTranslation } from '../../hooks/useTranslation';
+import '../../styles/components/curriculum.css';
+
+export const CURRICULA = [
+  { key: 'cv_portuguese', href: '/assets/CV/matheus_abib_curriculo.pdf', icon: 'bi-flag' },
+  { key: 'cv_english', href: '/assets/CV/matheus_abib_resume.pdf', icon: 'bi-globe2' }
+];
+
+const CurriculumDropdown = ({ direction = "up", visible = true }) => {
+  const { t, language } = useTranslation();
+  const [isOpen, setIsOpen] = useState(false);
+  const optionsId = useId();
+  const dropdownRef = useRef(null);
+  const buttonRef = useRef(null);
+
+  useEffect(() => { setIsOpen(false); }, [visible, language]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleOutside = (event) => {
+      if (!dropdownRef.current?.contains(event.target)) setIsOpen(false);
+    };
+
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('pointerdown', handleOutside);
+    document.addEventListener('keydown', handleEscape);
+
+    return () => {
+      document.removeEventListener('pointerdown', handleOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [isOpen]);
+
+  return (
+    <div className={`curriculum-dropdown curriculum-dropdown--${direction}`} ref={dropdownRef}>
+      <button
+        ref={buttonRef}
+        type="button"
+        className="curriculum-trigger"
+        onClick={() => setIsOpen((current) => !current)}
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? optionsId : undefined}
+      >
+        <i className="bi bi-download" aria-hidden="true" />
+        <span>{t('about_cv_button')}</span>
+        <i className={`bi bi-chevron-${isOpen ? 'up' : 'down'}`} aria-hidden="true" />
+      </button>
+      {isOpen && (
+        <ul className="curriculum-options" id={optionsId}>
+          {CURRICULA.map((item) => (
+            <li key={item.key}>
+              <a href={item.href} target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)}>
+                <i className={`bi ${item.icon}`} aria-hidden="true" />
+                {t(item.key)}
+                <i className="bi bi-arrow-up-right" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+};
+
+export default CurriculumDropdown;

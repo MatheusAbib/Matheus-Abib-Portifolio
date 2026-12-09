@@ -1,27 +1,25 @@
 import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 
+const LABELS = {
+  'sobre-mim': 'sticky_about',
+  journey: 'sticky_trajectory',
+  skills: 'sticky_hard_skills',
+  certificates: 'sticky_certificates',
+  publicacao: 'sticky_publications',
+  portfolio: 'sticky_projects',
+  'form-section': 'sticky_contact'
+};
+
 const SectionLabel = ({ sectionId }) => {
   const { t } = useTranslation();
-  
-  const labels = {
-    'hero': '',
-    'sobre-mim': t('sticky_about'),
-    'journey': t('sticky_trajectory'),
-    'skills': t('sticky_hard_skills'),
-    'certificates': t('sticky_certificates'),
-    'publicacao': t('sticky_publications'),
-    'portfolio': t('sticky_projects'),
-    'form-section': t('sticky_contact')
-  };
+  const labelKey = LABELS[sectionId];
 
-  const label = labels[sectionId];
-  
-  if (!label) return null;
+  if (!labelKey) return null;
 
   return (
     <div className="section-sticky-label">
-      <span>{label}</span>
+      <span>{t(labelKey)}</span>
     </div>
   );
 };

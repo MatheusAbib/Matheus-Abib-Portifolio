@@ -1,12 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-
-const SPECIALTIES = [
-  'hero_tag_frontend',
-  'hero_tag_backend',
-  'hero_tag_agile',
-  'hero_tag_uiux'
-];
+import CurriculumDropdown from './shared/CurriculumDropdown';
+import Panel from './shared/Panel';
 
 const RIBBON_COLORS = [
   'olive',
@@ -54,86 +49,9 @@ const createRibbonPath = (index, time, progress) => {
   `;
 };
 
-const Inicio = () => {
-  const { t } = useTranslation();
-
-  const [tvState, setTvState] = useState('off');
-  const [typedWelcome, setTypedWelcome] = useState('');
-
-  const timersRef = useRef([]);
-  const typingTimerRef = useRef(null);
+const AnimatedRibbons = () => {
   const ribbonsRef = useRef(null);
   const animationRef = useRef(null);
-
-  const welcomeMessage = t('hero_tv_welcome');
-
-  const clearTvTimers = () => {
-    timersRef.current.forEach(clearTimeout);
-    timersRef.current = [];
-  };
-
-  const startTv = (delay = 450) => {
-    clearTvTimers();
-
-    if (typingTimerRef.current) {
-      clearInterval(typingTimerRef.current);
-      typingTimerRef.current = null;
-    }
-
-    setTypedWelcome('');
-    setTvState('off');
-
-    timersRef.current = [
-      setTimeout(() => setTvState('turning-on'), delay),
-      setTimeout(() => setTvState('signal'), delay + 800),
-      setTimeout(() => setTvState('welcome'), delay + 2350)
-    ];
-  };
-
-  useEffect(() => {
-    startTv();
-
-    return () => {
-      clearTvTimers();
-    };
-  }, []);
-
-  useEffect(() => {
-    if (typingTimerRef.current) {
-      clearInterval(typingTimerRef.current);
-      typingTimerRef.current = null;
-    }
-
-    if (tvState !== 'welcome') {
-      setTypedWelcome('');
-      return;
-    }
-
-    const characters = Array.from(welcomeMessage);
-    let index = 0;
-
-    setTypedWelcome('');
-
-    if (!characters.length) return;
-
-    typingTimerRef.current = setInterval(() => {
-      index += 1;
-
-      setTypedWelcome(characters.slice(0, index).join(''));
-
-      if (index >= characters.length) {
-        clearInterval(typingTimerRef.current);
-        typingTimerRef.current = null;
-      }
-    }, 85);
-
-    return () => {
-      if (typingTimerRef.current) {
-        clearInterval(typingTimerRef.current);
-        typingTimerRef.current = null;
-      }
-    };
-  }, [tvState, welcomeMessage]);
 
   useEffect(() => {
     const container = ribbonsRef.current;
@@ -146,6 +64,8 @@ const Inicio = () => {
     );
 
     if (!hero || !paths.length) return;
+
+    const contours = Array.from(container.querySelectorAll('.hero-ribbon-contour'));
 
     const reducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
@@ -195,7 +115,7 @@ const Inicio = () => {
 
         scrollImpulse *= Math.pow(0.88, deltaTime);
 
-        const progress = easeInOut(currentProgress);
+        const progress = reducedMotion.matches ? 0 : easeInOut(currentProgress);
 
         if (reducedMotion.matches) {
           currentTime = 0;
@@ -206,9 +126,7 @@ const Inicio = () => {
             deltaTime;
         }
 
-        const expansion = reducedMotion.matches
-          ? progress
-          : progress;
+        const expansion = progress;
 
         const scaleX = 1 + expansion * 1.8;
         const scaleY = 1 + expansion * 1.15;
@@ -218,7 +136,7 @@ const translateX =
   Math.sin(currentTime * 0.4) * 2;
 
 const translateY =
-  Math.cos(currentTime * 0.35) * 2;
+  reducedMotion.matches ? 0 : Math.cos(currentTime * 0.35) * 2;
 
         container.style.transform = `
           translate3d(${translateX}%, ${translateY}%, 0)
@@ -244,6 +162,11 @@ const translateY =
               expansion
             )
           );
+        });
+
+        contours.forEach((path, index) => {
+          path.setAttribute('d', createRibbonPath(0, currentTime + currentImpulse * 0.015, expansion));
+          path.setAttribute('transform', `translate(0, ${-76 - expansion * 155 - index * 18})`);
         });
       }
 
@@ -303,6 +226,38 @@ const translateY =
     };
   }, []);
 
+  return (
+      <div
+        className="hero-ribbons"
+        ref={ribbonsRef}
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 1600 1000"
+          preserveAspectRatio="xMidYMid slice"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          {[0, 1, 2].map(index => (
+            <path key={index} className="hero-ribbon-contour" d={createRibbonPath(0, 0, 0)} transform={`translate(0, ${-76 - index * 18})`} />
+          ))}
+          {RIBBON_COLORS.map((color, index) => (
+            <path
+              key={color}
+              className={`hero-ribbon hero-ribbon-${color}`}
+              d={createRibbonPath(index, 0, 0)}
+              strokeWidth="120"
+            />
+          ))}
+        </svg>
+      </div>
+
+  );
+};
+
+const Inicio = () => {
+  const { t, language, toggleLanguage } = useTranslation();
+  const pt = language === 'pt';
+
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
 
@@ -324,211 +279,58 @@ const translateY =
   };
 
   return (
-    <section id="hero" className="hero">
-      <div
-        className="hero-grid-background"
-        aria-hidden="true"
-      ></div>
-
-      <div
-        className="hero-tv-ribbons"
-        ref={ribbonsRef}
-        aria-hidden="true"
-      >
-        <svg
-          viewBox="0 0 1600 1000"
-          preserveAspectRatio="xMidYMid slice"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          {RIBBON_COLORS.map((color, index) => (
-            <path
-              key={color}
-              className={`hero-ribbon hero-ribbon-${color}`}
-              d={createRibbonPath(index, 0, 0)}
-              strokeWidth="120"
-            />
-          ))}
-        </svg>
+    <section id="hero" className="hero" aria-labelledby="hero-name">
+      <AnimatedRibbons />
+      <div className="hero-veil" aria-hidden="true" />
+      <div className="hero-graphics" aria-hidden="true">
+        <span className="hero-grid-crosses" />
+        <span className="hero-dot-texture" />
+        <span className="hero-frame" />
+        <span className="hero-ruler hero-ruler-horizontal" />
+        <span className="hero-ruler hero-ruler-vertical" />
       </div>
-
       <div className="hero-container">
-        <div className="hero-main">
-          <div className="hero-content">
-            <div className="hero-identity">
-              <span
-                className="hero-prefix"
-                data-translate="hero_prefix"
-              >
-                {t('hero_prefix')}
-              </span>
-
-              <h1
-                className="hero-name"
-                data-translate="hero_name"
-              >
-                {t('hero_name')}
-              </h1>
-
-              <p
-                className="hero-role"
-                data-translate="hero_role"
-              >
-                {t('hero_role')}
-              </p>
-            </div>
-
-            <div className="hero-tags">
-              {SPECIALTIES.map((key) => (
-                <span className="hero-tag" key={key}>
-                  <span className="hero-tag-dot"></span>
-
-                  <span data-translate={key}>
-                    {t(key)}
-                  </span>
-                </span>
-              ))}
-            </div>
-
-            <div className="hero-actions">
-              <button
-                type="button"
-                className="hero-primary-button"
-                onClick={() => scrollToSection('portfolio')}
-              >
-                <span data-translate="menu_projects">
-                  {t('menu_projects')}
-                </span>
-
-                <i
-                  className="bi bi-arrow-up-right"
-                  aria-hidden="true"
-                ></i>
-              </button>
-
-              <button
-                type="button"
-                className="hero-secondary-button"
-                onClick={() => scrollToSection('form-section')}
-              >
-                <span data-translate="menu_contact">
-                  {t('menu_contact')}
-                </span>
-
-                <i
-                  className="bi bi-arrow-right"
-                  aria-hidden="true"
-                ></i>
-              </button>
-            </div>
+        <div className="hero-top">
+          <button type="button" className="hero-language" onClick={toggleLanguage} aria-label={t('btn_translate')}>
+            <i className="bi bi-translate" aria-hidden="true" /> {pt ? 'PT / EN' : 'EN / PT'}
+          </button>
+        </div>
+        <div className="hero-introduction">
+          <p className="hero-role"><span aria-hidden="true" />{t('hero_role')}</p>
+          <h1 id="hero-name">{t('hero_name').split(' ').map((part, index) => <span key={index}>{part}</span>)}</h1>
+          <div className="hero-details">
+            <ul className="hero-specialties">
+              {['hero_tag_frontend', 'hero_tag_backend', 'hero_tag_uiux', 'hero_tag_agile'].map(key => <li key={key}>{t(key)}</li>)}
+            </ul>
           </div>
-
-          <div className="hero-visual">
-            <div className="hero-tv-composition">
-              <div className="hero-television">
-                <div className="tv-body">
-                  <div className="tv-screen-frame">
-                    <div className={`tv-screen tv-screen--${tvState}`}>
-                      <div className="tv-screen-glass"></div>
-                      <div className="tv-scanlines"></div>
-                      <div className="tv-noise"></div>
-
-                      <div className="tv-startup-line"></div>
-
-                      <div className="tv-color-bars">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                      </div>
-
-                      <div className="tv-welcome">
-                        <div className="tv-crt-vignette"></div>
-                        <div className="tv-crt-pixels"></div>
-                        <div className="tv-crt-glow"></div>
-
-                        <div className="tv-welcome-content">
-                          <span
-                            className="tv-welcome-text"
-                            aria-label={welcomeMessage}
-                          >
-                            <span aria-hidden="true">
-                              {typedWelcome}
-                            </span>
-
-                            <span
-                              className="tv-welcome-cursor"
-                              aria-hidden="true"
-                            ></span>
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="tv-screen-corner tv-screen-corner--tl"></div>
-                      <div className="tv-screen-corner tv-screen-corner--tr"></div>
-                      <div className="tv-screen-corner tv-screen-corner--bl"></div>
-                      <div className="tv-screen-corner tv-screen-corner--br"></div>
-                    </div>
-                  </div>
-
-                  <div className="tv-controls">
-                    <div className="tv-brand">
-                      <span className="tv-brand-symbol">
-                        <i
-                          className="bi bi-broadcast"
-                          aria-hidden="true"
-                        ></i>
-                      </span>
-
-                      <span className="tv-brand-text">
-                        M.A.
-                      </span>
-                    </div>
-
-                    <div className="tv-controls-right">
-                      <span
-                        className={`tv-status-light ${
-                          tvState !== 'off' ? 'active' : ''
-                        }`}
-                      ></span>
-
-                      <button
-                        type="button"
-                        className="tv-power-button"
-                        onClick={() => startTv(200)}
-                        aria-label={t('hero_tv_restart')}
-                        title={t('hero_tv_restart')}
-                      >
-                        <i
-                          className="bi bi-power"
-                          aria-hidden="true"
-                        ></i>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="tv-stand">
-                  <div className="tv-stand-neck"></div>
-                  <div className="tv-stand-base"></div>
-                </div>
-              </div>
-            </div>
+          <div className="hero-actions">
+            <CurriculumDropdown direction="down" />
+            <button type="button" className="hero-projects" onClick={() => scrollToSection('portfolio')}>
+              <i className="bi bi-folder" aria-hidden="true" /> {t('menu_projects')} <i className="bi bi-arrow-up-right" aria-hidden="true" />
+            </button>
+            <button type="button" className="hero-contact" onClick={() => scrollToSection('form-section')}>
+              <i className="bi bi-envelope" aria-hidden="true" /> {t('menu_contact')}
+            </button>
           </div>
         </div>
-
-        <div className="hero-bottom">
-          <div className="hero-availability-badge">
-            <span className="hero-availability-indicator"></span>
-
-            <span data-translate="hero_available">
-              {t('hero_available')}
-            </span>
+        <Panel className="hero-bottom">
+          <div className="hero-stats">
+            {[
+              { value: '22', label: pt ? 'Projetos' : 'Projects', id: 'portfolio' },
+              { value: '06', label: pt ? 'Certificados' : 'Certificates', id: 'certificates' },
+              { value: '01', label: pt ? 'Publicação' : 'Publication', id: 'publicacao' }
+            ].map((stat) => (
+              <button type="button" className="hero-stat" key={stat.id} onClick={() => scrollToSection(stat.id)}>
+                <strong>{stat.value}</strong><span>{stat.label}</span>
+              </button>
+            ))}
+            <div className="hero-stat-explore">
+          <button type="button" onClick={() => scrollToSection('sobre-mim')} className="hero-explore" aria-label={t('menu_about')}>
+            <i className="bi bi-arrow-down" aria-hidden="true" />
+          </button>
+            </div>
           </div>
-        </div>
+        </Panel>
       </div>
     </section>
   );

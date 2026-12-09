@@ -1,9 +1,4 @@
 .portfolio-section {
-  position: relative;
-  width: 100%;
-  padding: clamp(5rem, 9vw, 9rem) 0;
-  overflow: hidden;
-  background: var(--background-color);
   color: var(--fg);
   isolation: isolate;
 }
@@ -14,17 +9,12 @@
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(to right, var(--hairline) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--hairline) 1px, transparent 1px);
+    linear-gradient(to right, var(--section-decoration) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--section-decoration) 1px, transparent 1px);
   background-size: 80px 80px;
   background-position: center top;
   opacity: 0.3;
   pointer-events: none;
-}
-
-.portfolio-section > .container {
-  position: relative;
-  z-index: 2;
 }
 
 .portfolio-controls {
@@ -34,7 +24,7 @@
   flex-wrap: wrap;
   gap: 24px;
   width: 100%;
-  margin: 40px 0 48px;
+  margin: 0 0 48px;
   padding-bottom: 24px;
   border-bottom: 1px solid var(--hairline);
 }
@@ -788,12 +778,9 @@
 }
 
 @media (max-width: 992px) {
-  .portfolio-section {
-    padding: 70px 0;
-  }
 
   .portfolio-controls {
-    margin: 30px 0 35px;
+    margin: 0 0 35px;
   }
 
   .portfolio-controls-left {
@@ -864,9 +851,6 @@
     margin-top: 12px;
     justify-content: center;
   }
-  .portfolio-section {
-    padding: 60px 0;
-  }
 
   .portfolio-section::before {
     background-size: 48px 48px;
@@ -876,7 +860,7 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 18px;
-    margin: 25px 0 30px;
+    margin: 0 0 30px;
     padding-bottom: 20px;
   }
 
@@ -1010,9 +994,6 @@
 }
 
 @media (max-width: 576px) {
-  .portfolio-section {
-    padding: 50px 0;
-  }
 
   .portfolio-controls {
     gap: 15px;

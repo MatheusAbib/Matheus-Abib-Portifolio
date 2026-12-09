@@ -1,6 +1,10 @@
-
 const translations = {
   pt: {
+    cert_collection: "Acervo de certificados",
+    cert_loading: "Carregando certificado",
+    cert_image_error: "Não foi possível carregar a imagem.",
+    cert_close: "Fechar certificado",
+    cert_original: "Abrir imagem original",
     menu_about: "Sobre mim",
     menu_methodologies: "Trajetória",
     menu_certificates: "Certificados",
@@ -10,6 +14,7 @@ const translations = {
     menu_contact: "Contato",
     btn_translate: "PT/EN",
     cv_button: "Baixar currículo",
+    about_cv_button: "Currículo",
 
     sticky_about: "Sobre mim",
     sticky_trajectory: "Trajetória",
@@ -40,29 +45,34 @@ const translations = {
 
     hero_role: "Desenvolvedor de software",
 
-    hero_desc_1: "<strong>Desenvolvedor de software</strong> com experiência na criação de aplicações <strong>front-end e back-end</strong>. Atuo no desenvolvimento de soluções para a administração pública, utilizando Angular, TypeScript e Spring Boot, além de desenvolver projetos independentes com foco em funcionalidade, desempenho e experiência do usuário.",
-    hero_desc_2: "Sou graduado em <strong>Análise e Desenvolvimento de Sistemas</strong> pela Fatec de Mogi das Cruzes (2023–2026), onde construí minha base como desenvolvedor. Atualmente curso <strong>Engenharia de Software</strong> na Universidade de Mogi das Cruzes, aprofundando meus conhecimentos em arquitetura de software e desenvolvimento de sistemas.",
-    hero_desc_3: "Tenho experiência com <strong>Scrum e Kanban</strong>, incluindo organização de sprints e acompanhamento de tarefas, além de <strong>levantamento de requisitos</strong>, documentação de regras de negócio, modelagem de processos com BPMN e controle de qualidade.",
-    hero_desc_4: "Neste portfólio, <strong>desenvolvido em React</strong>, apresento meus projetos, experiências profissionais, conhecimentos técnicos e minha evolução como desenvolvedor.",
+hero_desc_1: "Sou <strong>desenvolvedor de software</strong> com experiência na construção de aplicações web front-end e back-end, utilizando principalmente Angular, React, JavaScript, TypeScript, Java, Spring Boot, Node.js e MySQL. Desenvolvo projetos que abrangem desde a criação de interfaces responsivas até a implementação de APIs REST, integração com bancos de dados, autenticação e regras de negócio.",
 
-    hero_desc_mobile_1: "Sou <strong>desenvolvedor de software</strong> com experiência em aplicações <strong>front-end e back-end</strong>, atuando no desenvolvimento de sistemas para a Prefeitura de Mogi das Cruzes e em projetos independentes.",
-    hero_desc_mobile_2: "Sou graduado em <strong>Análise e Desenvolvimento de Sistemas</strong> pela Fatec de Mogi das Cruzes e atualmente curso <strong>Engenharia de Software</strong> na Universidade de Mogi das Cruzes.",
-    hero_desc_mobile_3: "Tenho experiência com <strong>Scrum e Kanban</strong>, <strong>levantamento de requisitos</strong>, documentação, modelagem de processos e controle de qualidade.",
-    hero_desc_mobile_4: "Neste portfólio, <strong>desenvolvido em React</strong>, apresento meus projetos e minha evolução como desenvolvedor.",
+hero_desc_2: "Sou graduado em <strong>Análise e Desenvolvimento de Sistemas</strong> pela Fatec de Mogi das Cruzes (2023–2026), onde construí minha base como desenvolvedor. Atualmente curso <strong>Engenharia de Software</strong> pela Universidade de Mogi das Cruzes (UMC). Minha formação abrange arquitetura de software, programação orientada a objetos, modelagem de sistemas e gerenciamento de projetos.",
 
+hero_desc_3: "Possuo experiência com <strong>metodologias ágeis</strong>, especialmente Scrum e Kanban, organização de sprints e acompanhamento de entregas. Também atuo com <strong>levantamento e análise de requisitos</strong>, documentação de regras de negócio, modelagem de processos com BPMN, diagramas UML, prototipação de interfaces e qualidade de software.",
     cv_portuguese: "Português",
     cv_english: "Inglês",
 
-    about_title: "Sobre mim",
+    about_title: "Sobre Mim",
 
-    feature_1_title: "Full Stack & Arquitetura",
+    feature_1_title: "Desenvolvimento de software",
     feature_1_text: "<strong>Desenvolvo aplicações</strong> utilizando Angular, React, Spring Boot e Node.js. Atualmente também exploro Flutter e Dart.",
     feature_2_title: "Metodologias Ágeis",
-    feature_2_text: "<strong>Participo do levantamento de requisitos</strong> com clientes e equipes, contribuindo para a definição de regras de negócio, documentação e validação das entregas.",
-    feature_3_title: "UI/UX & Dados",
-    feature_3_text: "<strong>Desenvolvo protótipos</strong> no Figma e visualizações de dados com Power BI, conectando design, análise de informações e tomada de decisão.",
+    feature_2_text: "Scrum, Kanban, organização de sprints e acompanhamento de tarefas.",
+    feature_3_title: "Análise de sistemas e qualidade",
+    feature_3_text: "Levantamento de requisitos, regras de negócio, BPMN, documentação e controle de qualidade.",
 
-    journey_title: "Trajetória Profissional",
+    journey_title: "Trajetória",
+    journey_work: "Experiência profissional",
+    journey_education: "Formação acadêmica",
+    journey_education_umc_title: "Engenharia de Software",
+    journey_education_umc_role: "Universidade de Mogi das Cruzes (UMC)",
+    journey_education_umc_period: "Em andamento",
+    journey_education_umc_text: "<p>Competências:</p>",
+    journey_education_fatec_title: "Análise e Desenvolvimento de Sistemas",
+    journey_education_fatec_role: "Fatec de Mogi das Cruzes",
+    journey_education_fatec_period: "2023 – 2026",
+    journey_education_fatec_text: "<p>Competências:</p>",
 
     exp_1_title: "BootComp Tecnologia",
     exp_1_role: "Suporte Técnico",
@@ -96,9 +106,6 @@ const translations = {
 
     certificate_database_title: "Banco de Dados SQL",
     certificate_database_desc: "Curso de bancos de dados relacionais, abrangendo conceitos fundamentais, consultas avançadas em SQL, modelagem de dados e otimização de consultas.",
-
-    certificate_logic_title: "Lógica de Programação",
-    certificate_logic_desc: "Curso introdutório de lógica de programação pelo programa GFT Start #6, com foco em algoritmos e estruturas de dados utilizando JavaScript.",
 
     certificate_ia_title: "Inteligência Artificial",
     certificate_ia_desc: "Imersão em inteligência artificial abordando fundamentos de machine learning, deep learning, Python, redes neurais, processamento de linguagem natural, análise de dados e técnicas de elaboração de prompts.",
@@ -217,8 +224,16 @@ const translations = {
     footer_back_to_top: "Voltar ao topo",
     footer_social_title: "Redes sociais",
 
-    contact_info_title: "Vamos conversar?",
-    contact_info_text: "Estou disponível para novos projetos e oportunidades.",
+    contact_info_title: "Canais de contato",
+    contact_section_title: "Entre em contato",
+    contact_panel_title: "Informações de contato",
+    contact_copy_email: "Copiar endereço de e-mail",
+    form_required_name: "Nome é obrigatório",
+    form_required_email: "E-mail é obrigatório",
+    form_invalid_email: "E-mail inválido",
+    form_required_subject: "Assunto é obrigatório",
+    form_required_message: "Mensagem é obrigatória",
+    form_invalid: "Por favor, corrija os erros no formulário.",
     contact_form_title: "Envie sua mensagem",
 
     form_name: "Seu nome",
@@ -240,6 +255,11 @@ const translations = {
   },
 
   en: {
+    cert_collection: "Certificate collection",
+    cert_loading: "Loading certificate",
+    cert_image_error: "Unable to load image.",
+    cert_close: "Close certificate",
+    cert_original: "Open original image",
     menu_about: "About Me",
     menu_methodologies: "Career Journey",
     menu_certificates: "Certificates",
@@ -249,6 +269,7 @@ const translations = {
     menu_contact: "Contact",
     btn_translate: "EN/PT",
     cv_button: "Download Resume",
+    about_cv_button: "Resume",
 
     sticky_about: "About Me",
     sticky_trajectory: "Career Journey",
@@ -279,10 +300,11 @@ const translations = {
 
     hero_role: "Software Developer",
 
-    hero_desc_1: "I'm a <strong>software developer</strong> experienced in building <strong>front-end and back-end applications</strong>. I develop software solutions for local government using Angular, TypeScript, and Spring Boot, while also creating independent projects focused on functionality, performance, and user experience.",
-    hero_desc_2: "I hold a degree in <strong>Systems Analysis and Development</strong> from Fatec Mogi das Cruzes (2023–2026), where I built my foundation as a developer. I'm currently pursuing a degree in <strong>Software Engineering</strong> at the University of Mogi das Cruzes, expanding my knowledge of software architecture and systems development.",
-    hero_desc_3: "I have experience with <strong>Scrum and Kanban</strong>, including sprint planning and task tracking, as well as <strong>requirements gathering</strong>, business rule documentation, BPMN process modeling, and quality assurance.",
-    hero_desc_4: "In this portfolio, <strong>built with React</strong>, I showcase my projects, professional experience, technical skills, and growth as a software developer.",
+hero_desc_1: "I am a <strong>software developer</strong> with experience building front-end and back-end web applications, primarily using Angular, React, JavaScript, TypeScript, Java, Spring Boot, Node.js, and MySQL. I develop projects ranging from responsive user interfaces to REST API implementation, database integration, authentication, and business logic.",
+
+hero_desc_2: "I hold a degree in <strong>Systems Analysis and Development</strong> from Fatec Mogi das Cruzes (2023–2026), where I built my foundation as a developer. I am currently pursuing a degree in <strong>Software Engineering</strong> at the University of Mogi das Cruzes (UMC). My academic background encompasses software architecture, object-oriented programming, systems modeling, and project management.",
+
+hero_desc_3: "I have experience with <strong>agile methodologies</strong>, particularly Scrum and Kanban, including sprint planning and delivery tracking. I also work with <strong>requirements gathering and analysis</strong>, business rule documentation, business process modeling with BPMN, UML diagrams, interface prototyping, and software quality assurance.",
 
     hero_desc_mobile_1: "I'm a <strong>software developer</strong> experienced in building <strong>front-end and back-end applications</strong>, working on systems for the Mogi das Cruzes City Hall and independent software projects.",
     hero_desc_mobile_2: "I hold a degree in <strong>Systems Analysis and Development</strong> from Fatec Mogi das Cruzes and am currently pursuing a degree in <strong>Software Engineering</strong> at the University of Mogi das Cruzes.",
@@ -294,14 +316,24 @@ const translations = {
 
     about_title: "About Me",
 
-    feature_1_title: "Full Stack & Architecture",
+    feature_1_title: "Software development",
     feature_1_text: "<strong>I build applications</strong> using Angular, React, Spring Boot, and Node.js. I'm also currently exploring Flutter and Dart.",
     feature_2_title: "Agile Methodologies",
-    feature_2_text: "<strong>I participate in requirements gathering</strong> with clients and teams, contributing to business rule definition, documentation, and delivery validation.",
-    feature_3_title: "UI/UX & Data",
-    feature_3_text: "<strong>I create prototypes</strong> in Figma and data visualizations with Power BI, connecting design, data analysis, and decision-making.",
+    feature_2_text: "Scrum, Kanban, sprint planning and task tracking.",
+    feature_3_title: "Systems analysis and quality",
+    feature_3_text: "Requirements gathering, business rules, BPMN, documentation and quality assurance.",
 
-    journey_title: "Professional Journey",
+    journey_title: "Career Journey",
+    journey_work: "Professional experience",
+    journey_education: "Education",
+    journey_education_umc_title: "Software Engineering",
+    journey_education_umc_role: "University of Mogi das Cruzes (UMC)",
+    journey_education_umc_period: "In progress",
+    journey_education_umc_text: "<p>Bachelor’s degree in Software Engineering.</p>",
+    journey_education_fatec_title: "Systems Analysis and Development",
+    journey_education_fatec_role: "Fatec Mogi das Cruzes",
+    journey_education_fatec_period: "2023 – 2026",
+    journey_education_fatec_text: "<p>Completed technology degree.</p>",
 
     exp_1_title: "BootComp Tecnologia",
     exp_1_role: "Technical Support",
@@ -335,9 +367,6 @@ const translations = {
 
     certificate_database_title: "SQL Databases",
     certificate_database_desc: "Relational database course covering fundamental concepts, advanced SQL queries, data modeling, and query optimization.",
-
-    certificate_logic_title: "Programming Logic",
-    certificate_logic_desc: "Introductory programming logic course through the GFT Start #6 program, focusing on algorithms and data structures using JavaScript.",
 
     certificate_ia_title: "Artificial Intelligence",
     certificate_ia_desc: "Artificial intelligence immersion program covering machine learning, deep learning, Python, neural networks, natural language processing, data analysis, and prompt engineering techniques.",
@@ -456,8 +485,16 @@ const translations = {
     footer_back_to_top: "Back to top",
     footer_social_title: "Social Media",
 
-    contact_info_title: "Let's talk?",
-    contact_info_text: "I'm available for new projects and opportunities.",
+    contact_info_title: "Contact channels",
+    contact_section_title: "Get in touch",
+    contact_panel_title: "Contact information",
+    contact_copy_email: "Copy email address",
+    form_required_name: "Name is required",
+    form_required_email: "Email is required",
+    form_invalid_email: "Invalid email",
+    form_required_subject: "Subject is required",
+    form_required_message: "Message is required",
+    form_invalid: "Please correct the form errors.",
     contact_form_title: "Send Me a Message",
 
     form_name: "Your Name",

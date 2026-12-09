@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
+import CurriculumDropdown, { CURRICULA } from './shared/CurriculumDropdown';
 
 const NAV_ITEMS = [
   { id: 'sobre-mim', textKey: 'menu_about' },
@@ -11,35 +12,18 @@ const NAV_ITEMS = [
   { id: 'form-section', textKey: 'menu_contact' }
 ];
 
-const CV_ITEMS = [
-  {
-    key: 'cv_portuguese',
-    href: '/assets/CV/matheus_abib_curriculo.pdf',
-    language: 'PT',
-    icon: 'bi bi-file-earmark-person'
-  },
-  {
-    key: 'cv_english',
-    href: '/assets/CV/matheus_abib_resume.pdf',
-    language: 'EN',
-    icon: 'bi bi-file-earmark-person'
-  }
-];
-
 const Header = () => {
-  const { t, toggleLanguage, currentLanguage } = useTranslation();
+  const { t, toggleLanguage, language } = useTranslation();
 
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const [progress, setProgress] = useState(0);
   const [mobileNavActive, setMobileNavActive] = useState(false);
-  const [isCvDropdownOpen, setIsCvDropdownOpen] = useState(false);
 
   const headerRef = useRef(null);
-  const cvDropdownRef = useRef(null);
 
   const closeMenus = () => {
     setMobileNavActive(false);
-    setIsCvDropdownOpen(false);
   };
 
   const scrollToSection = (id) => {
@@ -82,12 +66,16 @@ const Header = () => {
 
   const handleLanguageChange = () => {
     toggleLanguage();
-    setIsCvDropdownOpen(false);
   };
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
+      const maximum = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(maximum > 0 ? Math.min(100, Math.max(0, window.scrollY / maximum * 100)) : 0);
+      const visible = window.scrollY > 24;
+      setScrolled(visible);
+
+      if (!visible) closeMenus();
 
       const offset = (headerRef.current?.offsetHeight || 80) + 100;
       const position = window.scrollY + offset;
@@ -102,17 +90,19 @@ const Header = () => {
         }
       });
 
-      setActiveSection(current);
+      setActiveSection(maximum > 0 && window.scrollY >= maximum - 2 ? NAV_ITEMS[NAV_ITEMS.length - 1].id : current);
     };
 
     window.addEventListener('scroll', handleScroll, {
       passive: true
     });
 
+    window.addEventListener('resize', handleScroll);
     handleScroll();
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
     };
   }, []);
 
@@ -128,26 +118,15 @@ const Header = () => {
   }, [mobileNavActive]);
 
   useEffect(() => {
-    const handleOutsideClick = (event) => {
-      if (
-        cvDropdownRef.current &&
-        !cvDropdownRef.current.contains(event.target)
-      ) {
-        setIsCvDropdownOpen(false);
-      }
-    };
-
     const handleEscape = (event) => {
       if (event.key === 'Escape') {
         closeMenus();
       }
     };
 
-    document.addEventListener('pointerdown', handleOutsideClick);
     document.addEventListener('keydown', handleEscape);
 
     return () => {
-      document.removeEventListener('pointerdown', handleOutsideClick);
       document.removeEventListener('keydown', handleEscape);
     };
   }, []);
@@ -172,41 +151,12 @@ const Header = () => {
       </li>
     ));
 
-  const renderCvItems = () =>
-    CV_ITEMS.map((item) => (
-      <li key={item.key}>
-        <a
-          href={item.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="dropdown-item-cv"
-          onClick={() => setIsCvDropdownOpen(false)}
-        >
-          <span className="cv-item-icon">
-            <i className={item.icon} aria-hidden="true"></i>
-          </span>
-
-          <span className="cv-item-content">
-            <span data-translate={item.key}>
-              {t(item.key)}
-            </span>
-
-            <small>{item.language}</small>
-          </span>
-
-          <i
-            className="bi bi-arrow-up-right cv-item-arrow"
-            aria-hidden="true"
-          ></i>
-        </a>
-      </li>
-    ));
-
   return (
     <>
       <header
         id="header"
         ref={headerRef}
+        aria-hidden={!scrolled}
         className={`header ${scrolled ? 'scrolled' : ''}`}
       >
         <div className="header-shell">
@@ -233,45 +183,7 @@ const Header = () => {
           </nav>
 
           <div className="header-actions">
-            <div
-              ref={cvDropdownRef}
-              className={`cv-dropdown ${
-                isCvDropdownOpen ? 'open' : ''
-              }`}
-            >
-              <button
-                type="button"
-                className="btn-cv"
-                onClick={() =>
-                  setIsCvDropdownOpen((previous) => !previous)
-                }
-                aria-expanded={isCvDropdownOpen}
-                aria-haspopup="true"
-                aria-label={t('header_cv')}
-              >
-                <i
-                  className="bi bi-file-earmark-arrow-down"
-                  aria-hidden="true"
-                ></i>
-
-                <span data-translate="header_cv">
-                  {t('header_cv')}
-                </span>
-
-                <i
-                  className={`bi bi-chevron-down cv-chevron ${
-                    isCvDropdownOpen ? 'rotated' : ''
-                  }`}
-                  aria-hidden="true"
-                ></i>
-              </button>
-
-              {isCvDropdownOpen && (
-                <ul className="dropdown-menu-cv">
-                  {renderCvItems()}
-                </ul>
-              )}
-            </div>
+            <CurriculumDropdown direction="down" visible={scrolled && !mobileNavActive} />
 
             <button
               type="button"
@@ -279,7 +191,7 @@ const Header = () => {
               onClick={handleLanguageChange}
               aria-label={t('btn_translate')}
               title={t('btn_translate')}
-              data-language={currentLanguage}
+              data-language={language}
             >
               <i
                 className="bi bi-translate"
@@ -314,6 +226,9 @@ const Header = () => {
                 aria-hidden="true"
               ></i>
             </button>
+          </div>
+          <div className="header-progress" role="progressbar" aria-label={language === 'pt' ? 'Progresso de leitura' : 'Reading progress'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
+            <div className="header-progress-fill" style={{ clipPath: `inset(0 ${100 - progress}% 0 0)` }} />
           </div>
         </div>
       </header>
@@ -359,7 +274,7 @@ const Header = () => {
               </span>
 
               <div className="mobile-cv-links">
-                {CV_ITEMS.map((item) => (
+                {CURRICULA.map((item) => (
                   <a
                     key={item.key}
                     href={item.href}
@@ -369,7 +284,7 @@ const Header = () => {
                     onClick={closeMenus}
                   >
                     <i
-                      className={item.icon}
+                      className={`bi ${item.icon}`}
                       aria-hidden="true"
                     ></i>
 

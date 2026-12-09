@@ -1,0 +1,90 @@
+.curriculum-dropdown {
+  position: relative;
+  z-index: 2;
+}
+
+.curriculum-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  font-family: var(--default-font);
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.curriculum-trigger {
+  gap: .6rem;
+  padding: 0 .85rem;
+  border-color: var(--accent-color);
+  background: var(--accent-color);
+  color: var(--contrast-color);
+  font-size: .85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.curriculum-trigger .bi-chevron-down,
+.curriculum-trigger .bi-chevron-up {
+  font-size: .7rem;
+}
+
+.curriculum-options {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + .5rem);
+  left: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: .35rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--background-color);
+  list-style: none;
+}
+
+.curriculum-options a {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .75rem;
+  border-radius: var(--radius-sm);
+  color: var(--fg) !important;
+  font-size: .85rem;
+  white-space: normal;
+}
+
+.curriculum-options a .bi-arrow-up-right {
+  margin-left: auto;
+  font-size: .75rem;
+}
+
+.curriculum-trigger:focus-visible,
+.curriculum-options a:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+ .curriculum-dropdown--down .curriculum-options {
+  top: calc(100% + .5rem);
+  bottom: auto;
+  left: auto;
+  right: 0;
+}
+
+.curriculum-options { width: max-content; max-width: calc(100vw - 28px); }
+
+@media (hover: hover) and (pointer: fine) {
+  .curriculum-trigger:hover { background: var(--accent-strong); border-color: var(--accent-strong); filter: brightness(1.1); }
+  .curriculum-options a:hover { background: var(--surface-2); color: var(--accent-color) !important; }
+}
+
+@media (max-width: 480px) {
+  .header-actions .curriculum-dropdown { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curriculum-trigger { transition: none; }
+}

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
+import Panel from './shared/Panel';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -38,7 +39,7 @@ const Footer = () => {
     {
       name: 'WhatsApp',
       icon: 'bi bi-whatsapp',
-      href: 'https://wa.me/11975072008',
+      href: 'https://wa.me/5511975072008',
       tooltip: '(11) 97507-2008'
     },
     {
@@ -192,7 +193,8 @@ const Footer = () => {
                 {t('footer_newsletter_text')}
               </p>
 
-              <div className="cta-card">
+              <Panel className="cta-card">
+                <div className="footer-cta-content">
                 <div className="cta-icon">
                   <i
                     className="bi bi-chat-dots"
@@ -218,7 +220,8 @@ const Footer = () => {
                     aria-hidden="true"
                   ></i>
                 </a>
-              </div>
+                </div>
+              </Panel>
             </div>
           </div>
         </div>

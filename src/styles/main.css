@@ -1,4 +1,7 @@
 @import './variables.css';
+
+@import './components/section.css';
+@import './components/panel.css';
 @import './components/header.css';
 @import './components/inicio.css';
 @import './components/sobre-mim.css';
@@ -66,57 +69,6 @@ textarea {
   text-size-adjust: 100%;
 }
 
-section,
-.section {
-  color: var(--default-color);
-  padding: 80px 0 80px;
-  scroll-margin-top: 98px;
-  overflow: hidden;
-  position: relative;
-  border-bottom: none;
-}
-
-.section-title {
-  text-align: center;
-  position: relative;
-  margin-bottom: clamp(2rem, 4vw, 3rem);
-}
-
-.section-title h2 {
-  font-weight: 700;
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-  font-size: 3rem;
-  position: relative;
-  color: var(--heading-color);
-}
-
-.section-title h2:before {
-  content: "";
-  position: absolute;
-  display: block;
-  width: 80px;
-  height: 3px;
-  background: var(--fg-faint);
-  left: 0;
-  right: 0;
-  bottom: 0;
-  margin: auto;
-}
-
-.section-title h2::after {
-  content: "";
-  position: absolute;
-  display: block;
-  width: 40px;
-  height: 3px;
-  background: var(--accent-color);
-  left: 0;
-  right: 0;
-  bottom: 0;
-  margin: auto;
-}
-
 .translations {
   display: none;
 }
@@ -181,40 +133,6 @@ section,
     transform: rotate(360deg);
   }
 }
-.section-sticky-label {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 3rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--fg-muted);
-}
-
-.section-sticky-label::before {
-  content: '';
-  width: 40px;
-  height: 1px;
-  background: var(--accent-color);
-}
-
-.container,
-.hero-content-left {
-  max-width: 1600px !important;
-  padding: 0 3% !important;
-  margin: 0 auto !important;
-  width: 100% !important;
-}
-
-.container-narrow {
-  max-width: 1250px;
-  padding: 0 2rem;
-  margin: 0 auto;
-  position: relative;
-  z-index: 2;
-}
 
 .scroll-top {
   position: fixed;
@@ -247,8 +165,6 @@ section,
   visibility: visible;
   opacity: 1;
 }
-
-
 
 @keyframes animate-preloader {
   0% {
@@ -312,44 +228,6 @@ section,
   }
 }
 
-@media (max-width: 992px) {
-  section,
-  .section {
-    padding: 60px 0 60px;
-    scroll-margin-top: 80px;
-  }
-
-  .section-title h2 {
-    font-size: 2.2rem;
-  }
-
-  .container {
-    padding: 0 4%;
-  }
-}
-
-@media (max-width: 768px) {
-  section,
-  .section {
-    padding: 40px 0 40px;
-  }
-
-  .section-title h2 {
-    font-size: 1.8rem;
-  }
-
-  .container {
-    padding: 0 5%;
-  }
-}
-
-@media (max-width: 420px) {
-  .container,
-  .hero-content-left {
-    padding: 0 4% !important;
-  }
-}
-
 @media (hover: none) and (pointer: coarse) {
   [class*="hover"] {
     transform: none !important;
@@ -357,7 +235,6 @@ section,
   }
 
   .tech-card:hover,
-  .feature-card:hover,
   .portfolio-card:hover,
   .cert-preview-card:hover,
   .contact-link:hover,
@@ -377,14 +254,12 @@ section,
   .social-icon-btn:hover,
   .btn-glass:hover,
   .glass-card:hover,
-  .feature-card-02:hover,
   .btn-cv:hover,
   .btn-translate:hover,
   .mobile-nav-toggle:hover,
   .mobile-nav-close:hover,
   .cert-accordion-header:hover,
   .cert-accordion-view-btn:hover,
-  .feature-card:hover .feature-icon,
   .skill-item:hover,
   .journey-card:hover,
   .github-badge:hover,
@@ -407,15 +282,6 @@ section,
     color: var(--fg-muted) !important;
     transform: none !important;
     border-color: var(--hairline) !important;
-  }
-
-  .feature-card:hover .feature-icon {
-    background: var(--surface-2) !important;
-    transform: none !important;
-  }
-
-  .feature-card:hover .feature-icon i {
-    color: var(--green-soft) !important;
   }
 
   .journey-card:hover {
