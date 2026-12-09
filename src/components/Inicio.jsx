@@ -324,11 +324,6 @@ const Inicio = () => {
                 <strong>{stat.value}</strong><span>{stat.label}</span>
               </button>
             ))}
-            <div className="hero-stat-explore">
-          <button type="button" onClick={() => scrollToSection('sobre-mim')} className="hero-explore" aria-label={t('menu_about')}>
-            <i className="bi bi-arrow-down" aria-hidden="true" />
-          </button>
-            </div>
           </div>
         </Panel>
       </div>
