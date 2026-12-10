@@ -21,11 +21,11 @@
   border-right: 1px solid var(--hairline);
 }
 
-.contact-column-title {
+.contact-column-title { font-family: var(--heading-font);
   margin: 0;
   color: var(--fg);
   font-size: var(--type-panel);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 .contact-info-links {
@@ -93,8 +93,8 @@
   gap: .25rem;
 }
 
-.contact-link-label { font-size: var(--type-subtitle); font-weight: 600; }
-.contact-link-value { font-size: var(--type-secondary); font-weight: 500; color: var(--fg-muted); overflow-wrap: anywhere; }
+.contact-link-label { font-family: var(--heading-font); font-size: var(--type-subtitle); font-weight: var(--weight-semibold); }
+.contact-link-value { font-size: var(--type-secondary); font-weight: var(--weight-medium); color: var(--fg-muted); overflow-wrap: anywhere; }
 .contact-link-arrow { color: var(--contact-accent); flex-shrink: 0; font-size: .85rem; }
 
 .contact-form {
@@ -141,14 +141,14 @@
   color: var(--fg);
   font-family: var(--default-font);
   font-size: var(--type-label);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   line-height: 1.5;
 }
 
 .contact-form .form-group label .required {
   margin: 0;
   color: var(--red-soft);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 .contact-form .input-wrapper {
@@ -189,7 +189,7 @@
   color: var(--fg);
   font-family: var(--default-font);
   font-size: var(--type-body);
-  font-weight: 400;
+  font-weight: var(--weight-regular);
   line-height: 1.7;
   letter-spacing: 0;
   transition:
@@ -238,7 +238,7 @@
   color: var(--red-soft);
   font-family: var(--default-font);
   font-size: var(--type-caption);
-  font-weight: 400;
+  font-weight: var(--weight-regular);
   line-height: 1.5;
 }
 
@@ -263,7 +263,7 @@
   color: var(--contrast-color);
   font-family: var(--default-font);
   font-size: var(--type-button);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   line-height: 1.5;
   cursor: pointer;
   transition:
@@ -316,7 +316,7 @@
   border-radius: var(--radius-md);
   font-family: var(--default-font);
   font-size: var(--type-notice);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   line-height: 1.7;
   text-align: left;
   animation: contactResponseIn 0.3s ease both;
@@ -381,7 +381,7 @@
   color: var(--fg);
   font-family: var(--default-font);
   font-size: var(--type-notice);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   line-height: 1.5;
 }
 

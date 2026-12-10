@@ -24,9 +24,9 @@
   padding-right: 16px;
 }
 
-.inventory-number {
+.inventory-number { font-family: var(--mono-font); font-size: var(--type-number); font-weight: var(--weight-medium);
   color: var(--category-accent);
-  font: 500 0.85rem monospace;
+  
   letter-spacing: 0.08em;
 }
 
@@ -34,7 +34,7 @@
   margin: 0;
   font-family: var(--heading-font);
   font-size: var(--type-subtitle);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   color: var(--heading-color);
 }
 
@@ -68,7 +68,7 @@
 
 .inventory-skill span {
   color: var(--fg-muted-2);
-  font-size: var(--type-label); font-weight: 500;
+  font-size: var(--type-label); font-weight: var(--weight-medium);
   line-height: 1.4;
   text-align: center;
   overflow-wrap: anywhere;

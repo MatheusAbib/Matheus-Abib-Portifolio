@@ -87,7 +87,7 @@
   gap: 0.75rem;
   color: var(--fg-muted);
   font-size: var(--type-label);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   letter-spacing: 2px;
   text-transform: uppercase;
 }
@@ -108,8 +108,8 @@
   margin: 0;
   color: var(--heading-color);
   font-family: var(--heading-font);
-  font-size: clamp(1.8rem, 3vw, 2.65rem);
-  font-weight: 700;
+  font-size: var(--type-section);
+  font-weight: var(--weight-bold);
   line-height: 1.2;
   letter-spacing: -0.035em;
 }

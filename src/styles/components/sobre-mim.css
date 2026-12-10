@@ -44,17 +44,17 @@
   margin: 0;
   color: var(--fg);
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   line-height: 1.35;
   letter-spacing: -.025em;
 }
 
-.about-topic-number {
+.about-topic-number { font-family: var(--mono-font); font-size: var(--type-number); font-weight: var(--weight-medium);
   flex-shrink: 0;
   color: var(--topic-accent);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: var(--type-caption);
-  font-weight: 400;
+  
+  
+  
   letter-spacing: .02em;
   font-variant-numeric: tabular-nums;
 }
@@ -62,13 +62,13 @@
 .about-topic p {
   margin: 0;
   color: var(--fg-muted-2);
-  font-size: 1rem; font-weight: 400;
+  font-size: 1rem; font-weight: var(--weight-regular);
   line-height: 1.7;
 }
 
 .about-topic strong {
   color: var(--fg);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 .about-profile-list {
@@ -104,7 +104,7 @@
   margin: 0;
   color: var(--fg-muted-2);
   font-size: var(--type-label);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   line-height: 1.5;
 }
 
@@ -125,7 +125,7 @@
   padding-inline-start: calc(32px + .65rem);
   color: var(--fg);
   font-size: var(--type-secondary);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -157,7 +157,7 @@
   white-space: nowrap;
   color: var(--fg-muted-2);
   font-size: var(--type-caption);
-  font-weight: 400;
+  font-weight: var(--weight-regular);
 }
 
 .about-actions {
@@ -228,7 +228,7 @@
   color: #303522;
   font-family: var(--default-font);
   font-size: var(--type-notice);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   line-height: 1.4;
   opacity: 0;
   visibility: hidden;

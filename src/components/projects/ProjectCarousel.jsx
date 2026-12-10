@@ -18,7 +18,7 @@ const getRelativePosition = (index, activeIndex, length) => {
   return difference;
 };
 
-export default function ProjectCarousel({ projects: filteredProjects }) {
+export default function ProjectCarousel({ projects: filteredProjects, onOpen }) {
   const { t } = useTranslation();
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -65,11 +65,6 @@ export default function ProjectCarousel({ projects: filteredProjects }) {
   const goToPrevious = () => goToProject(activeIndex - 1);
   const goToNext = () => goToProject(activeIndex + 1);
 
-  const openProject = (project) => {
-    if (!project.live) return;
-
-    window.open(project.live, '_blank', 'noopener,noreferrer');
-  };
 
   const handleTouchStart = (event) => {
     touchStartXRef.current = event.touches[0].clientX;
@@ -184,13 +179,13 @@ export default function ProjectCarousel({ projects: filteredProjects }) {
                 aria-hidden={!isActive}
                 onClick={() => {
                   if (isActive) {
-                    openProject(project);
+                    onOpen(project);
                   } else if (isVisible) {
                     goToProject(index);
                   }
                 }}
               >
-                <ProjectCard project={project} isActive={isActive} eager={isVisible} />
+                <ProjectCard onOpen={onOpen} project={project} isActive={isActive} eager={isVisible} />
               </article>
             );
           })}

@@ -34,12 +34,12 @@
   padding-block: 8px;
 }
 
-.portfolio-panel-title {
+.portfolio-panel-title { font-family: var(--heading-font);
   margin: 0;
   min-width: 0;
   color: var(--heading-color);
   font-size: var(--type-panel);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   line-height: 1.35;
   overflow-wrap: anywhere;
 }

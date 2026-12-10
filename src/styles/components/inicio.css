@@ -151,8 +151,8 @@
 .hero-stat { --stat-color: #a9b18a; display: flex; align-items: center; justify-content: center; gap: 16px; min-width: 0; padding: 8px 12px; border: 0; border-right: 1px solid var(--hairline); background: transparent; color: var(--fg); font-family: var(--default-font); cursor: pointer; transition: background-color .2s; }
 .hero-stat:nth-child(2) { --stat-color: #d2b66d; }
 .hero-stat:nth-child(3) { --stat-color: #b87e70;  border-right: 0; }
-.hero-stat strong { font-size: clamp(1.5rem, 2.5vw, 2.4rem); line-height: 1.1; font-weight: 600; color: var(--stat-color); font-variant-numeric: tabular-nums; }
-.hero-stat span { font-size: var(--type-secondary); font-weight: 500; color: var(--fg-muted-2); }
+.hero-stat strong { font-size: clamp(1.5rem, 2.5vw, 2.4rem); line-height: 1.1; font-weight: var(--weight-semibold); color: var(--stat-color); font-variant-numeric: tabular-nums; }
+.hero-stat span { font-size: var(--type-secondary); font-weight: var(--weight-medium); color: var(--fg-muted-2); }
 .hero-stat:hover { background: var(--surface-2); }
 .hero-stat:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; }
 @media (max-width: 768px) {
@@ -162,13 +162,13 @@
 }
 @media (prefers-reduced-motion: reduce) { .hero-stat { transition: none; } }
 .hero-introduction { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-width: 0; padding: 20px 0; gap: clamp(18px, 2.6vh, 32px); }
-.hero-role { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--fg-muted-2); font-size: var(--type-secondary); font-weight: 500; letter-spacing: .015em; }
+.hero-role { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--fg-muted-2); font-size: var(--type-secondary); font-weight: var(--weight-medium); letter-spacing: .015em; }
 .hero-role span { width: 32px; height: 2px; background: var(--accent-color); flex-shrink: 0; }
-.hero-introduction h1 { margin: 0; color: var(--fg); font-size: clamp(3.4rem, 9.8vw, 9.8rem); font-weight: 700; line-height: .94; letter-spacing: -.045em; }
+.hero-introduction h1 { margin: 0; color: var(--fg); font-size: clamp(3.4rem, 9.8vw, 9.8rem); font-weight: var(--weight-extrabold); line-height: .94; letter-spacing: -.045em; }
 .hero-introduction h1 span { display: block; }
 .hero-details { position: relative; width: min(100%, 590px); border-block: 1px solid var(--hairline); padding: 15px 0; }
 .hero-specialties { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 24px; list-style: none; padding: 0; margin: 0; }
-.hero-specialties li { --skill-color: #a9b18a; display: inline-flex; align-items: center; gap: 8px; color: var(--fg-muted-2); font-size: var(--type-body); font-weight: 400; background: none; border: 0; padding: 0; box-shadow: none; text-shadow: none; }
+.hero-specialties li { --skill-color: #a9b18a; display: inline-flex; align-items: center; gap: 8px; color: var(--fg-muted-2); font-size: var(--type-body); font-weight: var(--weight-regular); background: none; border: 0; padding: 0; box-shadow: none; text-shadow: none; }
 .hero-specialties li:nth-child(2) { --skill-color: #d2b66d; }
 .hero-specialties li:nth-child(3) { --skill-color: #b87e70; }
 .hero-specialties li:nth-child(4) { --skill-color: #c18b97; }
@@ -176,7 +176,7 @@
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .hero-projects, .hero-contact, .hero-language { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid var(--hairline); border-radius: var(--radius-sm); color: var(--fg); background: var(--surface-1); font-family: var(--default-font); font-size: var(--type-button); cursor: pointer; transition: color .2s, border-color .2s, background-color .2s; box-shadow: none; }
 .hero-language { min-height: 42px; padding: 0 14px; }
-.hero-projects, .hero-contact { height: 42px; padding: 0 16px; font-size: var(--type-button); font-weight: 600; box-shadow: none; }
+.hero-projects, .hero-contact { height: 42px; padding: 0 16px; font-size: var(--type-button); font-weight: var(--weight-semibold); box-shadow: none; }
 .hero-projects i, .hero-contact i { font-size: 1rem; }
 .hero-projects { background: var(--surface-2); backdrop-filter: blur(8px); }
 .hero-contact { background: transparent; border-color: var(--hairline); }

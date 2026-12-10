@@ -35,7 +35,16 @@
   --space-10: 128px;
 
   --default-font: "Poppins", system-ui, -apple-system, sans-serif;
-  --heading-font: "Poppins", sans-serif;
+  --heading-font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --type-section: clamp(1.8rem, 3vw, 2.65rem);
+  --type-project-heading: clamp(1.4rem, 2.5vw, 2.15rem);
+  --type-number: .85rem;
   --nav-font: "Poppins", sans-serif;
 
   scroll-behavior: smooth;

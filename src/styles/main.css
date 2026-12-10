@@ -32,6 +32,7 @@
 }
 
 body {
+  font-family: var(--default-font);
   background-color: var(--background-color);
   color: var(--default-color);
 }
@@ -60,6 +61,7 @@ h5,
 h6 {
   color: var(--heading-color);
   font-family: var(--heading-font);
+  font-weight: var(--weight-semibold);
 }
 
 input,
@@ -116,7 +118,7 @@ textarea {
 .preloader-content p {
   color: var(--fg-muted);
   font-size: 0.85rem;
-  font-weight: 400;
+  font-weight: var(--weight-regular);
   font-family: var(--heading-font);
   letter-spacing: 2px;
   margin: 0;

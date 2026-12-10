@@ -1,52 +1,37 @@
-import React, { createContext, useContext, useEffect, useRef } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import Lenis from 'lenis';
 
 const LenisContext = createContext(null);
 
-export const useLenis = () => {
-  const context = useContext(LenisContext);
-  return context;
-};
+export const useLenis = () => useContext(LenisContext);
+
 export const LenisProvider = ({ children }) => {
-  const lenisRef = useRef(null);
+  const [lenis, setLenis] = useState(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    lenisRef.current = new Lenis({
+    const instance = new Lenis({
       duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 0.8, 
+      wheelMultiplier: 0.8,
       touchMultiplier: 1.5,
       infinite: false,
-      smoothTouch: false, 
+      smoothTouch: false
     });
-
-    let animationFrameId;
-
-    const raf = (time) => {
-      lenisRef.current?.raf(time);
-      animationFrameId = requestAnimationFrame(raf);
+    setLenis(instance);
+    let frame;
+    const raf = time => {
+      instance.raf(time);
+      frame = requestAnimationFrame(raf);
     };
-
-    animationFrameId = requestAnimationFrame(raf);
-
-    console.log('Lenis initialized:', lenisRef.current);
-
+    frame = requestAnimationFrame(raf);
     return () => {
-      if (animationFrameId) {
-        cancelAnimationFrame(animationFrameId);
-      }
-      lenisRef.current?.destroy();
+      cancelAnimationFrame(frame);
+      instance.destroy();
     };
   }, []);
 
-  return (
-    <LenisContext.Provider value={lenisRef.current}>
-      {children}
-    </LenisContext.Provider>
-  );
+  return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;
 };

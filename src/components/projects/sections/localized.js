@@ -1,0 +1,1 @@
+export const localized = (value, language) => typeof value === 'string' ? value : value?.[language] || value?.pt || '';
