@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import Section from './shared/Section';
 import Panel from './shared/Panel';
+import Badge, { BadgeGroup } from './shared/Badge';
 import CurriculumDropdown from './shared/CurriculumDropdown';
 
 const EMAIL = 'matheus.abib.ma@gmail.com';
@@ -19,8 +20,17 @@ const PROFILE_LABELS = {
     "education": "Formação acadêmica",
     "skills": "Competências complementares",
     "location": "Localização",
-    "specialty": "Especialidade",
+    "specialty": "Especialidades",
     "development": "Desenvolvimento full-stack",
+    "design": "Design de interfaces (UI/UX)",
+    "architecture": "Arquitetura de software",
+    "integration": "Integração de sistemas e APIs",
+    "availability": "Disponibilidade profissional",
+    "remote": "Remoto",
+    "hybrid": "Híbrido",
+    "onsite": "Presencial",
+    "travel": "Disponibilidade para viagens",
+    "relocation": "Disponibilidade para mudança de residência",
     "languages": "Idiomas",
     "portuguese": "Português",
     "english": "Inglês",
@@ -35,8 +45,17 @@ const PROFILE_LABELS = {
     "education": "Education",
     "skills": "Complementary skills",
     "location": "Location",
-    "specialty": "Specialty",
+    "specialty": "Specialties",
     "development": "Full-stack development",
+    "design": "Interface design (UI/UX)",
+    "architecture": "Software architecture",
+    "integration": "Systems and API integration",
+    "availability": "Work availability",
+    "remote": "Remote",
+    "hybrid": "Hybrid",
+    "onsite": "On-site",
+    "travel": "Available to travel",
+    "relocation": "Willing to relocate",
     "languages": "Languages",
     "portuguese": "Portuguese",
     "english": "English",
@@ -117,6 +136,9 @@ const ProfileGroup = ({ icon, title, children }) => (
 const AboutProfile = ({ onCopyEmail }) => {
   const { language } = useTranslation();
   const labels = PROFILE_LABELS[language] || PROFILE_LABELS.pt;
+  const specialties = [labels.development, labels.design, labels.architecture, labels.integration];
+  const modalities = [labels.remote, labels.hybrid, labels.onsite];
+  const mobility = [labels.travel, labels.relocation];
   const languages = [
     [labels.portuguese, labels.native],
     [labels.english, labels.advanced],
@@ -130,7 +152,23 @@ const AboutProfile = ({ onCopyEmail }) => {
           <dd>Mogi das Cruzes, SP</dd>
         </ProfileGroup>
         <ProfileGroup icon="bi-code-slash" title={labels.specialty}>
-          <dd>{labels.development}</dd>
+          <dd>
+            <ul className="about-profile-specialties">
+              {specialties.map(item => <li key={item}>{item}</li>)}
+            </ul>
+          </dd>
+        </ProfileGroup>
+        <ProfileGroup icon="bi-briefcase" title={labels.availability}>
+          <dd className="about-profile-availability">
+            <BadgeGroup color="var(--accent-color)">
+              {modalities.map(item => <Badge key={item}>{item}</Badge>)}
+            </BadgeGroup>
+            <ul className="about-profile-mobility">
+              {mobility.map(item => (
+                <li key={item}><i className="bi bi-check2" aria-hidden="true" /><span>{item}</span></li>
+              ))}
+            </ul>
+          </dd>
         </ProfileGroup>
         <ProfileGroup icon="bi-translate" title={labels.languages}>
           <dd>

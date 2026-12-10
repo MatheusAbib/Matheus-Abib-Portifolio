@@ -1,8 +1,9 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import Section from './shared/Section';
 import Badge, { BadgeGroup } from './shared/Badge';
 import Panel from './shared/Panel';
+import ImagePreviewModal from './shared/ImagePreviewModal';
 
 const certificates = [
     {
@@ -98,28 +99,6 @@ const Certificates = () => {
   const { t, language } = useTranslation();
   const [selected, setSelected] = useState(certificates[0]);
   const [open, setOpen] = useState(false);
-  const [closing, setClosing] = useState(false);
-  const closeTimer = useRef(null);
-  const dialog = useRef(null);
-  const trigger = useRef(null);
-  useEffect(() => {
-    if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    dialog.current.showModal();
-    return () => { document.body.style.overflow = previous; };
-  }, [open]);
-  useEffect(() => () => clearTimeout(closeTimer.current), []);
-  const close = () => {
-    if (closing) return;
-    setClosing(true);
-    closeTimer.current = setTimeout(() => {
-      dialog.current?.close();
-      setOpen(false);
-      setClosing(false);
-      trigger.current?.focus();
-    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180);
-  };
   const labels = { Database: 'Banco de dados', 'Data Analysis': 'Análise de dados', 'Spreadsheet Management': 'Gestão de planilhas', 'Machine Learning': 'Aprendizado de máquina', 'Deep Learning': 'Aprendizado profundo' };
   return (
     <Section id="certificates" className="certificates-section" titleKey="menu_certificates">
@@ -136,7 +115,7 @@ const Certificates = () => {
             ))}
           </div>
           <article className="certificate-detail" data-certificate={selected.id} key={selected.id}>
-            <button ref={trigger} type="button" className="certificate-preview" onClick={() => setOpen(true)} aria-label={t('cert_view')}>
+            <button type="button" className="certificate-preview" onClick={() => setOpen(true)} aria-label={t('cert_view')}>
               <CertificateImage certificate={selected} t={t} />
               <span className="certificate-expand"><i className="bi bi-arrows-fullscreen" aria-hidden="true" /></span>
             </button>
@@ -153,27 +132,9 @@ const Certificates = () => {
           </article>
         </div>
       </Panel>
-      {open && <dialog ref={dialog} className={`certificate-dialog${closing ? ' is-closing' : ''}`} onCancel={event => { event.preventDefault(); close(); }} onClick={event => { if (event.target === event.currentTarget) close(); }} aria-labelledby="certificate-dialog-title">
-        <div className="certificate-dialog-inner">
-          <header className="certificate-dialog-header">
-            <h3 id="certificate-dialog-title">{language === 'en' ? 'Certificate preview' : 'Visualização do certificado'}</h3>
-            <div className="certificate-dialog-actions">
-              <span className="certificate-dialog-signature" aria-hidden="true" />
-              <button type="button" onClick={close} aria-label={t('cert_close')} autoFocus><i className="bi bi-x-lg" aria-hidden="true" /></button>
-            </div>
-          </header>
-          <div className="certificate-dialog-viewer">
-            <CertificateImage certificate={selected} t={t} />
-          </div>
-          <footer className="certificate-dialog-footer">
-            <div className="certificate-dialog-info">
-              <h4>{t(selected.title_key)}</h4>
-              <p>{selected.institution} <span aria-hidden="true">·</span> {selected.date}</p>
-            </div>
-            <a href={selected.image} target="_blank" rel="noopener noreferrer"><i className="bi bi-box-arrow-up-right" aria-hidden="true" />{t('cert_original')}</a>
-          </footer>
-        </div>
-      </dialog>}
+      {open && <ImagePreviewModal title={language === 'en' ? 'Certificate preview' : 'Visualização do certificado'} closeLabel={t('cert_close')} onClose={() => setOpen(false)} infoTitle={t(selected.title_key)} subtitle={<>{selected.institution} <span aria-hidden="true">·</span> {selected.date}</>} href={selected.image} linkLabel={t('cert_original')}>
+        <CertificateImage certificate={selected} t={t} />
+      </ImagePreviewModal>}
     </Section>
   );
 };
