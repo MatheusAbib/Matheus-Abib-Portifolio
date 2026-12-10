@@ -50,7 +50,8 @@ const CurriculumDropdown = ({ direction = "up", visible = true }) => {
         aria-controls={isOpen ? optionsId : undefined}
       >
         <i className="bi bi-download" aria-hidden="true" />
-        <span>{t('about_cv_button')}</span>
+        <span className="curriculum-label-full">{t('about_cv_button')}</span>
+        <span className="curriculum-label-short">CV</span>
         <i className={`bi bi-chevron-${isOpen ? 'up' : 'down'}`} aria-hidden="true" />
       </button>
       {isOpen && (

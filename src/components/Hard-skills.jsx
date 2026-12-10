@@ -62,7 +62,7 @@ const HardSkills = () => {
   const { t, language } = useTranslation();
   return (
     <Section id="skills" className="skills-section" titleKey="tech_title">
-      <Panel className="skills-inventory" data-aos="fade-up">
+      <Panel className="skills-inventory">
         {categories.map((category, index) => (
           <SkillCategory key={category.key} category={category} index={index} t={t} language={language} />
         ))}

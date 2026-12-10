@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import Section from './shared/Section';
+import Badge, { BadgeGroup } from './shared/Badge';
 import Panel from './shared/Panel';
 
 const certificates = [
@@ -97,6 +98,8 @@ const Certificates = () => {
   const { t, language } = useTranslation();
   const [selected, setSelected] = useState(certificates[0]);
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const closeTimer = useRef(null);
   const dialog = useRef(null);
   const trigger = useRef(null);
   useEffect(() => {
@@ -106,7 +109,17 @@ const Certificates = () => {
     dialog.current.showModal();
     return () => { document.body.style.overflow = previous; };
   }, [open]);
-  const close = () => { setOpen(false); trigger.current?.focus(); };
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
+  const close = () => {
+    if (closing) return;
+    setClosing(true);
+    closeTimer.current = setTimeout(() => {
+      dialog.current?.close();
+      setOpen(false);
+      setClosing(false);
+      trigger.current?.focus();
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180);
+  };
   const labels = { Database: 'Banco de dados', 'Data Analysis': 'Análise de dados', 'Spreadsheet Management': 'Gestão de planilhas', 'Machine Learning': 'Aprendizado de máquina', 'Deep Learning': 'Aprendizado profundo' };
   return (
     <Section id="certificates" className="certificates-section" titleKey="menu_certificates">
@@ -127,18 +140,38 @@ const Certificates = () => {
               <CertificateImage certificate={selected} t={t} />
               <span className="certificate-expand"><i className="bi bi-arrows-fullscreen" aria-hidden="true" /></span>
             </button>
-            <div className="certificate-heading"><h3>{t(selected.title_key)}</h3><span>{selected.date}</span></div>
-            <p className="certificate-institution">{selected.institution}</p>
+            <div className="certificate-heading">
+              <span className="certificate-detail-icon"><i className={selected.icon} aria-hidden="true" /></span>
+              <div className="certificate-heading-text">
+                <h3>{t(selected.title_key)}</h3>
+                <p className="certificate-institution">{selected.institution}</p>
+              </div>
+              <span className="certificate-year">{selected.date}</span>
+            </div>
             <p className="certificate-description">{t(selected.description_key)}</p>
-            <div className="certificate-skills"><span>{t('certificate_skills_developed')}</span><ul>{selected.skills.map(skill => <li key={skill}>{language === 'en' ? (skill === 'Redes Neurais' ? 'Neural Networks' : skill) : (labels[skill] || skill)}</li>)}</ul></div>
+            <div className="certificate-skills"><span>{t('certificate_skills_developed')}</span><BadgeGroup color="var(--certificate-color)">{selected.skills.map(skill => <Badge key={skill}>{language === 'en' ? (skill === 'Redes Neurais' ? 'Neural Networks' : skill) : (labels[skill] || skill)}</Badge>)}</BadgeGroup></div>
           </article>
         </div>
       </Panel>
-      {open && <dialog ref={dialog} className="certificate-dialog" onCancel={event => { event.preventDefault(); close(); }} onClick={event => { if (event.target === event.currentTarget) close(); }} aria-labelledby="certificate-dialog-title">
+      {open && <dialog ref={dialog} className={`certificate-dialog${closing ? ' is-closing' : ''}`} onCancel={event => { event.preventDefault(); close(); }} onClick={event => { if (event.target === event.currentTarget) close(); }} aria-labelledby="certificate-dialog-title">
         <div className="certificate-dialog-inner">
-          <header><h3 id="certificate-dialog-title">{t(selected.title_key)}</h3><button type="button" onClick={close} aria-label={t('cert_close')} autoFocus><i className="bi bi-x-lg" aria-hidden="true" /></button></header>
-          <CertificateImage certificate={selected} t={t} />
-          <a href={selected.image} target="_blank" rel="noopener noreferrer">{t('cert_original')} <i className="bi bi-box-arrow-up-right" aria-hidden="true" /></a>
+          <header className="certificate-dialog-header">
+            <h3 id="certificate-dialog-title">{language === 'en' ? 'Certificate preview' : 'Visualização do certificado'}</h3>
+            <div className="certificate-dialog-actions">
+              <span className="certificate-dialog-signature" aria-hidden="true" />
+              <button type="button" onClick={close} aria-label={t('cert_close')} autoFocus><i className="bi bi-x-lg" aria-hidden="true" /></button>
+            </div>
+          </header>
+          <div className="certificate-dialog-viewer">
+            <CertificateImage certificate={selected} t={t} />
+          </div>
+          <footer className="certificate-dialog-footer">
+            <div className="certificate-dialog-info">
+              <h4>{t(selected.title_key)}</h4>
+              <p>{selected.institution} <span aria-hidden="true">·</span> {selected.date}</p>
+            </div>
+            <a href={selected.image} target="_blank" rel="noopener noreferrer"><i className="bi bi-box-arrow-up-right" aria-hidden="true" />{t('cert_original')}</a>
+          </footer>
         </div>
       </dialog>}
     </Section>

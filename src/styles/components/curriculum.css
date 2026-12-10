@@ -15,13 +15,27 @@
   transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
 
+.curriculum-label-short {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .curriculum-label-full {
+    display: none;
+  }
+
+  .curriculum-label-short {
+    display: inline;
+  }
+}
+
 .curriculum-trigger {
   gap: .6rem;
   padding: 0 .85rem;
   border-color: var(--accent-color);
   background: var(--accent-color);
   color: var(--contrast-color);
-  font-size: .85rem;
+  font-size: var(--type-button);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -52,7 +66,7 @@
   padding: .75rem;
   border-radius: var(--radius-sm);
   color: var(--fg) !important;
-  font-size: .85rem;
+  font-size: var(--type-button); font-weight: 600;
   white-space: normal;
 }
 

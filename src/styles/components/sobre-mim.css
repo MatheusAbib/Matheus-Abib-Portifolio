@@ -43,7 +43,7 @@
   gap: .75rem;
   margin: 0;
   color: var(--fg);
-  font-size: clamp(1rem, 1.15vw, 1.15rem);
+  font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -.025em;
@@ -53,8 +53,8 @@
   flex-shrink: 0;
   color: var(--topic-accent);
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: .9rem;
-  font-weight: 600;
+  font-size: var(--type-caption);
+  font-weight: 400;
   letter-spacing: .02em;
   font-variant-numeric: tabular-nums;
 }
@@ -62,8 +62,8 @@
 .about-topic p {
   margin: 0;
   color: var(--fg-muted-2);
-  font-size: clamp(.925rem, 1.02vw, 1rem);
-  line-height: 1.8;
+  font-size: 1rem; font-weight: 400;
+  line-height: 1.7;
 }
 
 .about-topic strong {
@@ -103,7 +103,7 @@
   gap: .65rem;
   margin: 0;
   color: var(--fg-muted-2);
-  font-size: .8rem;
+  font-size: var(--type-label);
   font-weight: 500;
   line-height: 1.5;
 }
@@ -124,7 +124,7 @@
   margin: 0;
   padding-inline-start: calc(32px + .65rem);
   color: var(--fg);
-  font-size: .925rem;
+  font-size: var(--type-secondary);
   font-weight: 500;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -156,7 +156,7 @@
   order: 1;
   white-space: nowrap;
   color: var(--fg-muted-2);
-  font-size: .8rem;
+  font-size: var(--type-caption);
   font-weight: 400;
 }
 
@@ -227,8 +227,8 @@
   background: #dce2bf;
   color: #303522;
   font-family: var(--default-font);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: var(--type-notice);
+  font-weight: 500;
   line-height: 1.4;
   opacity: 0;
   visibility: hidden;
@@ -260,11 +260,17 @@
 
 @media (max-width: 480px) {
   .about-actions {
-    margin-inline: 1rem;
+    flex-wrap: nowrap;
   }
 
   .about-profile-list {
     padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 315px) {
+  .about-actions {
+    flex-wrap: wrap;
   }
 }
 

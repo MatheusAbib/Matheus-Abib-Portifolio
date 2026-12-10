@@ -4,17 +4,17 @@
   grid-template-columns: minmax(150px, 18%) minmax(0, 1fr);
   align-items: center;
   border-top: 1px solid var(--hairline);
-  padding: 18px 24px;
+  border-left: 3px solid transparent;
+  padding: 18px 24px 18px 21px;
+  transition: background-color .2s ease, border-color .2s ease;
 }
 
 .inventory-category + .inventory-category { --category-accent: #d2b66d; }
 .inventory-category + .inventory-category + .inventory-category { --category-accent: #b87e70; }
 .inventory-category + .inventory-category + .inventory-category + .inventory-category { --category-accent: #a56f77; }
-.inventory-category + .inventory-category + .inventory-category + .inventory-category + .inventory-category { --category-accent: #8b9566; }
+.inventory-category + .inventory-category + .inventory-category + .inventory-category + .inventory-category { --category-accent: #8ba9bb; }
 
 .inventory-category-heading {
-  border-inline-start: 4px solid var(--category-accent);
-  padding-inline-start: 14px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -33,7 +33,7 @@
 .inventory-category-heading h3 {
   margin: 0;
   font-family: var(--heading-font);
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-size: var(--type-subtitle);
   font-weight: 600;
   color: var(--heading-color);
 }
@@ -68,13 +68,18 @@
 
 .inventory-skill span {
   color: var(--fg-muted-2);
-  font-size: 0.76rem;
+  font-size: var(--type-label); font-weight: 500;
   line-height: 1.4;
   text-align: center;
   overflow-wrap: anywhere;
 }
 
 @media (hover: hover) {
+  .inventory-category:hover {
+    background-color: color-mix(in srgb, var(--category-accent) 9%, transparent);
+    border-left-color: var(--category-accent);
+  }
+
   .inventory-skill:hover {
     background-color: color-mix(in srgb, var(--skill-color) 9%, transparent);
   }
@@ -88,7 +93,7 @@
   .inventory-category {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
-    padding: 16px;
+    padding: 16px 16px 16px 13px;
   }
 
   .inventory-category-heading {
@@ -107,7 +112,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .inventory-skill, .inventory-skill iconify-icon {
+  .inventory-category, .inventory-skill, .inventory-skill iconify-icon {
     transition: none;
   }
 }

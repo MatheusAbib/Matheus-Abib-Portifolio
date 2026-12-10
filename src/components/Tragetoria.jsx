@@ -1,5 +1,6 @@
 import { useTranslation } from '../hooks/useTranslation';
 import Section from './shared/Section';
+import Badge, { BadgeGroup } from './shared/Badge';
 import Panel from './shared/Panel';
 
 const experiences = [
@@ -37,9 +38,9 @@ const JourneyTopics = ({ topics }) => {
   const { language } = useTranslation();
 
   return (
-    <ul className="journey-topics">
-      {topics.map(([pt, en]) => <li key={pt}>{language === 'en' ? en : pt}</li>)}
-    </ul>
+    <BadgeGroup className="journey-topics" color="var(--journey-accent)">
+      {topics.map(([pt, en]) => <Badge key={pt}>{language === 'en' ? en : pt}</Badge>)}
+    </BadgeGroup>
   );
 };
 

@@ -1,4 +1,13 @@
 :root {
+  --type-panel: 1rem;
+  --type-subtitle: .9375rem;
+  --type-body: .875rem;
+  --type-secondary: .875rem;
+  --type-label: .8125rem;
+  --type-caption: .75rem;
+  --type-button: .875rem;
+  --type-notice: .875rem;
+
   --green-deep: #505039;
   --green-soft: #a7aa63;
   --red-deep: #551d21;
