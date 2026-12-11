@@ -939,7 +939,10 @@
 .portfolio-grid .portfolio-project-actions, .portfolio-mosaic .portfolio-project-actions { margin-top: auto; padding-top: 12px; }
 .portfolio-grid .portfolio-project-tags, .portfolio-mosaic .portfolio-project-tags { margin-bottom: 16px; }
 .portfolio-grid .portfolio-project-image { aspect-ratio: 16 / 10; }
-.portfolio-mosaic > article:first-child .portfolio-project-image { aspect-ratio: 21 / 9; }
+.portfolio-mosaic > article:first-child .portfolio-project-visual { display: flex; flex: 1; min-height: 0; }
+.portfolio-mosaic > article:first-child .portfolio-project-image { aspect-ratio: 16 / 10; }
+.portfolio-mosaic > article:first-child .portfolio-project-details { flex: 0 0 auto; }
+.portfolio-mosaic > article:first-child .portfolio-project-actions { margin-top: 0; }
 .portfolio-mosaic > article:first-child .portfolio-project-title { font-size: clamp(1.3rem, 2vw, 2rem); }
 .portfolio-mosaic > article:not(:first-child) .portfolio-card-body { flex-direction: row; align-items: stretch; }
 .portfolio-mosaic > article:not(:first-child) .portfolio-project-visual { width: 60%; flex-shrink: 0; padding: 12px 0 12px 12px; }
@@ -955,13 +958,19 @@
 @media (hover: hover) and (pointer: fine) { .portfolio-grid .portfolio-slide-inner:hover, .portfolio-mosaic .portfolio-slide-inner:hover, .portfolio-view-toggle button:hover { border-color: var(--accent-color); } }
 @media (max-width: 992px) { .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1100px) { .portfolio-mosaic { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .portfolio-mosaic > article:not(:first-child) .portfolio-project-visual { width: 30%; } }
-@media (max-width: 900px) { .portfolio-mosaic { grid-template-columns: minmax(0, 1fr); } .portfolio-mosaic > article:first-child { grid-row: auto; } .portfolio-highlights { margin-bottom: 32px; } }
+@media (max-width: 900px) { .portfolio-mosaic { grid-template-columns: minmax(0, 1fr); } .portfolio-mosaic > article:first-child { grid-row: auto; } .portfolio-mosaic > article:first-child .portfolio-project-visual { flex: none; } .portfolio-highlights { margin-bottom: 32px; } }
 @media (max-width: 480px) { .portfolio-mosaic > article:not(:first-child) .portfolio-card-body { flex-direction: column; } .portfolio-mosaic > article:not(:first-child) .portfolio-project-visual { width: 100%; padding: 10px 10px 0; } .portfolio-mosaic > article:not(:first-child) .portfolio-project-image { height: auto; min-height: 0; aspect-ratio: 21 / 9; } }
 @media (max-width: 576px) { .portfolio-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .portfolio-card-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .portfolio-slide-inner { cursor: pointer; transition: border-color .2s ease; }
 .portfolio-slide-inner .portfolio-panel-top { padding-inline: 16px; min-height: 36px; }
+.portfolio-slide-inner .portfolio-panel-header-action { margin-left: auto; flex-shrink: 0; }
+.portfolio-featured-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid color-mix(in srgb, var(--featured-color) 40%, transparent); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--featured-color) 9%, transparent); color: var(--featured-color); font-size: var(--type-caption); font-weight: var(--weight-medium); line-height: 1.25; white-space: nowrap; }
+.portfolio-featured-badge i { font-size: .75rem; }
+.portfolio-section { --featured-color: #d2b66d; }
+[data-theme="light"] .portfolio-section { --featured-color: #80601f; }
+@media (max-width: 480px) { .portfolio-slide-inner .portfolio-panel-top { gap: 8px; padding-inline: 10px; } .portfolio-slide-inner .portfolio-panel-top > span { flex-basis: 28px; width: 28px; } .portfolio-featured-badge { padding: 3px 6px; gap: 4px; } }
 .portfolio-slide-inner .portfolio-panel-title { font-size: var(--type-label); font-weight: var(--weight-medium); color: var(--fg-muted-2); }
 .portfolio-project-details { flex: 1; }
 .portfolio-project-open { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 0; border: 0; background: transparent; color: var(--accent-color); font: inherit; font-size: var(--type-button); font-weight: var(--weight-semibold); text-align: left; cursor: pointer; }

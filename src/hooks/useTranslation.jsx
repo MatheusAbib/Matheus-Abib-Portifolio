@@ -13,7 +13,7 @@ export const useTranslation = () => {
 
 export const TranslationProvider = ({ children }) => {
   const [language, setLanguage] = useState(() => {
-    return localStorage.getItem('portfolio_lang') || 'pt';
+    return localStorage.getItem('portfolio_lang') === 'en' ? 'en' : 'pt';
   });
 
   const t = (key) => {
@@ -55,10 +55,14 @@ export const TranslationProvider = ({ children }) => {
     });
 
     document.querySelectorAll('.btn-translate span[data-translate="btn_translate"]').forEach(span => {
-      span.textContent = language === 'pt' ? 'PT/EN' : 'EN/PT';
+      span.textContent = translations[language].btn_translate;
     });
 
     document.documentElement.lang = language;
+    document.title = translations[language].page_title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', translations[language].page_description);
+    const loading = document.querySelector('#preloader p');
+    if (loading) loading.textContent = translations[language].page_loading;
   }, [language]);
 
   return (

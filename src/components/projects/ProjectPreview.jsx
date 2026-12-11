@@ -91,7 +91,7 @@ export default function ProjectPreview({ project, onClose }) {
           <button ref={closeRef} type="button" className="project-preview-close" onClick={close} aria-label={t('portfolio_close')}><i className="bi bi-x-lg" aria-hidden="true" /></button>
         </header>
         {sections.length > 1 && <nav ref={navRef} className="project-preview-nav" aria-label={t('project_detail_header')}>{sections.map((id) => <button key={id} type="button" aria-current={activeSection === id ? 'location' : undefined} className={activeSection === id ? 'active' : undefined} onClick={() => navigate(id)}>{t(`project_detail_${id}`)}</button>)}</nav>}
-        <div className="project-preview-progress" role="progressbar" aria-label={language === 'pt' ? 'Progresso de leitura' : 'Reading progress'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
+        <div className="project-preview-progress" role="progressbar" aria-label={t('reading_progress')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
           <div className="project-preview-progress-fill" style={{ clipPath: `inset(0 ${100 - progress}% 0 0)` }} />
         </div>
         <div ref={scrollRef} data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch className="project-preview-scroll">
@@ -113,7 +113,7 @@ export default function ProjectPreview({ project, onClose }) {
               {heading(id, index)}
               {id === 'gallery' ? <ProjectGallery images={images} title={title} projectUrl={project.live} /> : id === 'inspirations' ? <ProjectGallery images={details.inspirations} title={t('project_detail_inspirations')} /> : id === 'overview' ? <ProjectOverview content={details.overview} fallback={t(project.description_key)} language={language} /> : id === 'technologies' ? <Panel title={t('project_detail_technologies')} className="project-preview-tech">
                 {technologies.map((group, index) => <div className="project-preview-tech-row" key={index}><span className="project-preview-tech-label"><i className={`bi ${group.icon || 'bi-code-slash'}`} style={{ color: group.color || 'var(--accent-color)' }} aria-hidden="true" />{localized(group.title, language)}</span><BadgeGroup color="var(--preview-badge)">{group.items.map(item => <Badge key={item}>{item}</Badge>)}</BadgeGroup></div>)}
-              </Panel> : id === 'palette' ? <ProjectColorPalette groups={details.palette} /> : ['figma_projects', 'powerbi_projects'].includes(id) ? <ProjectExternalLinks items={details[id]} language={language} platform={id === 'figma_projects' ? 'Figma' : 'Power BI'} /> : <ProjectDetailBlocks items={details[id]} language={language} />}
+              </Panel> : id === 'palette' ? <ProjectColorPalette groups={details.palette} /> : ['figma_projects', 'powerbi_projects', 'documentation'].includes(id) ? <ProjectExternalLinks items={details[id]} language={language} platform={id === 'documentation' ? 'PDF' : id === 'figma_projects' ? 'Figma' : 'Power BI'} /> : <ProjectDetailBlocks items={details[id]} language={language} />}
             </section>)}
           </div>
         </div>

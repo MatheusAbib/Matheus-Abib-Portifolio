@@ -13,33 +13,33 @@ const education = [
     id: 'journey_education_umc',
     active: true,
     topics: [
-      ['Engenharia de requisitos', 'Requirements engineering'],
-      ['UML', 'UML'], ['Java', 'Java'], ['Flutter', 'Flutter'], ['Dart', 'Dart'],
-      ['SQL', 'SQL'], ['Power BI', 'Power BI'], ['Scrum', 'Scrum'],
-      ['Engenharia de software', 'Software engineering'],
-      ['Front-end', 'Front-end'], ['Back-end', 'Back-end']
+      "journey_topic_requirements_engineering",
+      "UML", "Java", "Flutter", "Dart",
+      "SQL", "Power BI", "Scrum",
+      "journey_topic_software_engineering",
+      "Front-end", "Back-end"
     ]
   },
   {
     id: 'journey_education_fatec',
     topics: [
-      ['Java', 'Java'], ['Spring Boot', 'Spring Boot'], ['C#', 'C#'],
-      ['HTML e CSS', 'HTML and CSS'], ['Bootstrap', 'Bootstrap'],
-      ['MySQL', 'MySQL'], ['SQL', 'SQL'], ['UML', 'UML'],
-      ['Engenharia de requisitos', 'Requirements engineering'],
-      ['UI/UX', 'UI/UX'], ['Figma', 'Figma'],
-      ['Controle de qualidade', 'Quality assurance'], ['Linux', 'Linux'],
-      ['Inteligência artificial', 'Artificial intelligence']
+      "Java", "Spring Boot", "C#",
+      "journey_topic_html_and_css", "Bootstrap",
+      "MySQL", "SQL", "UML",
+      "journey_topic_requirements_engineering",
+      "UI/UX", "Figma",
+      "journey_topic_quality_assurance", "Linux",
+      "journey_topic_artificial_intelligence"
     ]
   }
 ];
 
 const JourneyTopics = ({ topics }) => {
-  const { language } = useTranslation();
+  const { t } = useTranslation();
 
   return (
     <BadgeGroup className="journey-topics" color="var(--journey-accent)">
-      {topics.map(([pt, en]) => <Badge key={pt}>{language === 'en' ? en : pt}</Badge>)}
+      {topics.map(topic => <Badge key={topic}>{t(topic)}</Badge>)}
     </BadgeGroup>
   );
 };

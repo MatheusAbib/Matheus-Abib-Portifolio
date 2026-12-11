@@ -120,7 +120,50 @@
 .project-overview h4, .project-palette-group h4 { margin: 0 0 10px; font-size: var(--type-subtitle); color: var(--fg);  font-weight: var(--weight-semibold); }
 .project-overview ul, .project-preview-detail ul { margin: 10px 0 0; padding-left: 20px; color: var(--fg-muted-2); font-size: var(--type-body); line-height: 1.8; }
 .project-preview-detail > div { min-width: 0; flex: 1; }
-.project-detail-diagram { display: block; width: 100%; margin-top: 12px; border-radius: var(--radius-sm); }
+.project-detail-diagram-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  cursor: zoom-in;
+}
+
+.project-detail-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-detail-diagram-button i {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--background-color);
+  color: var(--fg);
+  font-size: 13px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-detail-diagram-button:hover {
+    border-color: var(--accent-color);
+  }
+
+  .project-detail-diagram-button:hover i {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+  }
+}
 .project-gallery { display: grid; gap: 12px; min-width: 0; }
 .project-gallery-stage { border: 1px solid var(--hairline); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-1); }
 .project-gallery-image { display: block; position: relative; width: 100%; border: 0; padding: 0; background: var(--surface-1); cursor: zoom-in; }

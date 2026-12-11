@@ -4,7 +4,7 @@ import Section from './shared/Section';
 import Panel from './shared/Panel';
 
 const categories = [
-  { key: 'frontend', label: 'Front-end', items: [
+  { key: 'frontend', labelKey: 'skill_category_front_end', items: [
     ['Angular', 'logos:angular-icon', '#dd0031'],
     ['React', 'logos:react', '#61dafb'],
     ['TypeScript', 'logos:typescript-icon', '#3178c6'],
@@ -13,21 +13,21 @@ const categories = [
     ['CSS', 'simple-icons:css3', '#2983c4'],
     ['SCSS', 'logos:sass', '#cc6699']
   ] },
-  { key: 'backend', label: 'Back-end', items: [
+  { key: 'backend', labelKey: 'skill_category_back_end', items: [
     ['Java', 'logos:java', '#d38756'],
     ['Spring Boot', 'logos:spring-icon', '#6db33f'],
     ['Node.js', 'logos:nodejs-icon', '#539e43'],
     ['Express', 'simple-icons:express', 'var(--fg)']
   ] },
-  { key: 'mobile', label: 'Mobile', items: [
+  { key: 'mobile', labelKey: 'skill_category_mobile', items: [
     ['Flutter', 'logos:flutter-icon', '#42a5f5'],
     ['Dart', 'logos:dart', '#168bc0']
   ] },
-  { key: 'database', label: 'Banco de dados', english: 'Databases', items: [
+  { key: 'database', labelKey: 'skill_category_databases', items: [
     ['MySQL', 'logos:mysql-icon', '#327c9c'],
     ['SQL', 'mdi:database', '#8b9bc0']
   ] },
-  { key: 'tools', label: 'Ferramentas', english: 'Tools', items: [
+  { key: 'tools', labelKey: 'skill_category_tools', items: [
     ['Git', 'logos:git-icon', '#f05032'],
     ['Figma', 'logos:figma', '#a259ff'],
     ['Trello', 'logos:trello', '#0079bf'],
@@ -46,11 +46,11 @@ const SkillItem = ({ item, t }) => {
   );
 };
 
-const SkillCategory = ({ category, index, t, language }) => (
+const SkillCategory = ({ category, index, t }) => (
   <div className="inventory-category">
     <div className="inventory-category-heading">
       <span className="inventory-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-      <h3>{language === 'en' && category.english ? category.english : category.label}</h3>
+      <h3>{t(category.labelKey)}</h3>
     </div>
     <ul className="inventory-items">
       {category.items.map(item => <SkillItem key={item[0]} item={item} t={t} />)}
@@ -59,12 +59,12 @@ const SkillCategory = ({ category, index, t, language }) => (
 );
 
 const HardSkills = () => {
-  const { t, language } = useTranslation();
+  const { t } = useTranslation();
   return (
     <Section id="skills" className="skills-section" titleKey="tech_title">
       <Panel className="skills-inventory">
         {categories.map((category, index) => (
-          <SkillCategory key={category.key} category={category} index={index} t={t} language={language} />
+          <SkillCategory key={category.key} category={category} index={index} t={t} />
         ))}
       </Panel>
     </Section>

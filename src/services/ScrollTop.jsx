@@ -34,8 +34,7 @@ const ScrollTop = () => {
     };
   }, []);
 
-  const scrollToTop = (e) => {
-    e.preventDefault();
+  const scrollToTop = () => {
     window.scrollTo({
       top: 0,
       behavior: 'smooth'
@@ -45,14 +44,13 @@ const ScrollTop = () => {
   if (!isVisible || isMobileMenuOpen) return null;
 
   return (
-    <a 
-      href="#" 
+    <button type="button" 
       id="scroll-top" 
       className="scroll-top d-flex align-items-center justify-content-center active"
       onClick={scrollToTop}
     >
       <i className="bi bi-arrow-up-short"></i>
-    </a>
+    </button>
   );
 };
 

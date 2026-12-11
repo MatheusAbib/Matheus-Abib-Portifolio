@@ -1,442 +1,364 @@
-export default {
-    "logo":  "/assets/img/portfolio/dashboard/logo.png",
-    "order":  [
-                  "gallery",
-                  "overview",
-                  "technologies",
-                  "features",
-                  "reports",
-                  "palette"
-              ],
-    "gallery":  [
-                    {
-                        "src":  "/assets/img/portfolio/dashboard/principal.png",
-                        "title":  {
-                                      "pt":  "Interface principal",
-                                      "en":  "Main interface"
-                                  }
-                    },
-                    {
-                        "src":  "/assets/img/portfolio/dashboard/principal02.png",
-                        "title":  {
-                                      "pt":  "Interface — segunda visualização",
-                                      "en":  "Interface — second view"
-                                  }
-                    },
-                    {
-                        "src":  "/assets/img/portfolio/dashboard/principal03.png",
-                        "title":  {
-                                      "pt":  "Interface — terceira visualização",
-                                      "en":  "Interface — third view"
-                                  }
-                    },
-                    {
-                        "src":  "/assets/img/portfolio/dashboard/principal04.png",
-                        "title":  {
-                                      "pt":  "Interface — quarta visualização",
-                                      "en":  "Interface — fourth view"
-                                  }
-                    }
-                ],
-    "overview":  [
-                     {
-                         "title":  {
-                                       "pt":  "Apresentação",
-                                       "en":  "Overview"
-                                   },
-                         "description":  {
-                                             "pt":  "O Dashboard de Vendas integra o gerenciamento de registros comerciais ao monitoramento de indicadores financeiros, com gráficos interativos, filtros combináveis, análises temporais e geográficas e exportação de relatórios.",
-                                             "en":  "Sales Dashboard combines sales record management with financial monitoring, interactive charts, combined filters, temporal and geographic analysis, and report exports."
-                                         },
-                         "items":  [
-
-                                   ]
-                     },
-                     {
-                         "title":  {
-                                       "pt":  "Contexto e propósito",
-                                       "en":  "Context and purpose"
-                                   },
-                         "description":  {
-                                             "pt":  "O projeto centraliza informações comerciais para facilitar a interpretação dos resultados, identificar tendências, comparar períodos e acompanhar o desempenho de produtos e regiões.",
-                                             "en":  "The project centralizes sales information to interpret results, identify trends, compare periods and monitor product and regional performance."
-                                         },
-                         "items":  [
-
-                                   ]
-                     }
-                 ],
-    "technologies":  [
-                         {
-                             "title":  {
-                                           "pt":  "Front-end",
-                                           "en":  "Front-end"
-                                       },
-                             "icon":  "bi-window",
-                             "color":  "#8ba9bb",
-                             "items":  [
-                                           "HTML5",
-                                           "CSS3",
-                                           "JavaScript"
-                                       ]
-                         },
-                         {
-                             "title":  {
-                                           "pt":  "Back-end",
-                                           "en":  "Back-end"
-                                       },
-                             "icon":  "bi-server",
-                             "color":  "#a7aa63",
-                             "items":  [
-                                           "Node.js",
-                                           "Express",
-                                           "CORS"
-                                       ]
-                         },
-                         {
-                             "title":  {
-                                           "pt":  "Banco de dados",
-                                           "en":  "Database"
-                                       },
-                             "icon":  "bi-database",
-                             "color":  "#d4b84c",
-                             "items":  [
-                                           "MySQL"
-                                       ]
-                         },
-                         {
-                             "title":  {
-                                           "pt":  "Visualização de dados",
-                                           "en":  "Data visualization"
-                                       },
-                             "icon":  "bi-bar-chart",
-                             "color":  "#bd8e6d",
-                             "items":  [
-                                           "Chart.js",
-                                           "Leaflet"
-                                       ]
-                         },
-                         {
-                             "title":  {
-                                           "pt":  "Relatórios",
-                                           "en":  "Reports"
-                                       },
-                             "icon":  "bi-file-earmark-spreadsheet",
-                             "color":  "#a56f77",
-                             "items":  [
-                                           "jsPDF",
-                                           "jsPDF AutoTable",
-                                           "SheetJS (XLSX)"
-                                       ]
-                         },
-                         {
-                             "title":  {
-                                           "pt":  "Interface",
-                                           "en":  "Interface"
-                                       },
-                             "icon":  "bi-layout-text-window",
-                             "color":  "#bd8e6d",
-                             "items":  [
-                                           "Bootstrap Icons"
-                                       ]
-                         },
-                         {
-                             "title":  {
-                                           "pt":  "Infraestrutura",
-                                           "en":  "Infrastructure"
-                                       },
-                             "icon":  "bi-cloud",
-                             "color":  "#8ba9bb",
-                             "items":  [
-                                           "Netlify",
-                                           "DigitalOcean",
-                                           "PM2"
-                                       ]
-                         }
-                     ],
-    "features":  [
-                     {
-                         "title":  {
-                                       "pt":  "Gestão de vendas",
-                                       "en":  "Sales management"
-                                   },
-                         "description":  {
-                                             "pt":  "Gerenciamento dos registros comerciais com atualização dos indicadores.",
-                                             "en":  "Sales record management with updated indicators."
-                                         },
-                         "items":  [
-                                       {
-                                           "pt":  "Cadastro, edição e exclusão de vendas.",
-                                           "en":  "Create, edit and delete sales."
-                                       },
-                                       {
-                                           "pt":  "Produtos, categorias, quantidades, valores e localização.",
-                                           "en":  "Products, categories, quantities, values and location."
-                                       },
-                                       {
-                                           "pt":  "Validação de dados e confirmação de exclusão.",
-                                           "en":  "Data validation and deletion confirmation."
-                                       }
-                                   ]
-                     },
-                     {
-                         "title":  {
-                                       "pt":  "Filtros e pesquisa",
-                                       "en":  "Filters and search"
-                                   },
-                         "description":  {
-                                             "pt":  "Consulta de registros por critérios combináveis.",
-                                             "en":  "Browse records using combined criteria."
-                                         },
-                         "items":  [
-                                       {
-                                           "pt":  "Intervalos de datas e filtros rápidos de período.",
-                                           "en":  "Date ranges and quick period filters."
-                                       },
-                                       {
-                                           "pt":  "Categorias, países, estados e cidades.",
-                                           "en":  "Categories, countries, states and cities."
-                                       },
-                                       {
-                                           "pt":  "Indicadores de filtros ativos, pesquisa, ordenação e paginação.",
-                                           "en":  "Active filter indicators, search, sorting and pagination."
-                                       }
-                                   ]
-                     },
-                     {
-                         "title":  {
-                                       "pt":  "Indicadores comerciais",
-                                       "en":  "Sales indicators"
-                                   },
-                         "description":  {
-                                             "pt":  "Acompanhamento dos resultados financeiros e comerciais.",
-                                             "en":  "Monitor financial and sales performance."
-                                         },
-                         "items":  [
-                                       {
-                                           "pt":  "Faturamento, quantidade vendida e ticket médio.",
-                                           "en":  "Revenue, units sold and average transaction value."
-                                       },
-                                       {
-                                           "pt":  "Categoria mais vendida, transações e produtos distintos.",
-                                           "en":  "Top-selling category, transactions and distinct products."
-                                       },
-                                       {
-                                           "pt":  "Comparação de períodos equivalentes e crescimento anual.",
-                                           "en":  "Equivalent period comparisons and annual growth."
-                                       },
-                                       {
-                                           "pt":  "Identificação de novos faturamentos sem base percentual de comparação.",
-                                           "en":  "Identification of new revenue without a percentage comparison baseline."
-                                       }
-                                   ]
-                     },
-                     {
-                         "title":  {
-                                       "pt":  "Gráficos e análises",
-                                       "en":  "Charts and analysis"
-                                   },
-                         "description":  {
-                                             "pt":  "Visualização interativa dos resultados comerciais.",
-                                             "en":  "Interactive visualization of sales performance."
-                                         },
-                         "items":  [
-                                       {
-                                           "pt":  "Evolução do faturamento por dia, semana ou mês.",
-                                           "en":  "Revenue trends by day, week or month."
-                                       },
-                                       {
-                                           "pt":  "Distribuição por categoria e faturamento por produto.",
-                                           "en":  "Category distribution and revenue by product."
-                                       },
-                                       {
-                                           "pt":  "Ranking dos dez produtos com maior faturamento e análise anual.",
-                                           "en":  "Top ten products by revenue and annual analysis."
-                                       }
-                                   ]
-                     },
-                     {
-                         "title":  {
-                                       "pt":  "Análise geográfica",
-                                       "en":  "Geographic analysis"
-                                   },
-                         "description":  {
-                                             "pt":  "Distribuição territorial dos resultados de vendas.",
-                                             "en":  "Geographic distribution of sales results."
-                                         },
-                         "items":  [
-                                       {
-                                           "pt":  "Mapa interativo com Leaflet.",
-                                           "en":  "Interactive map using Leaflet."
-                                       },
-                                       {
-                                           "pt":  "Desempenho por estado e comparação de produtos por região.",
-                                           "en":  "Performance by state and product comparisons across regions."
-                                       }
-                                   ]
-                     },
-                     {
-                         "title":  {
-                                       "pt":  "Interface e interatividade",
-                                       "en":  "Interface and interaction"
-                                   },
-                         "description":  {
-                                             "pt":  "Interface responsiva com atualização dinâmica dos dados.",
-                                             "en":  "Responsive interface with dynamic data updates."
-                                         },
-                         "items":  [
-                                       {
-                                           "pt":  "Menu lateral e gráficos adaptáveis a desktop, tablet e celular.",
-                                           "en":  "Sidebar and charts adapted to desktop, tablet and mobile."
-                                       },
-                                       {
-                                           "pt":  "Modais de cadastro, edição e exclusão.",
-                                           "en":  "Create, edit and delete dialogs."
-                                       },
-                                       {
-                                           "pt":  "Notificações e indicadores de carregamento.",
-                                           "en":  "Notifications and loading indicators."
-                                       }
-                                   ]
-                     }
-                 ],
-    "reports":  [
-                    {
-                        "title":  {
-                                      "pt":  "Exportação em PDF e Excel",
-                                      "en":  "PDF and Excel exports"
-                                  },
-                        "description":  {
-                                            "pt":  "Cinco modelos de relatório personalizados que consideram os filtros aplicados no dashboard.",
-                                            "en":  "Five customizable report templates reflecting the active dashboard filters."
-                                        },
-                        "items":  [
-                                      {
-                                          "pt":  "PDF com jsPDF e AutoTable.",
-                                          "en":  "PDF using jsPDF and AutoTable."
-                                      },
-                                      {
-                                          "pt":  "Excel com SheetJS (XLSX).",
-                                          "en":  "Excel using SheetJS (XLSX)."
-                                      }
-                                  ]
-                    },
-                    {
-                        "title":  {
-                                      "pt":  "Visão geral",
-                                      "en":  "Overview"
-                                  },
-                        "description":  {
-                                            "pt":  "Resumo financeiro e registros de vendas.",
-                                            "en":  "Financial summary and sales records."
-                                        },
-                        "items":  [
-
-                                  ]
-                    },
-                    {
-                        "title":  {
-                                      "pt":  "Por produto",
-                                      "en":  "By product"
-                                  },
-                        "description":  {
-                                            "pt":  "Quantidade, transações, faturamento e participação.",
-                                            "en":  "Quantity, transactions, revenue and share."
-                                        },
-                        "items":  [
-
-                                  ]
-                    },
-                    {
-                        "title":  {
-                                      "pt":  "Por categoria",
-                                      "en":  "By category"
-                                  },
-                        "description":  {
-                                            "pt":  "Desempenho comercial agrupado por categoria.",
-                                            "en":  "Sales performance grouped by category."
-                                        },
-                        "items":  [
-
-                                  ]
-                    },
-                    {
-                        "title":  {
-                                      "pt":  "Por região",
-                                      "en":  "By region"
-                                  },
-                        "description":  {
-                                            "pt":  "Resultados por país, estado e cidade.",
-                                            "en":  "Results by country, state and city."
-                                        },
-                        "items":  [
-
-                                  ]
-                    },
-                    {
-                        "title":  {
-                                      "pt":  "Por ano",
-                                      "en":  "By year"
-                                  },
-                        "description":  {
-                                            "pt":  "Faturamento anual e variação entre anos consecutivos.",
-                                            "en":  "Annual revenue and changes between consecutive years."
-                                        },
-                        "items":  [
-
-                                  ]
-                    }
-                ],
-    "palette":  [
-                    {
-                        "title":  {
-                                      "pt":  "Identidade visual",
-                                      "en":  "Visual identity"
-                                  },
-                        "colors":  [
-                                       {
-                                           "title":  {
-                                                         "pt":  "Azul principal",
-                                                         "en":  "Primary blue"
-                                                     },
-                                           "hex":  "#397C9F"
-                                       },
-                                       {
-                                           "title":  {
-                                                         "pt":  "Azul escuro",
-                                                         "en":  "Dark blue"
-                                                     },
-                                           "hex":  "#182A3C"
-                                       },
-                                       {
-                                           "title":  {
-                                                         "pt":  "Fundo",
-                                                         "en":  "Background"
-                                                     },
-                                           "hex":  "#F1F4F6"
-                                       },
-                                       {
-                                           "title":  {
-                                                         "pt":  "Superfície",
-                                                         "en":  "Surface"
-                                                     },
-                                           "hex":  "#FFFFFF"
-                                       },
-                                       {
-                                           "title":  {
-                                                         "pt":  "Texto",
-                                                         "en":  "Text"
-                                                     },
-                                           "hex":  "#203143"
-                                       },
-                                       {
-                                           "title":  {
-                                                         "pt":  "Bordas",
-                                                         "en":  "Borders"
-                                                     },
-                                           "hex":  "#E1E7EC"
-                                       }
-                                   ]
-                    }
-                ]
+const dashboard = {
+  "logo": "/assets/img/portfolio/dashboard/logo.png",
+  "order": [
+    "gallery",
+    "overview",
+    "technologies",
+    "features",
+    "reports",
+    "palette"
+  ],
+  "gallery": [
+    {
+      "src": "/assets/img/portfolio/dashboard/principal.png",
+      "title": {
+        "translationKey": "project_content_dashboard_gallery_1_title"
+      }
+    },
+    {
+      "src": "/assets/img/portfolio/dashboard/principal02.png",
+      "title": {
+        "translationKey": "project_content_dashboard_gallery_2_title"
+      }
+    },
+    {
+      "src": "/assets/img/portfolio/dashboard/principal03.png",
+      "title": {
+        "translationKey": "project_content_dashboard_gallery_3_title"
+      }
+    },
+    {
+      "src": "/assets/img/portfolio/dashboard/principal04.png",
+      "title": {
+        "translationKey": "project_content_dashboard_gallery_4_title"
+      }
+    }
+  ],
+  "overview": [
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_overview_1_title"
+      },
+      "description": {
+        "translationKey": "project_content_dashboard_overview_1_description"
+      },
+      "items": []
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_overview_2_title"
+      },
+      "description": {
+        "translationKey": "project_content_dashboard_overview_2_description"
+      },
+      "items": []
+    }
+  ],
+  "technologies": [
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_technologies_1_title"
+      },
+      "icon": "bi-window",
+      "color": "#8ba9bb",
+      "items": [
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_technologies_2_title"
+      },
+      "icon": "bi-server",
+      "color": "#a7aa63",
+      "items": [
+        "Node.js",
+        "Express",
+        "CORS"
+      ]
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_technologies_3_title"
+      },
+      "icon": "bi-database",
+      "color": "#d4b84c",
+      "items": [
+        "MySQL"
+      ]
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_technologies_4_title"
+      },
+      "icon": "bi-bar-chart",
+      "color": "#bd8e6d",
+      "items": [
+        "Chart.js",
+        "Leaflet"
+      ]
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_technologies_5_title"
+      },
+      "icon": "bi-file-earmark-spreadsheet",
+      "color": "#a56f77",
+      "items": [
+        "jsPDF",
+        "jsPDF AutoTable",
+        "SheetJS (XLSX)"
+      ]
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_technologies_6_title"
+      },
+      "icon": "bi-layout-text-window",
+      "color": "#bd8e6d",
+      "items": [
+        "Bootstrap Icons"
+      ]
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_technologies_7_title"
+      },
+      "icon": "bi-cloud",
+      "color": "#8ba9bb",
+      "items": [
+        "Netlify",
+        "DigitalOcean",
+        "PM2"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_features_1_title"
+      },
+      "description": {
+        "translationKey": "project_content_dashboard_features_1_description"
+      },
+      "items": [
+        {
+          "translationKey": "project_content_dashboard_features_1_items_1"
+        },
+        {
+          "translationKey": "project_content_dashboard_features_1_items_2"
+        },
+        {
+          "translationKey": "project_content_dashboard_features_1_items_3"
+        }
+      ]
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_features_2_title"
+      },
+      "description": {
+        "translationKey": "project_content_dashboard_features_2_description"
+      },
+      "items": [
+        {
+          "translationKey": "project_content_dashboard_features_2_items_1"
+        },
+        {
+          "translationKey": "project_content_dashboard_features_2_items_2"
+        },
+        {
+          "translationKey": "project_content_dashboard_features_2_items_3"
+        }
+      ]
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_features_3_title"
+      },
+      "description": {
+        "translationKey": "project_content_dashboard_features_3_description"
+      },
+      "items": [
+        {
+          "translationKey": "project_content_dashboard_features_3_items_1"
+        },
+        {
+          "translationKey": "project_content_dashboard_features_3_items_2"
+        },
+        {
+          "translationKey": "project_content_dashboard_features_3_items_3"
+        },
+        {
+          "translationKey": "project_content_dashboard_features_3_items_4"
+        }
+      ]
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_features_4_title"
+      },
+      "description": {
+        "translationKey": "project_content_dashboard_features_4_description"
+      },
+      "items": [
+        {
+          "translationKey": "project_content_dashboard_features_4_items_1"
+        },
+        {
+          "translationKey": "project_content_dashboard_features_4_items_2"
+        },
+        {
+          "translationKey": "project_content_dashboard_features_4_items_3"
+        }
+      ]
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_features_5_title"
+      },
+      "description": {
+        "translationKey": "project_content_dashboard_features_5_description"
+      },
+      "items": [
+        {
+          "translationKey": "project_content_dashboard_features_5_items_1"
+        },
+        {
+          "translationKey": "project_content_dashboard_features_5_items_2"
+        }
+      ]
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_features_6_title"
+      },
+      "description": {
+        "translationKey": "project_content_dashboard_features_6_description"
+      },
+      "items": [
+        {
+          "translationKey": "project_content_dashboard_features_6_items_1"
+        },
+        {
+          "translationKey": "project_content_dashboard_features_6_items_2"
+        },
+        {
+          "translationKey": "project_content_dashboard_features_6_items_3"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_reports_1_title"
+      },
+      "description": {
+        "translationKey": "project_content_dashboard_reports_1_description"
+      },
+      "items": [
+        {
+          "translationKey": "project_content_dashboard_reports_1_items_1"
+        },
+        {
+          "translationKey": "project_content_dashboard_reports_1_items_2"
+        }
+      ]
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_reports_2_title"
+      },
+      "description": {
+        "translationKey": "project_content_dashboard_reports_2_description"
+      },
+      "items": []
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_reports_3_title"
+      },
+      "description": {
+        "translationKey": "project_content_dashboard_reports_3_description"
+      },
+      "items": []
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_reports_4_title"
+      },
+      "description": {
+        "translationKey": "project_content_dashboard_reports_4_description"
+      },
+      "items": []
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_reports_5_title"
+      },
+      "description": {
+        "translationKey": "project_content_dashboard_reports_5_description"
+      },
+      "items": []
+    },
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_reports_6_title"
+      },
+      "description": {
+        "translationKey": "project_content_dashboard_reports_6_description"
+      },
+      "items": []
+    }
+  ],
+  "palette": [
+    {
+      "title": {
+        "translationKey": "project_content_dashboard_palette_1_title"
+      },
+      "colors": [
+        {
+          "title": {
+            "translationKey": "project_content_dashboard_palette_1_colors_1_title"
+          },
+          "hex": "#397C9F"
+        },
+        {
+          "title": {
+            "translationKey": "project_content_dashboard_palette_1_colors_2_title"
+          },
+          "hex": "#182A3C"
+        },
+        {
+          "title": {
+            "translationKey": "project_content_dashboard_palette_1_colors_3_title"
+          },
+          "hex": "#F1F4F6"
+        },
+        {
+          "title": {
+            "translationKey": "project_content_dashboard_palette_1_colors_4_title"
+          },
+          "hex": "#FFFFFF"
+        },
+        {
+          "title": {
+            "translationKey": "project_content_dashboard_palette_1_colors_5_title"
+          },
+          "hex": "#203143"
+        },
+        {
+          "title": {
+            "translationKey": "project_content_dashboard_palette_1_colors_6_title"
+          },
+          "hex": "#E1E7EC"
+        }
+      ]
+    }
+  ]
 };
+
+export default dashboard;

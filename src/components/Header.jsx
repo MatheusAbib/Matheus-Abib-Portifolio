@@ -227,7 +227,7 @@ const Header = () => {
               ></i>
             </button>
           </div>
-          <div className="header-progress" role="progressbar" aria-label={language === 'pt' ? 'Progresso de leitura' : 'Reading progress'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
+          <div className="header-progress" role="progressbar" aria-label={t('reading_progress')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
             <div className="header-progress-fill" style={{ clipPath: `inset(0 ${100 - progress}% 0 0)` }} />
           </div>
         </div>

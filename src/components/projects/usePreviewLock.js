@@ -6,6 +6,7 @@ export default function usePreviewLock(ref, closeRef, timer) {
 
   useLayoutEffect(() => {
     const dialog = ref.current;
+    const clearTimer = () => clearTimeout(timer.current);
     const root = document.documentElement;
     const body = document.body;
     const focused = document.activeElement;
@@ -35,7 +36,7 @@ export default function usePreviewLock(ref, closeRef, timer) {
     document.addEventListener('touchmove', preventOutside, { passive: false, capture: true });
 
     return () => {
-      clearTimeout(timer.current);
+      clearTimer();
       document.removeEventListener('wheel', preventOutside, true);
       document.removeEventListener('touchmove', preventOutside, true);
       dialog.removeEventListener('wheel', allowNative);

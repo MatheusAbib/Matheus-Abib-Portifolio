@@ -255,8 +255,7 @@ const translateY =
 };
 
 const Inicio = () => {
-  const { t, language, toggleLanguage } = useTranslation();
-  const pt = language === 'pt';
+  const { t, toggleLanguage } = useTranslation();
 
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
@@ -292,7 +291,7 @@ const Inicio = () => {
       <div className="hero-container">
         <div className="hero-top">
           <button type="button" className="hero-language" onClick={toggleLanguage} aria-label={t('btn_translate')}>
-            <i className="bi bi-translate" aria-hidden="true" /> {pt ? 'PT / EN' : 'EN / PT'}
+            <i className="bi bi-translate" aria-hidden="true" /> {t('hero_language_label')}
           </button>
         </div>
         <div className="hero-introduction">
@@ -316,9 +315,9 @@ const Inicio = () => {
         <Panel className="hero-bottom">
           <div className="hero-stats">
             {[
-              { value: '22', label: pt ? 'Projetos' : 'Projects', id: 'portfolio' },
-              { value: '06', label: pt ? 'Certificados' : 'Certificates', id: 'certificates' },
-              { value: '01', label: pt ? 'Publicação' : 'Publication', id: 'publicacao' }
+              { value: '22', label: t('hero_stat_projects'), id: 'portfolio' },
+              { value: '06', label: t('hero_stat_certificates'), id: 'certificates' },
+              { value: '01', label: t('hero_stat_publications'), id: 'publicacao' }
             ].map((stat) => (
               <button type="button" className="hero-stat" key={stat.id} onClick={() => scrollToSection(stat.id)}>
                 <strong>{stat.value}</strong><span>{stat.label}</span>

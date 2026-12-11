@@ -9,10 +9,10 @@ const socialLinks = [
 ];
 
 const Footer = () => {
-  const { t, language } = useTranslation();
+  const { t } = useTranslation();
   const [showNotification, setShowNotification] = useState(false);
   const notificationTimeoutRef = useRef(null);
-  const emailLabel = language === 'en' ? 'Copy email address' : 'Copiar endereço de e-mail';
+  const emailLabel = t('footer_copy_email');
 
   const copyEmail = async () => {
     try {

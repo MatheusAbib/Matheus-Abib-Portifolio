@@ -17,6 +17,10 @@
   gap: 1.5rem;
 }
 
+.contact-info{
+  gap: 1rem;
+}
+
 .contact-info {
   border-right: 1px solid var(--hairline);
 }
@@ -28,11 +32,12 @@
   font-weight: var(--weight-semibold);
 }
 
+
+
 .contact-info-links {
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: center;
 }
 
 .contact-link {
@@ -42,9 +47,7 @@
   gap: 1rem;
   min-width: 0;
   width: 100%;
-  flex: 1;
-  min-height: 76px;
-  padding: 1rem 0.65rem;
+  min-height: 22%;
   border: 0;
   border-bottom: 1px solid var(--hairline);
   border-left: 3px solid transparent;

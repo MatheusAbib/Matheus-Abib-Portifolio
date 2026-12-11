@@ -1,12 +1,12 @@
 const groups = [
-  { title: { pt: 'Front-end', en: 'Front-end' }, icon: 'bi-window', color: '#8ba9bb', match: /^(angular|react|typescript|javascript|html|css|scss)$/i },
-  { title: { pt: 'Back-end', en: 'Back-end' }, icon: 'bi-server', color: '#a7aa63', match: /^(java|spring\s?boot|node\.?js|express)$/i },
-  { title: { pt: 'Mobile', en: 'Mobile' }, icon: 'bi-phone', color: '#8ba9bb', match: /^(flutter|dart)$/i },
-  { title: { pt: 'Banco de dados', en: 'Database' }, icon: 'bi-database', color: '#d4b84c', match: /^(mysql|sql)$/i },
-  { title: { pt: 'APIs e integrações', en: 'APIs and integrations' }, icon: 'bi-plug', color: '#bd8e6d', match: /api/i },
-  { title: { pt: 'Bibliotecas', en: 'Libraries' }, icon: 'bi-box', color: '#a56f77', match: /^(gsap|charts)$/i },
-  { title: { pt: 'Ferramentas', en: 'Tools' }, icon: 'bi-tools', color: '#bd8e6d', match: /^(figma|power bi|git)$/i },
-  { title: { pt: 'Outros', en: 'Other' }, icon: 'bi-code-slash', color: '#a7aa63', match: /./ }
+  { title: { translationKey: 'technology_group_front_end' }, icon: 'bi-window', color: '#8ba9bb', match: /^(angular|react|typescript|javascript|html|css|scss)$/i },
+  { title: { translationKey: 'technology_group_back_end' }, icon: 'bi-server', color: '#a7aa63', match: /^(java|spring\s?boot|node\.?js|express)$/i },
+  { title: { translationKey: 'technology_group_mobile' }, icon: 'bi-phone', color: '#8ba9bb', match: /^(flutter|dart)$/i },
+  { title: { translationKey: 'technology_group_banco_de_dados' }, icon: 'bi-database', color: '#d4b84c', match: /^(mysql|sql)$/i },
+  { title: { translationKey: 'technology_group_apis_e_integracoes' }, icon: 'bi-plug', color: '#bd8e6d', match: /api/i },
+  { title: { translationKey: 'technology_group_bibliotecas' }, icon: 'bi-box', color: '#a56f77', match: /^(gsap|charts)$/i },
+  { title: { translationKey: 'technology_group_ferramentas' }, icon: 'bi-tools', color: '#bd8e6d', match: /^(figma|power bi|git)$/i },
+  { title: { translationKey: 'technology_group_outros' }, icon: 'bi-code-slash', color: '#a7aa63', match: /./ }
 ];
 
 export function groupTechnologies(tags) {

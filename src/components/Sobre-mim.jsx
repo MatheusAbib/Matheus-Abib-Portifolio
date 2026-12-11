@@ -13,62 +13,11 @@ const SOCIAL_LINKS = [
   { name: 'WhatsApp', icon: 'bi-whatsapp', href: 'https://wa.me/5511975072008', tooltip: '(11) 97507-2008' }
 ];
 
-const PROFILE_LABELS = {
-  "pt": {
-    "summary": "Informações profissionais",
-    "experience": "Desenvolvimento de software",
-    "education": "Formação acadêmica",
-    "skills": "Competências complementares",
-    "location": "Localização",
-    "specialty": "Especialidades",
-    "development": "Desenvolvimento full-stack",
-    "design": "Design de interfaces (UI/UX)",
-    "architecture": "Arquitetura de software",
-    "integration": "Integração de sistemas e APIs",
-    "availability": "Disponibilidade profissional",
-    "remote": "Remoto",
-    "hybrid": "Híbrido",
-    "onsite": "Presencial",
-    "travel": "Disponibilidade para viagens",
-    "relocation": "Disponibilidade para mudança de residência",
-    "languages": "Idiomas",
-    "portuguese": "Português",
-    "english": "Inglês",
-    "italian": "Italiano",
-    "native": "Nativo",
-    "advanced": "Avançado",
-    "beginner": "Iniciante"
-  },
-  "en": {
-    "summary": "Professional information",
-    "experience": "Software development",
-    "education": "Education",
-    "skills": "Complementary skills",
-    "location": "Location",
-    "specialty": "Specialties",
-    "development": "Full-stack development",
-    "design": "Interface design (UI/UX)",
-    "architecture": "Software architecture",
-    "integration": "Systems and API integration",
-    "availability": "Work availability",
-    "remote": "Remote",
-    "hybrid": "Hybrid",
-    "onsite": "On-site",
-    "travel": "Available to travel",
-    "relocation": "Willing to relocate",
-    "languages": "Languages",
-    "portuguese": "Portuguese",
-    "english": "English",
-    "italian": "Italian",
-    "native": "Native",
-    "advanced": "Advanced",
-    "beginner": "Beginner"
-  }
-};
+
 
 const AboutActions = ({ onCopyEmail }) => {
-  const { language } = useTranslation();
-  const copyLabel = language === 'pt' ? 'Copiar e-mail' : 'Copy email';
+  const { t } = useTranslation();
+  const copyLabel = t('profile_copy_email');
 
   return (
     <div className="about-actions">
@@ -96,12 +45,12 @@ const AboutActions = ({ onCopyEmail }) => {
 };
 
 const Biography = () => {
-  const { language, translateHTML } = useTranslation();
-  const labels = PROFILE_LABELS[language] || PROFILE_LABELS.pt;
+  const { t, translateHTML } = useTranslation();
+  
   const topics = [
-    { key: 'hero_desc_1', label: labels.experience },
-    { key: 'hero_desc_2', label: labels.education },
-    { key: 'hero_desc_3', label: labels.skills }
+    { key: 'hero_desc_1', label: t('profile_experience') },
+    { key: 'hero_desc_2', label: t('profile_education') },
+    { key: 'hero_desc_3', label: t('profile_skills') }
   ];
 
   return (
@@ -134,31 +83,31 @@ const ProfileGroup = ({ icon, title, children }) => (
 );
 
 const AboutProfile = ({ onCopyEmail }) => {
-  const { language } = useTranslation();
-  const labels = PROFILE_LABELS[language] || PROFILE_LABELS.pt;
-  const specialties = [labels.development, labels.design, labels.architecture, labels.integration];
-  const modalities = [labels.remote, labels.hybrid, labels.onsite];
-  const mobility = [labels.travel, labels.relocation];
+  const { t } = useTranslation();
+  
+  const specialties = [t('profile_development'), t('profile_design'), t('profile_architecture'), t('profile_integration')];
+  const modalities = [t('profile_remote'), t('profile_hybrid'), t('profile_onsite')];
+  const mobility = [t('profile_travel'), t('profile_relocation')];
   const languages = [
-    [labels.portuguese, labels.native],
-    [labels.english, labels.advanced],
-    [labels.italian, labels.beginner]
+    [t('profile_portuguese'), t('profile_native')],
+    [t('profile_english'), t('profile_advanced')],
+    [t('profile_italian'), t('profile_beginner')]
   ];
 
   return (
-    <Panel as="aside" className="about-profile" aria-labelledby="about-profile-title" title={labels.summary} titleId="about-profile-title">
+    <Panel as="aside" className="about-profile" aria-labelledby="about-profile-title" title={t('profile_summary')} titleId="about-profile-title">
       <dl className="about-profile-list">
-        <ProfileGroup icon="bi-geo-alt" title={labels.location}>
+        <ProfileGroup icon="bi-geo-alt" title={t('profile_location')}>
           <dd>Mogi das Cruzes, SP</dd>
         </ProfileGroup>
-        <ProfileGroup icon="bi-code-slash" title={labels.specialty}>
+        <ProfileGroup icon="bi-code-slash" title={t('profile_specialty')}>
           <dd>
             <ul className="about-profile-specialties">
               {specialties.map(item => <li key={item}>{item}</li>)}
             </ul>
           </dd>
         </ProfileGroup>
-        <ProfileGroup icon="bi-briefcase" title={labels.availability}>
+        <ProfileGroup icon="bi-briefcase" title={t('profile_availability')}>
           <dd className="about-profile-availability">
             <BadgeGroup color="var(--accent-color)">
               {modalities.map(item => <Badge key={item}>{item}</Badge>)}
@@ -170,7 +119,7 @@ const AboutProfile = ({ onCopyEmail }) => {
             </ul>
           </dd>
         </ProfileGroup>
-        <ProfileGroup icon="bi-translate" title={labels.languages}>
+        <ProfileGroup icon="bi-translate" title={t('profile_languages')}>
           <dd>
             <ul className="about-profile-languages">
               {languages.map(([name, level]) => (

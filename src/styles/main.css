@@ -137,6 +137,9 @@ textarea {
 }
 
 .scroll-top {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
   position: fixed;
   visibility: hidden;
   opacity: 0;

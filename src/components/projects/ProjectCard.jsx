@@ -11,7 +11,7 @@ export default function ProjectCard({ project, isActive = true, eager = false, o
   const title = t(project.title_key);
   const category = t(CATEGORY_KEYS[project.category] || 'category_site');
   return (
-    <Panel className="portfolio-slide-inner" title={`${category} · ${project.stack === 'fullstack' ? 'Full-stack' : 'Front-end'}`}>
+    <Panel className="portfolio-slide-inner" headerAction={project.featured ? <span className="portfolio-featured-badge"><i className="bi bi-star-fill" aria-hidden="true" />{t('portfolio_featured')}</span> : null} title={`${category} · ${project.stack === 'fullstack' ? 'Full-stack' : 'Front-end'}`}>
       <div className="portfolio-card-body">
         <div className="portfolio-project-visual">
           <div className="portfolio-project-image">

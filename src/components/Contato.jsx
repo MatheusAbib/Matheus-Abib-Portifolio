@@ -382,7 +382,7 @@ const ContactForm = () => {
 
             <p className="d-none">
               <label>
-                Não preencha este campo se for humano:
+                {t('form_honeypot')}
                 <input name="bot-field" />
               </label>
             </p>

@@ -21,7 +21,7 @@ const certificates = [
       title_key: 'certificate_java_title',
       institution: 'Rocketseat',
       description_key: 'certificate_java_desc',
-      skills: ['Java', 'Spring Boot', 'API Rest', 'Database', 'Lombok'],
+      skills: ['Java', 'Spring Boot', 'API Rest', 'certificate_skill_database', 'Lombok'],
       date: '2025',
       image: 'assets/img/services/Java.png',
       icon: 'bi bi-cup-hot'
@@ -45,8 +45,8 @@ const certificates = [
         'Microsoft Power BI',
         'Microsoft Excel',
         'Dashboards',
-        'Data Analysis',
-        'Spreadsheet Management'
+        'certificate_skill_data_analysis',
+        'certificate_skill_spreadsheet_management'
       ],
       date: '2024',
       image: 'assets/img/services/Power-BI.jpg',
@@ -58,10 +58,10 @@ const certificates = [
       institution: 'IFSul - Plataforma Mundi',
       description_key: 'certificate_database_desc',
       skills: [
-        'Database',
+        'certificate_skill_database',
         'SQL',
-        'Spreadsheet Management',
-        'Data Analysis'
+        'certificate_skill_spreadsheet_management',
+        'certificate_skill_data_analysis'
       ],
       date: '2024',
       image: 'assets/img/services/Banco-de-Dados.jpg',
@@ -74,10 +74,10 @@ const certificates = [
       description_key: 'certificate_ia_desc',
       skills: [
         'Python',
-        'Machine Learning',
-        'Deep Learning',
-        'Redes Neurais',
-        'Data Analysis'
+        'certificate_skill_machine_learning',
+        'certificate_skill_deep_learning',
+        'certificate_skill_redes_neurais',
+        'certificate_skill_data_analysis'
       ],
       date: '2024',
       image: 'assets/img/services/IA.jpg',
@@ -96,10 +96,9 @@ const CertificateImage = ({ certificate, t }) => {
 };
 
 const Certificates = () => {
-  const { t, language } = useTranslation();
+  const { t } = useTranslation();
   const [selected, setSelected] = useState(certificates[0]);
   const [open, setOpen] = useState(false);
-  const labels = { Database: 'Banco de dados', 'Data Analysis': 'Análise de dados', 'Spreadsheet Management': 'Gestão de planilhas', 'Machine Learning': 'Aprendizado de máquina', 'Deep Learning': 'Aprendizado profundo' };
   return (
     <Section id="certificates" className="certificates-section" titleKey="menu_certificates">
       <Panel className="certificate-panel" title={t('cert_collection')}>
@@ -128,11 +127,11 @@ const Certificates = () => {
               <span className="certificate-year">{selected.date}</span>
             </div>
             <p className="certificate-description">{t(selected.description_key)}</p>
-            <div className="certificate-skills"><span>{t('certificate_skills_developed')}</span><BadgeGroup color="var(--certificate-color)">{selected.skills.map(skill => <Badge key={skill}>{language === 'en' ? (skill === 'Redes Neurais' ? 'Neural Networks' : skill) : (labels[skill] || skill)}</Badge>)}</BadgeGroup></div>
+            <div className="certificate-skills"><span>{t('certificate_skills_developed')}</span><BadgeGroup color="var(--certificate-color)">{selected.skills.map(skill => <Badge key={skill}>{t(skill)}</Badge>)}</BadgeGroup></div>
           </article>
         </div>
       </Panel>
-      {open && <ImagePreviewModal title={language === 'en' ? 'Certificate preview' : 'Visualização do certificado'} closeLabel={t('cert_close')} onClose={() => setOpen(false)} infoTitle={t(selected.title_key)} subtitle={<>{selected.institution} <span aria-hidden="true">·</span> {selected.date}</>} href={selected.image} linkLabel={t('cert_original')}>
+      {open && <ImagePreviewModal title={t('cert_preview_title')} closeLabel={t('cert_close')} onClose={() => setOpen(false)} infoTitle={t(selected.title_key)} subtitle={<>{selected.institution} <span aria-hidden="true">·</span> {selected.date}</>} href={selected.image} linkLabel={t('cert_original')}>
         <CertificateImage certificate={selected} t={t} />
       </ImagePreviewModal>}
     </Section>

@@ -1,4 +1,4 @@
-export default {
+const floricultura = {
   "logo": "/assets/img/portfolio/floricultura/logo.svg",
   "order": [
     "gallery",
@@ -14,94 +14,80 @@ export default {
     {
       "src": "/assets/img/portfolio/floricultura/principal.png",
       "title": {
-        "pt": "Interface principal",
-        "en": "Main interface"
+        "translationKey": "project_content_floricultura_gallery_1_title"
       }
     },
     {
       "src": "/assets/img/portfolio/floricultura/plantas.webp",
       "title": {
-        "pt": "Acervo de plantas",
-        "en": "Plant collection"
+        "translationKey": "project_content_floricultura_gallery_2_title"
       }
     },
     {
       "src": "/assets/img/portfolio/floricultura/detalhes-produto.webp",
       "title": {
-        "pt": "Detalhes do produto",
-        "en": "Product details"
+        "translationKey": "project_content_floricultura_gallery_3_title"
       }
     },
     {
       "src": "/assets/img/portfolio/floricultura/sementes.webp",
       "title": {
-        "pt": "Acervo de sementes",
-        "en": "Seed collection"
+        "translationKey": "project_content_floricultura_gallery_4_title"
       }
     },
     {
       "src": "/assets/img/portfolio/floricultura/presentes.webp",
       "title": {
-        "pt": "Acervo de presentes",
-        "en": "Gift collection"
+        "translationKey": "project_content_floricultura_gallery_5_title"
       }
     },
     {
       "src": "/assets/img/portfolio/floricultura/vasos.webp",
       "title": {
-        "pt": "Acervo de vasos",
-        "en": "Pot collection"
+        "translationKey": "project_content_floricultura_gallery_6_title"
       }
     },
     {
       "src": "/assets/img/portfolio/floricultura/carrinho.webp",
       "title": {
-        "pt": "Carrinho de compras",
-        "en": "Shopping cart"
+        "translationKey": "project_content_floricultura_gallery_7_title"
       }
     },
     {
       "src": "/assets/img/portfolio/floricultura/pagamento.webp",
       "title": {
-        "pt": "Pagamento",
-        "en": "Checkout"
+        "translationKey": "project_content_floricultura_gallery_8_title"
       }
     },
     {
       "src": "/assets/img/portfolio/floricultura/contato.webp",
       "title": {
-        "pt": "Atendimento e contato",
-        "en": "Customer contact"
+        "translationKey": "project_content_floricultura_gallery_9_title"
       }
     },
     {
       "src": "/assets/img/portfolio/floricultura/quem-somos.webp",
       "title": {
-        "pt": "Apresentação institucional",
-        "en": "About the store"
+        "translationKey": "project_content_floricultura_gallery_10_title"
       }
     }
   ],
   "overview": [
     {
       "title": {
-        "pt": "Apresentação",
-        "en": "Overview"
+        "translationKey": "project_content_floricultura_overview_1_title"
       },
       "description": {
-        "pt": "E-commerce front-end de uma floricultura ambientada em Mogi das Cruzes, com catálogo de plantas, sementes, vasos e presentes.",
-        "en": "Front-end e-commerce for a flower shop set in Mogi das Cruzes, featuring plants, seeds, pots and gifts."
+        "translationKey": "project_content_floricultura_overview_1_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Proposta",
-        "en": "Purpose"
+        "translationKey": "project_content_floricultura_overview_2_title"
       },
       "description": {
-        "pt": "Combinar uma experiência de compra responsiva com composição editorial, navegação fluida e informações detalhadas sobre os produtos.",
-        "en": "Combine a responsive shopping experience with editorial composition, smooth navigation and detailed product information."
+        "translationKey": "project_content_floricultura_overview_2_description"
       },
       "items": []
     }
@@ -109,34 +95,28 @@ export default {
   "identity": [
     {
       "title": {
-        "pt": "Direção artística",
-        "en": "Art direction"
+        "translationKey": "project_content_floricultura_identity_1_title"
       },
       "description": {
-        "pt": "Estética editorial botânica, com tons terrosos, fotografia de produtos e espaços amplos.",
-        "en": "Botanical editorial aesthetics with earthy tones, product photography and generous spacing."
+        "translationKey": "project_content_floricultura_identity_1_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Tipografia",
-        "en": "Typography"
+        "translationKey": "project_content_floricultura_identity_2_title"
       },
       "description": {
-        "pt": "Poiret One nos títulos, Montserrat nos textos e Dancing Script nos destaques manuscritos.",
-        "en": "Poiret One for headings, Montserrat for body text and Dancing Script for handwritten accents."
+        "translationKey": "project_content_floricultura_identity_2_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Composição e movimento",
-        "en": "Composition and motion"
+        "translationKey": "project_content_floricultura_identity_3_title"
       },
       "description": {
-        "pt": "Arcos côncavos e convexos conectam as seções; carrossel editorial com zoom suave e transições FadeIn.",
-        "en": "Concave and convex arcs connect sections; editorial carousel with smooth zoom and FadeIn transitions."
+        "translationKey": "project_content_floricultura_identity_3_description"
       },
       "items": []
     }
@@ -144,8 +124,7 @@ export default {
   "technologies": [
     {
       "title": {
-        "pt": "Interface",
-        "en": "Interface"
+        "translationKey": "project_content_floricultura_technologies_1_title"
       },
       "icon": "bi-window",
       "color": "#8ba9bb",
@@ -158,8 +137,7 @@ export default {
     },
     {
       "title": {
-        "pt": "Navegação",
-        "en": "Navigation"
+        "translationKey": "project_content_floricultura_technologies_2_title"
       },
       "icon": "bi-signpost",
       "color": "#a9b18a",
@@ -169,8 +147,7 @@ export default {
     },
     {
       "title": {
-        "pt": "Componentes e estilos",
-        "en": "Components and styling"
+        "translationKey": "project_content_floricultura_technologies_3_title"
       },
       "icon": "bi-palette",
       "color": "#b87e70",
@@ -182,8 +159,7 @@ export default {
     },
     {
       "title": {
-        "pt": "Persistência",
-        "en": "Persistence"
+        "translationKey": "project_content_floricultura_technologies_4_title"
       },
       "icon": "bi-database",
       "color": "#d2b66d",
@@ -193,8 +169,7 @@ export default {
     },
     {
       "title": {
-        "pt": "Build e publicação",
-        "en": "Build and deployment"
+        "translationKey": "project_content_floricultura_technologies_5_title"
       },
       "icon": "bi-cloud",
       "color": "#a56f77",
@@ -207,67 +182,55 @@ export default {
   "features": [
     {
       "title": {
-        "pt": "Catálogos",
-        "en": "Catalogs"
+        "translationKey": "project_content_floricultura_features_1_title"
       },
       "description": {
-        "pt": "Busca, filtros e ordenação em tempo real, com avaliações, ofertas e disponibilidade de estoque.",
-        "en": "Real-time search, filtering and sorting, with ratings, offers and stock availability."
+        "translationKey": "project_content_floricultura_features_1_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Detalhes dos produtos",
-        "en": "Product details"
+        "translationKey": "project_content_floricultura_features_2_title"
       },
       "description": {
-        "pt": "Modal com galeria, zoom, preço, estoque e orientações de cultivo, incluindo luminosidade, rega e toxicidade.",
-        "en": "Modal with gallery, zoom, price, stock and growing guidance, including light, watering and toxicity."
+        "translationKey": "project_content_floricultura_features_2_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Favoritos e perfil",
-        "en": "Favorites and profile"
+        "translationKey": "project_content_floricultura_features_3_title"
       },
       "description": {
-        "pt": "Favoritos com modal de visualização e perfil editável, ambos com persistência local.",
-        "en": "Favorites with a viewing modal and editable profile, both stored locally."
+        "translationKey": "project_content_floricultura_features_3_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Carrinho",
-        "en": "Shopping cart"
+        "translationKey": "project_content_floricultura_features_4_title"
       },
       "description": {
-        "pt": "Gerenciamento de quantidades, remoção de itens, resumo de valores e indicador de frete grátis.",
-        "en": "Quantity management, item removal, order totals and a free-shipping indicator."
+        "translationKey": "project_content_floricultura_features_4_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Atendimento",
-        "en": "Customer contact"
+        "translationKey": "project_content_floricultura_features_5_title"
       },
       "description": {
-        "pt": "Páginas institucionais, formulário de contato, FAQ e canais de atendimento.",
-        "en": "Institutional pages, contact form, FAQ and customer contact channels."
+        "translationKey": "project_content_floricultura_features_5_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Experiência responsiva",
-        "en": "Responsive experience"
+        "translationKey": "project_content_floricultura_features_6_title"
       },
       "description": {
-        "pt": "Layout adaptado até 360 px, menu lateral mobile e notificações PrimeReact Toast.",
-        "en": "Layout adapted down to 360 px, mobile side menu and PrimeReact Toast notifications."
+        "translationKey": "project_content_floricultura_features_6_description"
       },
       "items": []
     }
@@ -275,45 +238,37 @@ export default {
   "purchase_flow": [
     {
       "title": {
-        "pt": "Seleção de produtos",
-        "en": "Product selection"
+        "translationKey": "project_content_floricultura_purchase_flow_1_title"
       },
       "description": {
-        "pt": "Exploração dos catálogos e inclusão de produtos disponíveis no carrinho.",
-        "en": "Browse catalogs and add available products to the cart."
+        "translationKey": "project_content_floricultura_purchase_flow_1_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Revisão do carrinho",
-        "en": "Cart review"
+        "translationKey": "project_content_floricultura_purchase_flow_2_title"
       },
       "description": {
-        "pt": "Ajuste de quantidades e conferência de subtotal, entrega, descontos e total.",
-        "en": "Adjust quantities and review subtotal, delivery, discounts and total."
+        "translationKey": "project_content_floricultura_purchase_flow_2_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Dados de entrega",
-        "en": "Delivery details"
+        "translationKey": "project_content_floricultura_purchase_flow_3_title"
       },
       "description": {
-        "pt": "Preenchimento e revisão das informações de entrega.",
-        "en": "Enter and review delivery information."
+        "translationKey": "project_content_floricultura_purchase_flow_3_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Pagamento",
-        "en": "Payment"
+        "translationKey": "project_content_floricultura_purchase_flow_4_title"
       },
       "description": {
-        "pt": "Interface demonstrativa de pagamento por PIX ou cartão de crédito, sem processamento financeiro real.",
-        "en": "Demonstration checkout interface for PIX or credit card, without real payment processing."
+        "translationKey": "project_content_floricultura_purchase_flow_4_description"
       },
       "items": []
     }
@@ -321,56 +276,46 @@ export default {
   "technical": [
     {
       "title": {
-        "pt": "Componentização",
-        "en": "Component architecture"
+        "translationKey": "project_content_floricultura_technical_1_title"
       },
       "description": {
-        "pt": "Componentes reutilizáveis ProductCard, ProductList, Categories, Newsletter, Footer e Navbar.",
-        "en": "Reusable ProductCard, ProductList, Categories, Newsletter, Footer and Navbar components."
+        "translationKey": "project_content_floricultura_technical_1_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Arquitetura de estilos",
-        "en": "Style architecture"
+        "translationKey": "project_content_floricultura_technical_2_title"
       },
       "description": {
-        "pt": "SCSS organizado por componente, com variáveis centralizadas em _variables.scss.",
-        "en": "Component-based SCSS with centralized variables in _variables.scss."
+        "translationKey": "project_content_floricultura_technical_2_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Persistência local",
-        "en": "Local persistence"
+        "translationKey": "project_content_floricultura_technical_3_title"
       },
       "description": {
-        "pt": "Carrinho, favoritos e perfil armazenados no navegador com LocalStorage.",
-        "en": "Cart, favorites and profile stored in the browser using LocalStorage."
+        "translationKey": "project_content_floricultura_technical_3_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Navegação e feedback",
-        "en": "Navigation and feedback"
+        "translationKey": "project_content_floricultura_technical_4_title"
       },
       "description": {
-        "pt": "React Router DOM, retorno automático ao topo e notificações success, info, warn e error.",
-        "en": "React Router DOM, automatic scroll to top and success, info, warn and error notifications."
+        "translationKey": "project_content_floricultura_technical_4_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Animações e adaptação",
-        "en": "Animation and adaptation"
+        "translationKey": "project_content_floricultura_technical_5_title"
       },
       "description": {
-        "pt": "FadeIn, transições cubic-bezier e organização responsiva dos componentes.",
-        "en": "FadeIn, cubic-bezier transitions and responsive component layout."
+        "translationKey": "project_content_floricultura_technical_5_description"
       },
       "items": []
     }
@@ -378,49 +323,42 @@ export default {
   "palette": [
     {
       "title": {
-        "pt": "Identidade visual",
-        "en": "Visual identity"
+        "translationKey": "project_content_floricultura_palette_1_title"
       },
       "colors": [
         {
           "title": {
-            "pt": "Terracota principal",
-            "en": "Primary terracotta"
+            "translationKey": "project_content_floricultura_palette_1_colors_1_title"
           },
           "hex": "#B85C38"
         },
         {
           "title": {
-            "pt": "Terracota suave",
-            "en": "Soft terracotta"
+            "translationKey": "project_content_floricultura_palette_1_colors_2_title"
           },
           "hex": "#C97B63"
         },
         {
           "title": {
-            "pt": "Marrom café",
-            "en": "Coffee brown"
+            "translationKey": "project_content_floricultura_palette_1_colors_3_title"
           },
           "hex": "#382D27"
         },
         {
           "title": {
-            "pt": "Dourado",
-            "en": "Gold"
+            "translationKey": "project_content_floricultura_palette_1_colors_4_title"
           },
           "hex": "#E8B65A"
         },
         {
           "title": {
-            "pt": "Creme",
-            "en": "Cream"
+            "translationKey": "project_content_floricultura_palette_1_colors_5_title"
           },
           "hex": "#F5EFE6"
         },
         {
           "title": {
-            "pt": "Branco",
-            "en": "White"
+            "translationKey": "project_content_floricultura_palette_1_colors_6_title"
           },
           "hex": "#FFFFFF"
         }
@@ -428,3 +366,5 @@ export default {
     }
   ]
 };
+
+export default floricultura;

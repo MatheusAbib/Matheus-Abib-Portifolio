@@ -1,4 +1,4 @@
-export default {
+const uno = {
   "logo": "/assets/img/portfolio/uno/logo.png",
   "order": [
     "gallery",
@@ -8,6 +8,8 @@ export default {
     "features",
     "special_cards",
     "tournament",
+    "architecture",
+    "game_engine",
     "technical",
     "palette"
   ],
@@ -15,52 +17,50 @@ export default {
     {
       "src": "/assets/img/portfolio/uno/principal.png",
       "title": {
-        "pt": "Interface principal",
-        "en": "Main interface"
+        "translationKey": "project_content_uno_gallery_1_title"
       }
     },
     {
-      "src": "/assets/img/portfolio/uno/partida.webp",
+      "src": "/assets/img/portfolio/uno/partida.png",
       "title": {
-        "pt": "Arena de jogo — partidas e torneios",
-        "en": "Game arena — matches and tournaments"
+        "translationKey": "project_content_uno_gallery_2_title"
       }
     },
     {
-      "src": "/assets/img/portfolio/uno/escolha-cor.webp",
+      "src": "/assets/img/portfolio/uno/escolha-cor.png",
       "title": {
-        "pt": "Seleção de cor",
-        "en": "Color selection"
+        "translationKey": "project_content_uno_gallery_3_title"
+      }
+    },
+    {
+      "src": "/assets/img/portfolio/uno/incio-torneio.png",
+      "title": {
+        "translationKey": "project_content_uno_gallery_4_title"
       }
     },
     {
       "src": "/assets/img/portfolio/uno/vitoria.webp",
       "title": {
-        "pt": "Tela de vitória",
-        "en": "Victory screen"
+        "translationKey": "project_content_uno_gallery_5_title"
       }
     }
   ],
   "overview": [
     {
       "title": {
-        "pt": "Apresentação",
-        "en": "Overview"
+        "translationKey": "project_content_uno_overview_1_title"
       },
       "description": {
-        "pt": "Releitura digital do UNO com Angular 21 e TypeScript, cartas exclusivas e adversários automatizados.",
-        "en": "A digital reimagining of UNO with Angular 21 and TypeScript, exclusive cards and automated opponents."
+        "translationKey": "project_content_uno_overview_1_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Proposta",
-        "en": "Purpose"
+        "translationKey": "project_content_uno_overview_2_title"
       },
       "description": {
-        "pt": "Combinar a dinâmica do jogo de cartas com a estética RPG retrô, torneios e estatísticas locais.",
-        "en": "Combine card gameplay with retro RPG aesthetics, tournaments and local statistics."
+        "translationKey": "project_content_uno_overview_2_description"
       },
       "items": []
     }
@@ -68,67 +68,55 @@ export default {
   "identity": [
     {
       "title": {
-        "pt": "Direção artística",
-        "en": "Art direction"
+        "translationKey": "project_content_uno_identity_1_title"
       },
       "description": {
-        "pt": "RPG retrô e pixel art.",
-        "en": "Retro RPG and pixel art."
+        "translationKey": "project_content_uno_identity_1_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Tipografia",
-        "en": "Typography"
+        "translationKey": "project_content_uno_identity_2_title"
       },
       "description": {
-        "pt": "Press Start 2P e Silkscreen.",
-        "en": "Press Start 2P and Silkscreen."
+        "translationKey": "project_content_uno_identity_2_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Interface",
-        "en": "Interface"
+        "translationKey": "project_content_uno_identity_3_title"
       },
       "description": {
-        "pt": "Painéis com bordas e indicadores inspirados em jogos clássicos.",
-        "en": "Bordered panels and indicators inspired by classic games."
+        "translationKey": "project_content_uno_identity_3_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Efeito CRT",
-        "en": "CRT effect"
+        "translationKey": "project_content_uno_identity_4_title"
       },
       "description": {
-        "pt": "Linhas de varredura, textura RGB e vinheta.",
-        "en": "Scanlines, RGB texture and vignette."
+        "translationKey": "project_content_uno_identity_4_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Cartas",
-        "en": "Cards"
+        "translationKey": "project_content_uno_identity_5_title"
       },
       "description": {
-        "pt": "Estilização pixelada com as cores tradicionais do UNO.",
-        "en": "Pixel styling with traditional UNO colors."
+        "translationKey": "project_content_uno_identity_5_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Animações",
-        "en": "Animations"
+        "translationKey": "project_content_uno_identity_6_title"
       },
       "description": {
-        "pt": "Compra, troca de cartas e celebração de vitória.",
-        "en": "Drawing, swapping cards and victory celebrations."
+        "translationKey": "project_content_uno_identity_6_description"
       },
       "items": []
     }
@@ -136,8 +124,7 @@ export default {
   "technologies": [
     {
       "title": {
-        "pt": "Front-end",
-        "en": "Front-end"
+        "translationKey": "project_content_uno_technologies_1_title"
       },
       "icon": "bi-window",
       "color": "#8ba9bb",
@@ -145,13 +132,13 @@ export default {
         "Angular 21",
         "TypeScript",
         "HTML5",
-        "CSS3"
+        "CSS3",
+        "Angular Router"
       ]
     },
     {
       "title": {
-        "pt": "Programação reativa",
-        "en": "Reactive programming"
+        "translationKey": "project_content_uno_technologies_2_title"
       },
       "icon": "bi-code-slash",
       "color": "#a9b18a",
@@ -161,8 +148,7 @@ export default {
     },
     {
       "title": {
-        "pt": "Armazenamento",
-        "en": "Storage"
+        "translationKey": "project_content_uno_technologies_3_title"
       },
       "icon": "bi-database",
       "color": "#d2b66d",
@@ -172,8 +158,7 @@ export default {
     },
     {
       "title": {
-        "pt": "Recursos visuais",
-        "en": "Visual resources"
+        "translationKey": "project_content_uno_technologies_4_title"
       },
       "icon": "bi-palette",
       "color": "#a56f77",
@@ -185,8 +170,7 @@ export default {
     },
     {
       "title": {
-        "pt": "Publicação",
-        "en": "Deployment"
+        "translationKey": "project_content_uno_technologies_5_title"
       },
       "icon": "bi-cloud",
       "color": "#8ba9bb",
@@ -198,67 +182,55 @@ export default {
   "features": [
     {
       "title": {
-        "pt": "Mecânica de jogo",
-        "en": "Game mechanics"
+        "translationKey": "project_content_uno_features_1_title"
       },
       "description": {
-        "pt": "Controle de turnos, compra, descarte e validação de cartas.",
-        "en": "Turn control, drawing, discarding and card validation."
+        "translationKey": "project_content_uno_features_1_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Adversários inteligentes",
-        "en": "Intelligent opponents"
+        "translationKey": "project_content_uno_features_2_title"
       },
       "description": {
-        "pt": "Hanna, Lucia e Pedro possuem estratégias e personalidades próprias.",
-        "en": "Hanna, Lucia and Pedro have distinct strategies and personalities."
+        "translationKey": "project_content_uno_features_2_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Interações",
-        "en": "Interactions"
+        "translationKey": "project_content_uno_features_3_title"
       },
       "description": {
-        "pt": "Histórico de jogadas, balões de fala, aviso de UNO e feedback sonoro.",
-        "en": "Action history, speech bubbles, UNO warning and audio feedback."
+        "translationKey": "project_content_uno_features_3_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Modos de jogo",
-        "en": "Game modes"
+        "translationKey": "project_content_uno_features_4_title"
       },
       "description": {
-        "pt": "Partidas contra um a três bots e torneios com quatro jogadores.",
-        "en": "Matches against one to three bots and four-player tournaments."
+        "translationKey": "project_content_uno_features_4_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Ranking e estatísticas",
-        "en": "Ranking and statistics"
+        "translationKey": "project_content_uno_features_5_title"
       },
       "description": {
-        "pt": "Vitórias por modalidade e quantidade de jogadores, com taxa de vitórias.",
-        "en": "Wins by mode and player count, including win rate."
+        "translationKey": "project_content_uno_features_5_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Responsividade",
-        "en": "Responsiveness"
+        "translationKey": "project_content_uno_features_6_title"
       },
       "description": {
-        "pt": "Arena, painéis e cartas adaptados a diferentes telas.",
-        "en": "Arena, panels and cards adapted to different screens."
+        "translationKey": "project_content_uno_features_6_description"
       },
       "items": []
     }
@@ -266,78 +238,64 @@ export default {
   "special_cards": [
     {
       "title": {
-        "pt": "Pular",
-        "en": "Skip"
+        "translationKey": "project_content_uno_special_cards_1_title"
       },
       "description": {
-        "pt": "O próximo jogador perde a vez.",
-        "en": "The next player skips a turn."
+        "translationKey": "project_content_uno_special_cards_1_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Inverter",
-        "en": "Reverse"
+        "translationKey": "project_content_uno_special_cards_2_title"
       },
       "description": {
-        "pt": "Altera o sentido da partida.",
-        "en": "Reverses the direction of play."
+        "translationKey": "project_content_uno_special_cards_2_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "+2",
-        "en": "Draw two (+2)"
+        "translationKey": "project_content_uno_special_cards_3_title"
       },
       "description": {
-        "pt": "O próximo jogador compra duas cartas.",
-        "en": "The next player draws two cards."
+        "translationKey": "project_content_uno_special_cards_3_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "+4",
-        "en": "Draw four (+4)"
+        "translationKey": "project_content_uno_special_cards_4_title"
       },
       "description": {
-        "pt": "Permite escolher uma cor e obriga o próximo jogador a comprar quatro cartas.",
-        "en": "Choose a color and make the next player draw four cards."
+        "translationKey": "project_content_uno_special_cards_4_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Coringa",
-        "en": "Wild"
+        "translationKey": "project_content_uno_special_cards_5_title"
       },
       "description": {
-        "pt": "Define a próxima cor da partida.",
-        "en": "Choose the next color."
+        "translationKey": "project_content_uno_special_cards_5_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "SWAP",
-        "en": "SWAP"
+        "translationKey": "project_content_uno_special_cards_6_title"
       },
       "description": {
-        "pt": "Carta exclusiva: troca toda a mão com outro jogador.",
-        "en": "Exclusive card: swap your entire hand with another player."
+        "translationKey": "project_content_uno_special_cards_6_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "PEEK",
-        "en": "PEEK"
+        "translationKey": "project_content_uno_special_cards_7_title"
       },
       "description": {
-        "pt": "Carta exclusiva: revela as cartas de um adversário por dois segundos.",
-        "en": "Exclusive card: reveal an opponent’s cards for two seconds."
+        "translationKey": "project_content_uno_special_cards_7_description"
       },
       "items": []
     }
@@ -345,89 +303,73 @@ export default {
   "tournament": [
     {
       "title": {
-        "pt": "Rodada 1",
-        "en": "Round 1"
+        "translationKey": "project_content_uno_tournament_1_title"
       },
       "description": {
-        "pt": "Partida inicial com quatro jogadores.",
-        "en": "Opening match with four players."
+        "translationKey": "project_content_uno_tournament_1_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Rodada 2",
-        "en": "Round 2"
+        "translationKey": "project_content_uno_tournament_2_title"
       },
       "description": {
-        "pt": "Confronto entre os perdedores da primeira rodada.",
-        "en": "Match between the first-round losers."
+        "translationKey": "project_content_uno_tournament_2_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Rodada 3",
-        "en": "Round 3"
+        "translationKey": "project_content_uno_tournament_3_title"
       },
       "description": {
-        "pt": "Definição do quarto colocado.",
-        "en": "Determine fourth place."
+        "translationKey": "project_content_uno_tournament_3_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Rodada 4",
-        "en": "Round 4"
+        "translationKey": "project_content_uno_tournament_4_title"
       },
       "description": {
-        "pt": "Confronto entre os vencedores.",
-        "en": "Match between the winners."
+        "translationKey": "project_content_uno_tournament_4_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Rodada 5",
-        "en": "Round 5"
+        "translationKey": "project_content_uno_tournament_5_title"
       },
       "description": {
-        "pt": "Definição do terceiro colocado.",
-        "en": "Determine third place."
+        "translationKey": "project_content_uno_tournament_5_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Rodada 6",
-        "en": "Round 6"
+        "translationKey": "project_content_uno_tournament_6_title"
       },
       "description": {
-        "pt": "Final para definir campeão e vice-campeão.",
-        "en": "Final to determine the champion and runner-up."
+        "translationKey": "project_content_uno_tournament_6_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Modo observador",
-        "en": "Spectator mode"
+        "translationKey": "project_content_uno_tournament_7_title"
       },
       "description": {
-        "pt": "Jogadores eliminados podem acompanhar as partidas restantes.",
-        "en": "Eliminated players can watch the remaining matches."
+        "translationKey": "project_content_uno_tournament_7_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Classificação",
-        "en": "Standings"
+        "translationKey": "project_content_uno_tournament_8_title"
       },
       "description": {
-        "pt": "Histórico de rodadas, resultados e classificação do primeiro ao quarto lugar.",
-        "en": "Round history, results and standings from first to fourth place."
+        "translationKey": "project_content_uno_tournament_8_description"
       },
       "items": []
     }
@@ -435,45 +377,37 @@ export default {
   "technical": [
     {
       "title": {
-        "pt": "Estado da partida",
-        "en": "Game state"
+        "translationKey": "project_content_uno_technical_1_title"
       },
       "description": {
-        "pt": "Gerenciamento de mãos, pilhas de compra e descarte, turnos e cor vigente.",
-        "en": "Management of hands, draw and discard piles, turns and current color."
+        "translationKey": "project_content_uno_technical_1_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Lógica dos bots",
-        "en": "Bot logic"
+        "translationKey": "project_content_uno_technical_2_title"
       },
       "description": {
-        "pt": "Estratégias baseadas nas cartas disponíveis e no andamento da partida.",
-        "en": "Strategies based on available cards and game progress."
+        "translationKey": "project_content_uno_technical_2_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Efeitos das cartas",
-        "en": "Card effects"
+        "translationKey": "project_content_uno_technical_3_title"
       },
       "description": {
-        "pt": "Aplicação das regras tradicionais e das ações exclusivas SWAP e PEEK.",
-        "en": "Application of traditional rules and exclusive SWAP and PEEK actions."
+        "translationKey": "project_content_uno_technical_3_description"
       },
       "items": []
     },
     {
       "title": {
-        "pt": "Persistência local",
-        "en": "Local persistence"
+        "translationKey": "project_content_uno_technical_4_title"
       },
       "description": {
-        "pt": "Resultados e estatísticas armazenados no navegador com LocalStorage.",
-        "en": "Results and statistics stored in the browser using LocalStorage."
+        "translationKey": "project_content_uno_technical_4_description"
       },
       "items": []
     }
@@ -481,53 +415,133 @@ export default {
   "palette": [
     {
       "title": {
-        "pt": "Identidade visual",
-        "en": "Visual identity"
+        "translationKey": "project_content_uno_palette_1_title"
       },
       "colors": [
         {
           "title": {
-            "pt": "Azul profundo",
-            "en": "Deep blue"
+            "translationKey": "project_content_uno_palette_1_colors_1_title"
           },
           "hex": "#09132B"
         },
         {
           "title": {
-            "pt": "Dourado",
-            "en": "Gold"
+            "translationKey": "project_content_uno_palette_1_colors_2_title"
           },
           "hex": "#FFE18A"
         },
         {
           "title": {
-            "pt": "Vermelho",
-            "en": "Red"
+            "translationKey": "project_content_uno_palette_1_colors_3_title"
           },
           "hex": "#D83F4C"
         },
         {
           "title": {
-            "pt": "Verde",
-            "en": "Green"
+            "translationKey": "project_content_uno_palette_1_colors_4_title"
           },
           "hex": "#219969"
         },
         {
           "title": {
-            "pt": "Azul",
-            "en": "Blue"
+            "translationKey": "project_content_uno_palette_1_colors_5_title"
           },
           "hex": "#3474C6"
         },
         {
           "title": {
-            "pt": "Amarelo",
-            "en": "Yellow"
+            "translationKey": "project_content_uno_palette_1_colors_6_title"
           },
           "hex": "#D9AC35"
         }
       ]
     }
+  ],
+  "architecture": [
+    {
+      "title": {
+        "translationKey": "project_content_uno_architecture_1_title"
+      },
+      "description": {
+        "translationKey": "project_content_uno_architecture_1_description"
+      },
+      "items": []
+    },
+    {
+      "title": {
+        "translationKey": "project_content_uno_architecture_2_title"
+      },
+      "description": {
+        "translationKey": "project_content_uno_architecture_2_description"
+      },
+      "items": []
+    },
+    {
+      "title": {
+        "translationKey": "project_content_uno_architecture_3_title"
+      },
+      "description": {
+        "translationKey": "project_content_uno_architecture_3_description"
+      },
+      "items": []
+    },
+    {
+      "title": {
+        "translationKey": "project_content_uno_architecture_4_title"
+      },
+      "description": {
+        "translationKey": "project_content_uno_architecture_4_description"
+      },
+      "items": []
+    },
+    {
+      "title": {
+        "translationKey": "project_content_uno_architecture_5_title"
+      },
+      "description": {
+        "translationKey": "project_content_uno_architecture_5_description"
+      },
+      "items": []
+    }
+  ],
+  "game_engine": [
+    {
+      "title": {
+        "translationKey": "project_content_uno_game_engine_1_title"
+      },
+      "description": {
+        "translationKey": "project_content_uno_game_engine_1_description"
+      },
+      "items": []
+    },
+    {
+      "title": {
+        "translationKey": "project_content_uno_game_engine_2_title"
+      },
+      "description": {
+        "translationKey": "project_content_uno_game_engine_2_description"
+      },
+      "items": []
+    },
+    {
+      "title": {
+        "translationKey": "project_content_uno_game_engine_3_title"
+      },
+      "description": {
+        "translationKey": "project_content_uno_game_engine_3_description"
+      },
+      "items": []
+    },
+    {
+      "title": {
+        "translationKey": "project_content_uno_game_engine_4_title"
+      },
+      "description": {
+        "translationKey": "project_content_uno_game_engine_4_description"
+      },
+      "items": []
+    }
   ]
 };
+
+export default uno;
