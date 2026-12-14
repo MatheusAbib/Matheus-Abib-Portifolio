@@ -132,20 +132,20 @@ export const PROJECTS = [
     tags: ['React', 'JavaScript', 'CSS', 'GSAP'],
     priority: 1
   },
-  {
-    id: 9,
-    title: 'Floricultura Dama da Noite',
-    title_key: 'project_floricultura',
-    description_key: 'project_floricultura_desc',
-    category: 'Site',
-    filter: 'web',
-    stack: 'frontend-only',
-    image: '/assets/img/portfolio/floricultura/principal.png',
-    github: 'https://github.com/MatheusAbib/Floricultura-Dama-da-Noite',
-    live: 'https://matheusabib.github.io/Floricultura-Dama-da-Noite/',
-    tags: ['React', 'HTML', 'SCSS', 'JavaScript'],
-    priority: 2
-  },
+  // {
+  //   id: 9,
+  //   title: 'Floricultura Dama da Noite',
+  //   title_key: 'project_floricultura',
+  //   description_key: 'project_floricultura_desc',
+  //   category: 'Site',
+  //   filter: 'web',
+  //   stack: 'frontend-only',
+  //   image: '/assets/img/portfolio/floricultura/principal.png',
+  //   github: 'https://github.com/MatheusAbib/Floricultura-Dama-da-Noite',
+  //   live: 'https://matheusabib.github.io/Floricultura-Dama-da-Noite/',
+  //   tags: ['React', 'HTML', 'SCSS', 'JavaScript'],
+  //   priority: 2
+  // },
   {
     id: 10,
     title: 'Bloco de Notas',

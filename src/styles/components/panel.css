@@ -32,6 +32,7 @@
   height: auto;
   min-height: 44px;
   padding-block: 8px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
 .portfolio-panel-title { font-family: var(--heading-font);
@@ -42,6 +43,7 @@
   font-weight: var(--weight-semibold);
   line-height: 1.35;
   overflow-wrap: anywhere;
+  
 }
 
 @media (max-width: 480px) {
