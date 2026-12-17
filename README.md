@@ -142,20 +142,6 @@ Este repositório contém o código do meu portfólio pessoal, desenvolvido em *
 | [src/utils/translations.js](src/utils/translations.js) | Textos em português e inglês |
 | [public/assets](public/assets) | Currículos e imagens do portfólio |
 
-### Execução local
-
-Com Git, Node.js e npm instalados, execute os comandos abaixo no terminal.
-
-```powershell
-git clone https://github.com/MatheusAbib/Matheus-Abib-Portifolio.git
-Set-Location Matheus-Abib-Portifolio
-npm ci
-$scripts = (Get-Content package.json -Raw | ConvertFrom-Json).scripts
-if ($scripts.dev) { npm run dev } elseif ($scripts.start) { npm start } else { npm run }
-```
-
-Para gerar a versão de produção, execute `npm run build`.
-
 ---
 
 [Portfólio](https://matheus-abib-portfolio.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/matheusabib/) · [GitHub](https://github.com/MatheusAbib) · [E-mail](mailto:matheus.abib.ma@gmail.com)
