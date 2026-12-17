@@ -2,7 +2,7 @@
 
 **Desenvolvedor Full Stack · Mogi das Cruzes, SP**
 
-> 🔗 **Acesse o projeto online:** (https://matheus-abib-portfolio.netlify.app/)
+<a href="https://matheus-abib-portfolio.netlify.app/"><img src="https://skillicons.dev/icons?i=netlify" width="28" height="28" alt="Portfólio" title="Portfólio" align="absmiddle"> Portfólio</a> &nbsp; <a href="https://www.linkedin.com/in/matheusabib/"><img src="https://skillicons.dev/icons?i=linkedin" width="28" height="28" alt="LinkedIn" title="LinkedIn" align="absmiddle"> LinkedIn</a> &nbsp; <a href="https://github.com/MatheusAbib"><img src="https://skillicons.dev/icons?i=github" width="28" height="28" alt="GitHub" title="GitHub" align="absmiddle"> GitHub</a> &nbsp; <a href="mailto:matheus.abib.ma@gmail.com"><img src="https://skillicons.dev/icons?i=gmail" width="28" height="28" alt="E-mail" title="E-mail" align="absmiddle"> E-mail</a>
 
 Desenvolvo aplicações web com React, Angular, TypeScript, Java, Spring Boot e Node.js. Na Prefeitura de Mogi das Cruzes, participo de projetos que vão do levantamento de requisitos com as secretarias à manutenção dos serviços digitais.
 
@@ -18,35 +18,35 @@ No [catálogo do portfólio](https://matheus-abib-portfolio.netlify.app/#portfol
 
 | Projeto | O que é possível fazer | Acesso |
 | --- | --- | --- |
-| **Imperatore** | Gerenciar restaurantes, bares e cafés. Controlar insumos por lote, registrar perdas, montar fichas técnicas, definir preços e acompanhar comandas na cozinha. | [Acessar ↗](https://imperatore-zeta.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/Imperatore-Sistema-de-Gestao-saas) |
-| **Desfumo** | Acompanhar um programa de combate ao tabagismo. Pacientes consultam unidades, fazem a matrícula e registram sintomas. A enfermagem organiza turmas, aulas e presenças. | [Acessar ↗](https://desfumo.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/Tabagismo-Saude-Publica) |
-| **Organizador de Arquivos** | Organizar documentos em pastas, pesquisar por filtros, compartilhar arquivos com diferentes permissões e consultar versões anteriores. | [Acessar ↗](https://organizadordearquivos.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/Organizador-de-Arquivos) |
-| **Bloco de Notas** | Escrever e formatar notas, editar imagens e adicionar anexos. O salvamento local em IndexedDB permite trabalhar sem conexão. | [Acessar ↗](https://matheusabib.github.io/Bloco-de-Notas/) · [GitHub ↗](https://github.com/MatheusAbib/Bloco-de-Notas) |
-| **Dashboard de Vendas** | Filtrar vendas, comparar indicadores financeiros, visualizar a distribuição geográfica e exportar relatórios em Excel ou PDF. | [Acessar ↗](https://dashboard-vendas-node.netlify.app/) · [GitHub ↗](https://github.com/MatheusAbib/Dashboard-Vendas) |
+| **Imperatore** | Gerenciar restaurantes, bares e cafés. Controlar insumos por lote, registrar perdas, montar fichas técnicas, definir preços e acompanhar comandas na cozinha. | [Deploy ↗](https://imperatore-zeta.vercel.app/)<br>[Repositório ↗](https://github.com/MatheusAbib/Imperatore-Sistema-de-Gestao-saas) |
+| **Desfumo** | Acompanhar um programa de combate ao tabagismo. Pacientes consultam unidades, fazem a matrícula e registram sintomas. A enfermagem organiza turmas, aulas e presenças. | [Deploy ↗](https://desfumo.vercel.app/)<br>[Repositório ↗](https://github.com/MatheusAbib/Tabagismo-Saude-Publica) |
+| **Organizador de Arquivos** | Organizar documentos em pastas, pesquisar por filtros, compartilhar arquivos com diferentes permissões e consultar versões anteriores. | [Deploy ↗](https://organizadordearquivos.vercel.app/)<br>[Repositório ↗](https://github.com/MatheusAbib/Organizador-de-Arquivos) |
+| **Bloco de Notas** | Escrever e formatar notas, editar imagens e adicionar anexos. O salvamento local em IndexedDB permite trabalhar sem conexão. | [Deploy ↗](https://matheusabib.github.io/Bloco-de-Notas/)<br>[Repositório ↗](https://github.com/MatheusAbib/Bloco-de-Notas) |
+| **Dashboard de Vendas** | Filtrar vendas, comparar indicadores financeiros, visualizar a distribuição geográfica e exportar relatórios em Excel ou PDF. | [Deploy ↗](https://dashboard-vendas-node.netlify.app/)<br>[Repositório ↗](https://github.com/MatheusAbib/Dashboard-Vendas) |
 
 ### Comércio, conteúdo e serviços
 
 | Projeto | O que é possível fazer | Acesso |
 | --- | --- | --- |
-| **Livraria Online** | Explorar o catálogo, simular compras, acompanhar pedidos e solicitar devoluções. O painel administrativo reúne estoque e vendas. | [Acessar ↗](https://livrariaonline-gold.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/e-commerce-livraria) |
-| **Jornal de Receitas** | Encontrar receitas pelos ingredientes disponíveis, salvar favoritas e enviar publicações com imagens para avaliação. | [Acessar ↗](https://jornaldereceitas.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/Jornal-de-Receitas) |
-| **Gataria** | Filtrar gatos por perfil, consultar orientações sobre adoção responsável e enviar uma manifestação de interesse pelo WhatsApp. | [Acessar ↗](https://gatariaadocao.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/Gataria-adocao-responsavel) |
-| **Floricultura Dama da Noite** | Navegar pelo catálogo de flores e presentes, comparar produtos, salvar favoritos e percorrer o fluxo de compra. | [Acessar ↗](https://matheusabib.github.io/Floricultura-Dama-da-Noite/) · [GitHub ↗](https://github.com/MatheusAbib/Floricultura-Dama-da-Noite) |
-| **Yummy Lamen** | Explorar o cardápio, os eventos e as opções de reserva de um restaurante fictício inspirado na estética japonesa da era Shōwa. | [Acessar ↗](https://yummylamen.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/Restaurante-de-Lamen) |
+| **Livraria Online** | Explorar o catálogo, simular compras, acompanhar pedidos e solicitar devoluções. O painel administrativo reúne estoque e vendas. | [Deploy ↗](https://livrariaonline-gold.vercel.app/)<br>[Repositório ↗](https://github.com/MatheusAbib/e-commerce-livraria) |
+| **Jornal de Receitas** | Encontrar receitas pelos ingredientes disponíveis, salvar favoritas e enviar publicações com imagens para avaliação. | [Deploy ↗](https://jornaldereceitas.vercel.app/)<br>[Repositório ↗](https://github.com/MatheusAbib/Jornal-de-Receitas) |
+| **Gataria** | Filtrar gatos por perfil, consultar orientações sobre adoção responsável e enviar uma manifestação de interesse pelo WhatsApp. | [Deploy ↗](https://gatariaadocao.vercel.app/)<br>[Repositório ↗](https://github.com/MatheusAbib/Gataria-adocao-responsavel) |
+| **Floricultura Dama da Noite** | Navegar pelo catálogo de flores e presentes, comparar produtos, salvar favoritos e percorrer o fluxo de compra. | [Deploy ↗](https://matheusabib.github.io/Floricultura-Dama-da-Noite/)<br>[Repositório ↗](https://github.com/MatheusAbib/Floricultura-Dama-da-Noite) |
+| **Yummy Lamen** | Explorar o cardápio, os eventos e as opções de reserva de um restaurante fictício inspirado na estética japonesa da era Shōwa. | [Deploy ↗](https://yummylamen.vercel.app/)<br>[Repositório ↗](https://github.com/MatheusAbib/Restaurante-de-Lamen) |
 
 ### Jogos e música
 
 | Projeto | Experiência | Acesso |
 | --- | --- | --- |
-| **UNO Arcade** | Jogo em Angular e TypeScript com adversários controlados pelo sistema, cartas exclusivas, torneio eliminatório e classificação de vitórias. | [Jogar ↗](https://matheusabib.github.io/UNO/) · [GitHub ↗](https://github.com/MatheusAbib/UNO) |
-| **Jogo da Forca** | Mais de 350 palavras em seis categorias, com três níveis de dificuldade, dicas e classificação local. | [Jogar ↗](https://matheusabib.github.io/Jogo-da-Forca/) · [GitHub ↗](https://github.com/MatheusAbib/Jogo-da-Forca) |
-| **Tocador de Música** | Biblioteca de artistas e álbuns, listas de reprodução, favoritos e visualizador de áudio em uma interface inspirada nos anos 2000. | [Acessar ↗](https://vintagemusicplayery2k.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/Tocador-de-Musica) |
+| **UNO Arcade** | Jogo em Angular e TypeScript com adversários controlados pelo sistema, cartas exclusivas, torneio eliminatório e classificação de vitórias. | [Deploy ↗](https://matheusabib.github.io/UNO/)<br>[Repositório ↗](https://github.com/MatheusAbib/UNO) |
+| **Jogo da Forca** | Mais de 350 palavras em seis categorias, com três níveis de dificuldade, dicas e classificação local. | [Deploy ↗](https://matheusabib.github.io/Jogo-da-Forca/)<br>[Repositório ↗](https://github.com/MatheusAbib/Jogo-da-Forca) |
+| **Tocador de Música** | Biblioteca de artistas e álbuns, listas de reprodução, favoritos e visualizador de áudio em uma interface inspirada nos anos 2000. | [Deploy ↗](https://vintagemusicplayery2k.vercel.app/)<br>[Repositório ↗](https://github.com/MatheusAbib/Tocador-de-Musica) |
 
 ### Design e análise de dados
 
 A coleção **Figma e Power BI** reúne trabalhos de prototipação e visualização de dados.
 
-[Acessar ↗](https://matheusabib.github.io/Projetos-Figma-Powerbi/) · [GitHub ↗](https://github.com/MatheusAbib/Projetos-Figma-Powerbi)
+[Deploy ↗](https://matheusabib.github.io/Projetos-Figma-Powerbi/) · [Repositório ↗](https://github.com/MatheusAbib/Projetos-Figma-Powerbi)
 
 | Figma · Protótipos e peças gráficas | Power BI · Painéis interativos |
 | --- | --- |
@@ -83,19 +83,21 @@ A coleção **Figma e Power BI** reúne trabalhos de prototipação e visualiza�
 | Bacharelado em Engenharia de Software | Universidade de Mogi das Cruzes (UMC) | fev. de 2026 – em andamento |
 | Tecnologia em Análise e Desenvolvimento de Sistemas | Fatec Mogi das Cruzes | fev. de 2023 – jun. de 2026 · concluído |
 
-**Idiomas** · Português nativo · Inglês avançado (C1) · Italiano básico (A2)
+### Idiomas
+
+![Português — Nativo](https://img.shields.io/badge/Portugu%C3%AAs-Nativo-586745?style=flat-square) ![Inglês — Avançado C1](https://img.shields.io/badge/Ingl%C3%AAs-Avan%C3%A7ado%20C1-426184?style=flat-square) ![Italiano — Básico A2](https://img.shields.io/badge/Italiano-B%C3%A1sico%20A2-965C4E?style=flat-square)
 
 ## Competências
 
 | Área | Tecnologias e práticas |
 | --- | --- |
-| Interfaces web | React, Angular, TypeScript, JavaScript, HTML, CSS e SCSS |
-| Servidores e APIs | Java, Spring Boot, Node.js, Express, APIs REST e autenticação |
-| Desenvolvimento multiplataforma | Dart e Flutter |
-| Dados | MySQL, SQL básico, IndexedDB, Power BI, DAX e Power Query |
-| Análise e qualidade | Levantamento de requisitos, regras de negócio, UML, BPMN e testes funcionais |
-| Design de interfaces | Figma, prototipação, responsividade e experiência do usuário |
-| Ferramentas e métodos | Git, GitHub, Trello, Scrum e Kanban |
+| **Interfaces web** | <img src="https://skillicons.dev/icons?i=react" width="32" height="32" alt="React" title="React" align="absmiddle"> <img src="https://skillicons.dev/icons?i=angular" width="32" height="32" alt="Angular" title="Angular" align="absmiddle"> <img src="https://skillicons.dev/icons?i=ts" width="32" height="32" alt="TypeScript" title="TypeScript" align="absmiddle"> <img src="https://skillicons.dev/icons?i=js" width="32" height="32" alt="JavaScript" title="JavaScript" align="absmiddle"> <img src="https://skillicons.dev/icons?i=html" width="32" height="32" alt="HTML" title="HTML" align="absmiddle"> <img src="https://skillicons.dev/icons?i=css" width="32" height="32" alt="CSS" title="CSS" align="absmiddle"> <img src="https://skillicons.dev/icons?i=sass" width="32" height="32" alt="SCSS" title="SCSS" align="absmiddle"> |
+| **Servidores e APIs** | <img src="https://skillicons.dev/icons?i=java" width="32" height="32" alt="Java" title="Java" align="absmiddle"> <img src="https://skillicons.dev/icons?i=spring" width="32" height="32" alt="Spring Boot" title="Spring Boot" align="absmiddle"> <img src="https://skillicons.dev/icons?i=nodejs" width="32" height="32" alt="Node.js" title="Node.js" align="absmiddle"> <img src="https://skillicons.dev/icons?i=express" width="32" height="32" alt="Express" title="Express" align="absmiddle"> &nbsp; APIs REST e autenticação |
+| **Multiplataforma** | <img src="https://skillicons.dev/icons?i=dart" width="32" height="32" alt="Dart" title="Dart" align="absmiddle"> <img src="https://skillicons.dev/icons?i=flutter" width="32" height="32" alt="Flutter" title="Flutter" align="absmiddle"> |
+| **Dados** | <img src="https://skillicons.dev/icons?i=mysql" width="32" height="32" alt="MySQL" title="MySQL" align="absmiddle"> &nbsp; SQL básico, IndexedDB, Power BI, DAX e Power Query |
+| **Design** | <img src="https://skillicons.dev/icons?i=figma" width="32" height="32" alt="Figma" title="Figma" align="absmiddle"> &nbsp; Prototipação, responsividade e experiência do usuário |
+| **Ferramentas e métodos** | <img src="https://skillicons.dev/icons?i=git" width="32" height="32" alt="Git" title="Git" align="absmiddle"> <img src="https://skillicons.dev/icons?i=github" width="32" height="32" alt="GitHub" title="GitHub" align="absmiddle"> &nbsp; Trello, Scrum e Kanban |
+| **Análise e qualidade** | Levantamento de requisitos, regras de negócio, UML, BPMN e testes funcionais |
 
 ### Inteligência artificial aplicada
 
@@ -144,4 +146,4 @@ Este repositório contém o código do meu portfólio pessoal, desenvolvido em *
 
 ---
 
-[Portfólio](https://matheus-abib-portfolio.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/matheusabib/) · [GitHub](https://github.com/MatheusAbib) · [E-mail](mailto:matheus.abib.ma@gmail.com)
+<a href="https://matheus-abib-portfolio.netlify.app/"><img src="https://skillicons.dev/icons?i=netlify" width="22" height="22" alt="Portfólio" title="Portfólio" align="absmiddle"> Portfólio</a> &nbsp; <a href="https://www.linkedin.com/in/matheusabib/"><img src="https://skillicons.dev/icons?i=linkedin" width="22" height="22" alt="LinkedIn" title="LinkedIn" align="absmiddle"> LinkedIn</a> &nbsp; <a href="https://github.com/MatheusAbib"><img src="https://skillicons.dev/icons?i=github" width="22" height="22" alt="GitHub" title="GitHub" align="absmiddle"> GitHub</a> &nbsp; <a href="mailto:matheus.abib.ma@gmail.com"><img src="https://skillicons.dev/icons?i=gmail" width="22" height="22" alt="E-mail" title="E-mail" align="absmiddle"> E-mail</a>
