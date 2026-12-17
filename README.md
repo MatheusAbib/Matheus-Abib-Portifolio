@@ -2,7 +2,7 @@
 
 **Desenvolvedor Full Stack · Mogi das Cruzes, SP**
 
-> 🔗 **Acesse o projeto online:** (https://matheus-abib-portfolio.netlify.app/)
+[Visitar o portfólio](https://matheus-abib-portfolio.netlify.app/) · [Currículo em português](public/assets/CV/matheus_abib_curriculo.pdf) · [Currículo em inglês](public/assets/CV/matheus_abib_resume.pdf) · [LinkedIn](https://www.linkedin.com/in/matheusabib/)
 
 Desenvolvo aplicações web com React, Angular, TypeScript, Java, Spring Boot e Node.js. Na Prefeitura de Mogi das Cruzes, participo de projetos que vão do levantamento de requisitos com as secretarias à manutenção dos serviços digitais.
 
@@ -16,44 +16,46 @@ No [catálogo do portfólio](https://matheus-abib-portfolio.netlify.app/#portfol
 
 ### Gestão, saúde e produtividade
 
-| Projeto | O que é possível fazer |
-| --- | --- |
-| **Imperatore** | Gerenciar restaurantes, bares e cafés. Controlar insumos por lote, registrar perdas, montar fichas técnicas, definir preços e acompanhar comandas na cozinha. |
-| **[Desfumo](https://github.com/MatheusAbib/Tabagismo-Saude-Publica)** | Acompanhar um programa de combate ao tabagismo. Pacientes consultam unidades, fazem a matrícula e registram sintomas. A enfermagem organiza turmas, aulas e presenças. |
-| **Organizador de Arquivos** | Organizar documentos em pastas, pesquisar por filtros, compartilhar arquivos com diferentes permissões e consultar versões anteriores. |
-| **[Bloco de Notas](https://github.com/MatheusAbib/Bloco-de-Notas)** | Escrever e formatar notas, editar imagens e adicionar anexos. O salvamento local em IndexedDB permite trabalhar sem conexão. |
-| **Dashboard de Vendas** | Filtrar vendas, comparar indicadores financeiros, visualizar a distribuição geográfica e exportar relatórios em Excel ou PDF. |
+| Projeto | O que é possível fazer | Acesso |
+| --- | --- | --- |
+| **Imperatore** | Gerenciar restaurantes, bares e cafés. Controlar insumos por lote, registrar perdas, montar fichas técnicas, definir preços e acompanhar comandas na cozinha. | [Acessar ↗](https://imperatore-zeta.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/Imperatore-Sistema-de-Gestao-saas) |
+| **Desfumo** | Acompanhar um programa de combate ao tabagismo. Pacientes consultam unidades, fazem a matrícula e registram sintomas. A enfermagem organiza turmas, aulas e presenças. | [Acessar ↗](https://desfumo.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/Tabagismo-Saude-Publica) |
+| **Organizador de Arquivos** | Organizar documentos em pastas, pesquisar por filtros, compartilhar arquivos com diferentes permissões e consultar versões anteriores. | [Acessar ↗](https://organizadordearquivos.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/Organizador-de-Arquivos) |
+| **Bloco de Notas** | Escrever e formatar notas, editar imagens e adicionar anexos. O salvamento local em IndexedDB permite trabalhar sem conexão. | [Acessar ↗](https://matheusabib.github.io/Bloco-de-Notas/) · [GitHub ↗](https://github.com/MatheusAbib/Bloco-de-Notas) |
+| **Dashboard de Vendas** | Filtrar vendas, comparar indicadores financeiros, visualizar a distribuição geográfica e exportar relatórios em Excel ou PDF. | [Acessar ↗](https://dashboard-vendas-node.netlify.app/) · [GitHub ↗](https://github.com/MatheusAbib/Dashboard-Vendas) |
 
 ### Comércio, conteúdo e serviços
 
-| Projeto | O que é possível fazer |
-| --- | --- |
-| **Livraria Online** | Explorar o catálogo, simular compras, acompanhar pedidos e solicitar devoluções. O painel administrativo reúne estoque e vendas. |
-| **Jornal de Receitas** | Encontrar receitas pelos ingredientes disponíveis, salvar favoritas e enviar publicações com imagens para avaliação. |
-| **Gataria** | Filtrar gatos por perfil, consultar orientações sobre adoção responsável e enviar uma manifestação de interesse pelo WhatsApp. |
-| **Floricultura Dama da Noite** | Navegar pelo catálogo de flores e presentes, comparar produtos, salvar favoritos e percorrer o fluxo de compra. |
-| **Yummy Lamen** | Explorar o cardápio, os eventos e as opções de reserva de um restaurante fictício inspirado na estética japonesa da era Shōwa. |
+| Projeto | O que é possível fazer | Acesso |
+| --- | --- | --- |
+| **Livraria Online** | Explorar o catálogo, simular compras, acompanhar pedidos e solicitar devoluções. O painel administrativo reúne estoque e vendas. | [Acessar ↗](https://livrariaonline-gold.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/e-commerce-livraria) |
+| **Jornal de Receitas** | Encontrar receitas pelos ingredientes disponíveis, salvar favoritas e enviar publicações com imagens para avaliação. | [Acessar ↗](https://jornaldereceitas.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/Jornal-de-Receitas) |
+| **Gataria** | Filtrar gatos por perfil, consultar orientações sobre adoção responsável e enviar uma manifestação de interesse pelo WhatsApp. | [Acessar ↗](https://gatariaadocao.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/Gataria-adocao-responsavel) |
+| **Floricultura Dama da Noite** | Navegar pelo catálogo de flores e presentes, comparar produtos, salvar favoritos e percorrer o fluxo de compra. | [Acessar ↗](https://matheusabib.github.io/Floricultura-Dama-da-Noite/) · [GitHub ↗](https://github.com/MatheusAbib/Floricultura-Dama-da-Noite) |
+| **Yummy Lamen** | Explorar o cardápio, os eventos e as opções de reserva de um restaurante fictício inspirado na estética japonesa da era Shōwa. | [Acessar ↗](https://yummylamen.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/Restaurante-de-Lamen) |
 
 ### Jogos e música
 
-| Projeto | Experiência |
-| --- | --- |
-| **[UNO Arcade](https://matheusabib.github.io/UNO/#/)** | Jogo em Angular e TypeScript com adversários controlados pelo sistema, cartas exclusivas, torneio eliminatório e classificação de vitórias. |
-| **Jogo da Forca** | Mais de 350 palavras em seis categorias, com três níveis de dificuldade, dicas e classificação local. |
-| **Tocador de Música** | Biblioteca de artistas e álbuns, listas de reprodução, favoritos e visualizador de áudio em uma interface inspirada nos anos 2000. |
+| Projeto | Experiência | Acesso |
+| --- | --- | --- |
+| **UNO Arcade** | Jogo em Angular e TypeScript com adversários controlados pelo sistema, cartas exclusivas, torneio eliminatório e classificação de vitórias. | [Jogar ↗](https://matheusabib.github.io/UNO/) · [GitHub ↗](https://github.com/MatheusAbib/UNO) |
+| **Jogo da Forca** | Mais de 350 palavras em seis categorias, com três níveis de dificuldade, dicas e classificação local. | [Jogar ↗](https://matheusabib.github.io/Jogo-da-Forca/) · [GitHub ↗](https://github.com/MatheusAbib/Jogo-da-Forca) |
+| **Tocador de Música** | Biblioteca de artistas e álbuns, listas de reprodução, favoritos e visualizador de áudio em uma interface inspirada nos anos 2000. | [Acessar ↗](https://vintagemusicplayery2k.vercel.app/) · [GitHub ↗](https://github.com/MatheusAbib/Tocador-de-Musica) |
 
 ### Design e análise de dados
 
 A coleção **Figma e Power BI** reúne trabalhos de prototipação e visualização de dados.
 
+[Acessar ↗](https://matheusabib.github.io/Projetos-Figma-Powerbi/) · [GitHub ↗](https://github.com/MatheusAbib/Projetos-Figma-Powerbi)
+
 | Figma · Protótipos e peças gráficas | Power BI · Painéis interativos |
 | --- | --- |
-| Blog de notícias | Produção industrial |
-| Calculadora PDS | Campanhas de marketing |
-| Site de presentes | Desempenho do cliente |
-| Tela de login | Mercado de ações |
-| Site de esportes | Segmentação de clientes |
-| Convites de divulgação | Balanço patrimonial |
+| [Blog de notícias ↗](https://www.figma.com/design/8W7yZB7prvY3Kf4CRByuEG/Minist%C3%A9rio-do-Meio-Ambiente---redesign) | [Produção industrial ↗](https://app.powerbi.com/view?r=eyJrIjoiYzhlNTAyNzctYzk1Ni00Y2UyLWE0MTMtZmE5YWY1ZWMwN2YyIiwidCI6ImNmNzJlMmJkLTdhMmItNDc4My1iZGViLTM5ZDU3YjA3Zjc2ZiIsImMiOjR9) |
+| [Calculadora PDS ↗](https://www.figma.com/design/FVyHI7iiOeZFx6nHpruJ3n/Calculadora-da-PDS---master) | [Campanhas de marketing ↗](https://app.powerbi.com/view?r=eyJrIjoiODM1ZjQ1NWMtZmMwYi00NmU4LThmYjQtYzdmMTg4ZjczYWY2IiwidCI6ImNmNzJlMmJkLTdhMmItNDc4My1iZGViLTM5ZDU3YjA3Zjc2ZiIsImMiOjR9) |
+| [Site de presentes ↗](https://www.figma.com/design/doG1DauC0MTdzhOMUKHrS5/Web-Master) | [Desempenho do cliente ↗](https://app.powerbi.com/view?r=eyJrIjoiODMwYzUwMjUtODIyYS00NmZhLWI4NzItNDE3MzM5ZGI1NmFiIiwidCI6ImNmNzJlMmJkLTdhMmItNDc4My1iZGViLTM5ZDU3YjA3Zjc2ZiIsImMiOjR9) |
+| [Tela de login ↗](https://www.figma.com/design/CToVphWm8MeGIu0DylezpF/App-Enter) | [Mercado de ações ↗](https://app.powerbi.com/view?r=eyJrIjoiMzhhZjJhNzktNjgwOS00ZjhiLWJmZjUtYmFiZjhmMDdlZDViIiwidCI6ImNmNzJlMmJkLTdhMmItNDc4My1iZGViLTM5ZDU3YjA3Zjc2ZiIsImMiOjR9) |
+| [Site de esportes ↗](https://www.figma.com/design/oSLh7J3OQgQ0iJnMglLqkw/Untitled) | [Segmentação de clientes ↗](https://app.powerbi.com/view?r=eyJrIjoiNGUzYzJhYTctODgzNy00OGUzLWFlNzgtZDU0YmFkMzdiZThhIiwidCI6ImNmNzJlMmJkLTdhMmItNDc4My1iZGViLTM5ZDU3YjA3Zjc2ZiIsImMiOjR9) |
+| [Convites de divulgação ↗](https://www.figma.com/design/Js8d3O7ZU0n55beUFDy23X/Convites---Semana-de-Tecnologia-2026?node-id=0-1&t=SMNBj6FRyKFEsYLh-1) | [Balanço patrimonial ↗](https://app.powerbi.com/view?r=eyJrIjoiYmJiYWExZmUtY2Y4ZS00MjVmLTg2N2MtNWY1ZDEzMGJlNjJmIiwidCI6ImNmNzJlMmJkLTdhMmItNDc4My1iZGViLTM5ZDU3YjA3Zjc2ZiIsImMiOjR9) |
 
 ## Experiência
 
@@ -139,6 +141,20 @@ Este repositório contém o código do meu portfólio pessoal, desenvolvido em *
 | [src/styles](src/styles) | Estilos globais, variáveis de tema e estilos por componente |
 | [src/utils/translations.js](src/utils/translations.js) | Textos em português e inglês |
 | [public/assets](public/assets) | Currículos e imagens do portfólio |
+
+### Execução local
+
+Com Git, Node.js e npm instalados, execute os comandos abaixo no terminal.
+
+```powershell
+git clone https://github.com/MatheusAbib/Matheus-Abib-Portifolio.git
+Set-Location Matheus-Abib-Portifolio
+npm ci
+$scripts = (Get-Content package.json -Raw | ConvertFrom-Json).scripts
+if ($scripts.dev) { npm run dev } elseif ($scripts.start) { npm start } else { npm run }
+```
+
+Para gerar a versão de produção, execute `npm run build`.
 
 ---
 
