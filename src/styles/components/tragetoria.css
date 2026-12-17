@@ -89,13 +89,13 @@
   display: block;
   margin-bottom: 0.5rem;
   color: var(--fg-muted-2);
-  font-size: var(--type-caption);
-  font-weight: var(--weight-regular);
+  font-size: max(0.8125rem, var(--type-caption));
+  font-weight: var(--weight-medium);
   font-variant-numeric: tabular-nums;
 }
 
 .journey-entry-active .journey-period {
-  color: var(--journey-accent);
+  color: color-mix(in srgb, var(--journey-accent) 65%, var(--heading-color));
 }
 
 .journey-entry h4 {
@@ -137,6 +137,39 @@
 
 .portfolio-badge-group.journey-topics {
   margin-top: 0.85rem;
+}
+
+.journey-column-education .journey-topics {
+  row-gap: .55rem;
+}
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 769px) {
+    .journey-layout {
+      grid-template-rows: auto auto auto;
+      row-gap: 0;
+    }
+
+    .journey-layout > .journey-column {
+      display: grid;
+      grid-row: 1 / -1;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+    }
+
+    .journey-column > .journey-column-body {
+      display: grid;
+      grid-row: 2 / -1;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+    }
+
+    .journey-column-body > .journey-entries {
+      grid-row: 1 / -1;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+    }
+  }
 }
 
 @media (max-width: 992px) {

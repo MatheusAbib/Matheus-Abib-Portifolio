@@ -14,21 +14,19 @@ const education = [
     active: true,
     topics: [
       "journey_topic_requirements_engineering",
-      "UML", "Java", "Flutter", "Dart",
-      "SQL", "Power BI", "Scrum",
-      "journey_topic_software_engineering",
+      "journey_topic_system_modeling", "UML", "Scrum",
+      "Java", "Dart", "Flutter", "SQL", "Power BI",
       "Front-end", "Back-end"
     ]
   },
   {
     id: 'journey_education_fatec',
     topics: [
+      "journey_topic_requirements_engineering", "UML",
       "Java", "Spring Boot", "C#",
       "journey_topic_html_and_css", "Bootstrap",
-      "MySQL", "SQL", "UML",
-      "journey_topic_requirements_engineering",
-      "UI/UX", "Figma",
-      "journey_topic_quality_assurance", "Linux",
+      "SQL", "MySQL", "Linux", "UI/UX", "Figma",
+      "journey_topic_quality_assurance",
       "journey_topic_artificial_intelligence"
     ]
   }

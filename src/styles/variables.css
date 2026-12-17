@@ -52,6 +52,8 @@
 
 :root,
 [data-theme="dark"] {
+  --header-background: rgba(49, 49, 49, 0.2);
+  --header-backdrop: blur(6px) brightness(0.85) saturate(0.8);
   --ink: #1c1c1a;
   --cream: #f5f3ee;
   --fg: #f5f3ee;
@@ -83,6 +85,8 @@
 }
 
 [data-theme="light"] {
+  --header-background: rgba(250, 248, 243, 0.60);
+  --header-backdrop: blur(18px) brightness(1) saturate(0.8);
   --ink: #faf8f3;
   --cream: #1c1c1a;
   --fg: #1c1c1a;

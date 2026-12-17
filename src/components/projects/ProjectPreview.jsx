@@ -25,6 +25,7 @@ export default function ProjectPreview({ project, onClose }) {
   const [progress, setProgress] = useState(0);
   const closeRef = useRef(null);
   const scrollRef = useRef(null);
+  const selectedProjectSection = useRef(null);
   const timer = useRef(null);
   const closingRef = useRef(false);
   const [closing, setClosing] = useState(false);
@@ -40,23 +41,50 @@ export default function ProjectPreview({ project, onClose }) {
   useEffect(() => {
     const scroll = scrollRef.current;
     const elements = Array.from(scroll.querySelectorAll('[data-project-section]'));
+    selectedProjectSection.current = null;
+    const release = () => {
+      selectedProjectSection.current = null;
+    };
+    const onKey = event => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) release();
+    };
     const update = () => {
-      const maximum = scroll.scrollHeight - scroll.clientHeight;
-      setProgress(maximum > 0 ? Math.max(0, Math.min(100, scroll.scrollTop / maximum * 100)) : 0);
-      const boundary = scroll.getBoundingClientRect().top + 32;
-      let current = elements[0]?.dataset.projectSection || '';
-      elements.forEach(element => {
-        if (element.getBoundingClientRect().top <= boundary) current = element.dataset.projectSection;
-      });
-      if (maximum > 0 && scroll.scrollTop >= maximum - 2) current = elements[elements.length - 1]?.dataset.projectSection || current;
+      const height = scroll.clientHeight;
+      const maximum = Math.max(0, scroll.scrollHeight - height);
+      const position = Math.max(0, Math.min(maximum, scroll.scrollTop));
+      setProgress(maximum ? position / maximum * 100 : 0);
+      if (selectedProjectSection.current !== null) return;
+      const first = elements[0]?.dataset.projectSection || '';
+      if (!maximum || position <= 0) {
+        setActiveSection(first);
+        return;
+      }
+      const gap = Math.min(height * 0.16, 110, maximum / Math.max(1, elements.length - 1));
+      const origin = scroll.getBoundingClientRect().top;
+      const marker = height * 0.28;
+      let current = first;
+      let previous = 0;
+      for (let i = 1; i < elements.length; i++) {
+        const top = elements[i].getBoundingClientRect().top - origin + scroll.scrollTop;
+        const latest = maximum - (elements.length - 1 - i) * gap;
+        const threshold = Math.min(latest, Math.max(previous + gap, top - marker));
+        if (position + 0.5 < threshold) break;
+        previous = threshold;
+        current = elements[i].dataset.projectSection;
+      }
       setActiveSection(current);
     };
+    const inputs = ['wheel', 'touchstart', 'pointerdown'];
+    inputs.forEach(type => scroll.addEventListener(type, release, { passive: true }));
+    window.addEventListener('keydown', onKey);
     const observer = new ResizeObserver(update);
     observer.observe(scroll);
     observer.observe(scroll.firstElementChild);
     scroll.addEventListener('scroll', update, { passive: true });
     update();
     return () => {
+      inputs.forEach(type => scroll.removeEventListener(type, release));
+      window.removeEventListener('keydown', onKey);
       observer.disconnect();
       scroll.removeEventListener('scroll', update);
     };
@@ -79,7 +107,10 @@ export default function ProjectPreview({ project, onClose }) {
   };
   const navigate = id => {
     const target = scrollRef.current?.querySelector(`[data-project-section="${id}"]`);
-    if (target) scrollRef.current.scrollTo({ top: target.getBoundingClientRect().top - scrollRef.current.getBoundingClientRect().top + scrollRef.current.scrollTop - 20, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    if (!target) return;
+    selectedProjectSection.current = id;
+    setActiveSection(id);
+    scrollRef.current.scrollTo({ top: target.getBoundingClientRect().top - scrollRef.current.getBoundingClientRect().top + scrollRef.current.scrollTop - 20, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   };
   const heading = (key, index) => <h3 className="project-preview-heading"><span className="project-preview-section-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{t(`project_detail_${key}`)}</h3>;
   return (

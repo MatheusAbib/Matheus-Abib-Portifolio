@@ -40,7 +40,7 @@ const SkillItem = ({ item, t }) => {
   const [name, icon, color, translationKey] = item;
   return (
     <li className="inventory-skill" style={{ '--skill-color': color }}>
-      <iconify-icon icon={icon} width="36" height="36" aria-hidden="true" />
+      <iconify-icon icon={icon} width="28" height="28" aria-hidden="true" />
       <span>{translationKey ? t(translationKey) : name}</span>
     </li>
   );

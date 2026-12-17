@@ -1,3 +1,4 @@
+import imperatore from './imperatore';
 import livrariaOnline from './livrariaOnline';
 import jornalReceitas from './jornalReceitas';
 import organizadorArquivos from './organizadorArquivos';
@@ -25,5 +26,6 @@ export const PROJECT_DETAILS = {
   10: blocoNotas,
   11: uno,
   12: tocadorMusica,
-  14: figmaPowerBi
+  14: figmaPowerBi,
+  15: imperatore
 };

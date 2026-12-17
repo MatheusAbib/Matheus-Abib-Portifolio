@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import useImageZoom from '../hooks/useImageZoom';
 import { useTranslation } from '../hooks/useTranslation';
 import Section from './shared/Section';
 import { PROJECTS } from './projects/projectData';
@@ -11,6 +12,7 @@ import ProjectCarousel from './projects/ProjectCarousel';
 const featured = [2, 3, 0].map(id => PROJECTS.find(project => project.id === id)).filter(Boolean);
 
 export default function Portfolio() {
+  useImageZoom();
   const { t } = useTranslation();
   const [selected, setSelected] = useState(null);
   const [activeFilter, setActiveFilter] = useState('*');

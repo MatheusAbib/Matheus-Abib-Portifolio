@@ -1,0 +1,26 @@
+.image-preview-zoom-frame,
+.project-gallery-image {
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.portfolio-project-image, .certificate-image, .project-gallery-image, .project-detail-diagram-button, .image-preview-zoom-frame) img {
+    transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+    scale: 1;
+    transition: scale .22s ease, opacity .4s ease;
+  }
+
+  [data-image-zoom="preview"]:not(.portfolio-slide:not(.is-active) *) img {
+    scale: 1.5;
+  }
+
+  [data-image-zoom="detail"] img {
+    scale: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.portfolio-project-image, .certificate-image, .project-gallery-image, .project-detail-diagram-button, .image-preview-zoom-frame) img {
+    transition: none;
+  }
+}

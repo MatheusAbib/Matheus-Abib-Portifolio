@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import CurriculumDropdown from './shared/CurriculumDropdown';
-import Panel from './shared/Panel';
 
 const RIBBON_COLORS = [
   'olive',
@@ -254,6 +253,30 @@ const translateY =
   );
 };
 
+const StatValue = ({ value }) => {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const node = ref.current;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!node || motion.matches) return;
+
+    let frame;
+    const start = performance.now();
+    const tick = now => {
+      const progress = motion.matches ? 1 : clamp((now - start) / 900, 0, 1);
+      const count = Math.round(Number(value) * (1 - (1 - progress) ** 2));
+      node.textContent = String(count).padStart(value.length, '0');
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+
+    tick(start);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+
+  return <strong ref={ref} aria-hidden="true">{value}</strong>;
+};
+
 const Inicio = () => {
   const { t, toggleLanguage } = useTranslation();
 
@@ -299,7 +322,7 @@ const Inicio = () => {
           <h1 id="hero-name">{t('hero_name').split(' ').map((part, index) => <span key={index}>{part}</span>)}</h1>
           <div className="hero-details">
             <ul className="hero-specialties">
-              {['hero_tag_frontend', 'hero_tag_backend', 'hero_tag_uiux', 'hero_tag_agile'].map(key => <li key={key}>{t(key)}</li>)}
+              {['hero_tag_full_stack', 'hero_tag_uiux', 'hero_tag_systems', 'hero_tag_ai'].map(key => <li key={key}>{t(key)}</li>)}
             </ul>
           </div>
           <div className="hero-actions">
@@ -312,19 +335,17 @@ const Inicio = () => {
             </button>
           </div>
         </div>
-        <Panel className="hero-bottom">
-          <div className="hero-stats">
-            {[
-              { value: '22', label: t('hero_stat_projects'), id: 'portfolio' },
-              { value: '06', label: t('hero_stat_certificates'), id: 'certificates' },
-              { value: '01', label: t('hero_stat_publications'), id: 'publicacao' }
-            ].map((stat) => (
-              <button type="button" className="hero-stat" key={stat.id} onClick={() => scrollToSection(stat.id)}>
-                <strong>{stat.value}</strong><span>{stat.label}</span>
-              </button>
-            ))}
-          </div>
-        </Panel>
+        <div className="hero-stats">
+          {[
+            { value: '22', label: t('hero_stat_projects'), id: 'portfolio' },
+            { value: '06', label: t('hero_stat_certificates'), id: 'certificates' },
+            { value: '01', label: t('hero_stat_publications'), id: 'publicacao' }
+          ].map((stat) => (
+            <button type="button" className="hero-stat" aria-label={`${Number(stat.value)} ${stat.label}`} key={stat.id} onClick={() => scrollToSection(stat.id)}>
+              <StatValue value={stat.value} /><span>{stat.label}</span>
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );

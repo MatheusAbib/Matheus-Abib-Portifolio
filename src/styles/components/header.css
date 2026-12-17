@@ -26,13 +26,13 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.15rem 1.5rem;
+  gap: 0.65rem 1.5rem;
   width: 100%;
   max-width: 1600px;
 
   margin: 0 auto;
-  padding: 0.8rem 1rem;
-  background: var(--surface-1);
+  padding: 0.65rem 1rem;
+  background: var(--header-background);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
   pointer-events: none;
@@ -43,14 +43,13 @@
 
 #header.header.scrolled .header-shell {
   pointer-events: auto;
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: var(--header-backdrop);
+  backdrop-filter: var(--header-backdrop);
 }
 
 .header-progress {
   grid-column: 1 / -1;
   height: 3px;
-  margin-top: .15rem;
   border-radius: var(--radius-pill);
   background: var(--hairline);
   overflow: hidden;
@@ -124,7 +123,7 @@
   border-radius: var(--radius-sm);
   color: var(--fg-muted) !important;
   font-family: var(--default-font);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: var(--weight-medium);
   line-height: 1.4;
   text-align: center;
@@ -166,14 +165,14 @@
   justify-content: center;
   box-sizing: border-box;
   gap: 0.6rem;
-  height: 42px;
-  min-height: 42px;
+  height: 38px;
+  min-height: 38px;
   margin: 0;
   padding: 0 0.9rem;
   border: 1px solid var(--hairline);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   font-family: var(--default-font);
-  font-size: 0.76rem;
+  font-size: .8rem;
   font-weight: var(--weight-semibold);
   line-height: 1;
   white-space: nowrap;
@@ -309,7 +308,7 @@
   align-items: center;
   width: 100%;
   min-height: 48px;
-  padding: 0.85rem 1rem;
+  padding: 0.60rem 1rem;
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-md);
@@ -385,7 +384,7 @@
 .mobile-cv-link > i:last-child {
   margin-left: auto;
   color: var(--fg-muted);
-  font-size: 0.85rem;
+  font-size: 0.60rem;
 }
 .header-logo:focus-visible,
 #header.header .nav-link:focus-visible,
@@ -411,22 +410,9 @@
 }
 
 @media (max-width: 1500px) {
-  #header.header .header-shell {
-    gap: .15rem 1rem;
-    padding: 0.35rem 0.85rem;
-  }
-
-  #header.header .nav-link {
-    padding: 0.3rem 0.4rem;
-    font-size: 0.8rem;
-  }
 
   .header-actions {
     gap: 0.4rem;
-  }
-.btn-translate {
-    padding: 0.6rem 0.7rem;
-    font-size: 0.72rem;
   }
 }
 
@@ -457,12 +443,6 @@
     padding: 0 14px;
   }
 
-  #header.header .header-shell {
-
-    gap: .15rem .75rem;
-    padding: 0.35rem 0.7rem 0.35rem 1rem;
-    border-radius: var(--radius-md);
-  }
 
   .header-logo-name {
     font-size: 1.2rem;

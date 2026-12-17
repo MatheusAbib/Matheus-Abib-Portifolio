@@ -40,7 +40,7 @@ export default function ImagePreviewModal({ title, closeLabel, onClose, children
             <button type="button" onClick={close} aria-label={closeLabel} autoFocus><i className="bi bi-x-lg" aria-hidden="true" /></button>
           </div>
         </header>
-        <div className="image-preview-modal-viewer">{children}</div>
+        <div className="image-preview-modal-viewer"><div className="image-preview-zoom-frame">{children}</div></div>
         {controls && <div className="image-preview-modal-controls">{controls}</div>}
         <footer className="image-preview-modal-footer">
           <div className="image-preview-modal-info">

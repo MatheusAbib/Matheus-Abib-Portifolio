@@ -217,7 +217,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 42px;
+  height: 38px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-sm);
   font-family: var(--default-font);
@@ -226,11 +226,11 @@
 }
 
 .about-social-link {
-  width: 42px;
+  width: 38px;
   padding: 0;
   background: var(--surface-1);
   color: var(--fg-muted-2) !important;
-  font-size: 1.2rem;
+  font-size: 1rem;
   text-decoration: none;
 }
 .about-social-link:focus-visible {
@@ -316,4 +316,29 @@
 .about-social-link {
     transition: none;
   }
+}
+.about-biography .about-topic-number {
+  font-size: var(--type-subtitle);
+}
+
+.about-profile .about-profile-group dt {
+  font-size: var(--type-subtitle);
+  font-weight: var(--weight-semibold);
+  color: var(--heading-color);
+}
+
+.about-profile .about-profile-group dd {
+  font-size: .85rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+      color: var(--fg-muted-2);
+}
+
+.about-profile .about-profile-languages small {
+  font-size: max(.8125rem, var(--type-caption));
+}
+
+.about-profile .about-profile-languages li {
+  flex-wrap: wrap;
+  row-gap: .2rem;
 }

@@ -7,7 +7,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 42px;
+  height: 38px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-sm);
   font-family: var(--default-font);
@@ -35,7 +35,7 @@
   border-color: var(--accent-color);
   background: var(--accent-color);
   color: var(--contrast-color);
-  font-size: var(--type-button);
+  font-size: .8rem;
   font-weight: var(--weight-semibold);
   white-space: nowrap;
 }
