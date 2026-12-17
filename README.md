@@ -2,7 +2,9 @@
 
 **Desenvolvedor Full Stack · Mogi das Cruzes, SP**
 
-<a href="https://matheus-abib-portfolio.netlify.app/"><img src="https://skillicons.dev/icons?i=netlify" width="28" height="28" alt="Portfólio" title="Portfólio" align="absmiddle"> Portfólio</a> &nbsp; <a href="https://www.linkedin.com/in/matheusabib/"><img src="https://skillicons.dev/icons?i=linkedin" width="28" height="28" alt="LinkedIn" title="LinkedIn" align="absmiddle"> LinkedIn</a> &nbsp; <a href="https://github.com/MatheusAbib"><img src="https://skillicons.dev/icons?i=github" width="28" height="28" alt="GitHub" title="GitHub" align="absmiddle"> GitHub</a> &nbsp; <a href="mailto:matheus.abib.ma@gmail.com"><img src="https://skillicons.dev/icons?i=gmail" width="28" height="28" alt="E-mail" title="E-mail" align="absmiddle"> E-mail</a>
+<img src="https://skillicons.dev/icons?i=netlify" width="28" height="28" alt="Portfólio" title="Portfólio" align="absmiddle"> Portfólio</a> &nbsp; <a href="https://www.linkedin.com/in/matheusabib/"><img src="https://skillicons.dev/icons?i=linkedin" width="28" height="28" alt="LinkedIn" title="LinkedIn" align="absmiddle"> LinkedIn</a> &nbsp; <a href="https://github.com/MatheusAbib"><img src="https://skillicons.dev/icons?i=github" width="28" height="28" alt="GitHub" title="GitHub" align="absmiddle"> GitHub</a> &nbsp; <a href="mailto:matheus.abib.ma@gmail.com"><img src="https://skillicons.dev/icons?i=gmail" width="28" height="28" alt="E-mail" title="E-mail" align="absmiddle"> E-mail</a>
+
+> 🔗 **Acesse o projeto online:** (https://matheus-abib-portfolio.netlify.app/)
 
 Desenvolvo aplicações web com React, Angular, TypeScript, Java, Spring Boot e Node.js. Na Prefeitura de Mogi das Cruzes, participo de projetos que vão do levantamento de requisitos com as secretarias à manutenção dos serviços digitais.
 
@@ -146,4 +148,4 @@ Este repositório contém o código do meu portfólio pessoal, desenvolvido em *
 
 ---
 
-<a href="https://matheus-abib-portfolio.netlify.app/"><img src="https://skillicons.dev/icons?i=netlify" width="22" height="22" alt="Portfólio" title="Portfólio" align="absmiddle"> Portfólio</a> &nbsp; <a href="https://www.linkedin.com/in/matheusabib/"><img src="https://skillicons.dev/icons?i=linkedin" width="22" height="22" alt="LinkedIn" title="LinkedIn" align="absmiddle"> LinkedIn</a> &nbsp; <a href="https://github.com/MatheusAbib"><img src="https://skillicons.dev/icons?i=github" width="22" height="22" alt="GitHub" title="GitHub" align="absmiddle"> GitHub</a> &nbsp; <a href="mailto:matheus.abib.ma@gmail.com"><img src="https://skillicons.dev/icons?i=gmail" width="22" height="22" alt="E-mail" title="E-mail" align="absmiddle"> E-mail</a>
+<img src="https://skillicons.dev/icons?i=netlify" width="22" height="22" alt="Portfólio" title="Portfólio" align="absmiddle"> Portfólio</a> &nbsp; <a href="https://www.linkedin.com/in/matheusabib/"><img src="https://skillicons.dev/icons?i=linkedin" width="22" height="22" alt="LinkedIn" title="LinkedIn" align="absmiddle"> LinkedIn</a> &nbsp; <a href="https://github.com/MatheusAbib"><img src="https://skillicons.dev/icons?i=github" width="22" height="22" alt="GitHub" title="GitHub" align="absmiddle"> GitHub</a> &nbsp; <a href="mailto:matheus.abib.ma@gmail.com"><img src="https://skillicons.dev/icons?i=gmail" width="22" height="22" alt="E-mail" title="E-mail" align="absmiddle"> E-mail</a>
