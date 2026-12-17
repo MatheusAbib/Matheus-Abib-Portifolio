@@ -2,7 +2,7 @@
 
 **Desenvolvedor Full Stack · Mogi das Cruzes, SP**
 
-[Visitar o portfólio](https://matheus-abib-portfolio.netlify.app/) · [Currículo em português](public/assets/CV/matheus_abib_curriculo.pdf) · [Currículo em inglês](public/assets/CV/matheus_abib_resume.pdf) · [LinkedIn](https://www.linkedin.com/in/matheusabib/)
+> 🔗 **Acesse o projeto online:** (https://matheus-abib-portfolio.netlify.app/)
 
 Desenvolvo aplicações web com React, Angular, TypeScript, Java, Spring Boot e Node.js. Na Prefeitura de Mogi das Cruzes, participo de projetos que vão do levantamento de requisitos com as secretarias à manutenção dos serviços digitais.
 
