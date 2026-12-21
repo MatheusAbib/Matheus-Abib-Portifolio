@@ -7,7 +7,7 @@ import forca from './forca';
 import dashboard from './dashboard';
 import yummyLamen from './yummyLamen';
 import gataria from './gataria';
-import floricultura from './floricultura';
+import florenza from './florenza';
 import blocoNotas from './blocoNotas';
 import uno from './uno';
 import tocadorMusica from './tocadorMusica';
@@ -22,7 +22,7 @@ export const PROJECT_DETAILS = {
   6: dashboard,
   7: yummyLamen,
   8: gataria,
-  9: floricultura,
+  9: florenza,
   10: blocoNotas,
   11: uno,
   12: tocadorMusica,

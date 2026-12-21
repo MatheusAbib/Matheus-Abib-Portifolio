@@ -1,3 +1,5 @@
+import useDragScroll from '../../../hooks/useDragScroll';
+import ProjectSkeletonImage from '../ProjectSkeletonImage';
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { localized } from './localized';
@@ -8,6 +10,8 @@ export default function ProjectGallery({ images, title, projectUrl }) {
   const [index, setIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const thumbsRef = useRef(null);
+  const thumbsDrag = useDragScroll();
+  const imageDrag = useDragScroll(step => setIndex(current => (current + step + images.length) % images.length));
 
   useEffect(() => {
     const container = thumbsRef.current;
@@ -44,12 +48,12 @@ export default function ProjectGallery({ images, title, projectUrl }) {
   };
   return <div className="project-gallery" onKeyDown={keys}>
     <div className="project-gallery-stage">
-      <button type="button" className="project-gallery-image" onClick={() => setExpanded(true)} aria-label={t('project_detail_expand')}><img src={image.src} alt={label} /><i className="bi bi-arrows-fullscreen" aria-hidden="true" /></button>
+      <button type="button" className="project-gallery-image" {...imageDrag} onClick={() => setExpanded(true)} aria-label={t('project_detail_expand')}><ProjectSkeletonImage src={image.src} alt={label} /><i className="bi bi-arrows-fullscreen" aria-hidden="true" /></button>
       <div className="project-gallery-caption"><div><strong>{label}</strong>{image.description && <p>{localized(image.description, language)}</p>}</div><span>{String(index + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}</span></div>
     </div>
-    {images.length > 1 && <div className="project-gallery-controls"><button type="button" onClick={() => move(-1)} aria-label={t('portfolio_previous')}><i className="bi bi-chevron-left" /></button><div className="project-gallery-thumbs" ref={thumbsRef}>{images.map((item, i) => <button key={i} type="button" aria-pressed={i === index} onClick={() => setIndex(i)} aria-label={localized(item.title, language) || `${title} ${i + 1}`}><img src={item.src} alt="" loading="lazy" /></button>)}</div><button type="button" onClick={() => move(1)} aria-label={t('portfolio_next')}><i className="bi bi-chevron-right" /></button></div>}
+    {images.length > 1 && <div className="project-gallery-controls"><button type="button" onClick={() => move(-1)} aria-label={t('portfolio_previous')}><i className="bi bi-chevron-left" /></button><div className="project-gallery-thumbs" ref={thumbsRef} {...thumbsDrag} data-lenis-prevent-touch>{images.map((item, i) => <button key={i} type="button" aria-pressed={i === index} onClick={() => setIndex(i)} aria-label={localized(item.title, language) || `${title} ${i + 1}`}><ProjectSkeletonImage src={item.src} alt="" loading="lazy" /></button>)}</div><button type="button" onClick={() => move(1)} aria-label={t('portfolio_next')}><i className="bi bi-chevron-right" /></button></div>}
     {expanded && <ImagePreviewModal nested title={t('gallery_preview_title')} closeLabel={t('portfolio_close')} onClose={() => setExpanded(false)} infoTitle={label} subtitle={title} href={projectUrl} linkLabel={t('project_detail_visit')} controls={images.length > 1 && <div className="project-gallery-controls"><button type="button" onClick={() => move(-1)} aria-label={t('portfolio_previous')}><i className="bi bi-chevron-left" aria-hidden="true" /></button><span>{index + 1} / {images.length}</span><button type="button" onClick={() => move(1)} aria-label={t('portfolio_next')}><i className="bi bi-chevron-right" aria-hidden="true" /></button></div>}>
-      {projectUrl ? <a className="project-gallery-project-link" href={projectUrl} target="_blank" rel="noopener noreferrer" aria-label={t('project_detail_visit')} title={t('project_detail_visit')}><img className="image-preview-modal-image" src={image.src} alt={label} /></a> : <img className="image-preview-modal-image" src={image.src} alt={label} />}
+      {projectUrl ? <a className="project-gallery-project-link" href={projectUrl} target="_blank" rel="noopener noreferrer" aria-label={t('project_detail_visit')} title={t('project_detail_visit')}><ProjectSkeletonImage className="image-preview-modal-image" src={image.src} alt={label} /></a> : <ProjectSkeletonImage className="image-preview-modal-image" src={image.src} alt={label} />}
     </ImagePreviewModal>}
   </div>;
 }

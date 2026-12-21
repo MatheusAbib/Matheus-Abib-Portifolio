@@ -969,3 +969,9 @@
 @media (hover: hover) and (pointer: fine) { .portfolio-slide-inner:hover { border-color: var(--accent-color); } .portfolio-slide-inner:hover .portfolio-project-open i { transform: translateX(3px); } }
 .portfolio-project-open i { transition: transform .2s ease; }
 @media (prefers-reduced-motion: reduce) { .portfolio-project-open i { transition: none; } }
+
+.portfolio-section .portfolio-project-image img,
+.portfolio-section .portfolio-slide-inner:hover .portfolio-project-image img {
+  transform: none !important;
+  scale: 1 !important;
+}

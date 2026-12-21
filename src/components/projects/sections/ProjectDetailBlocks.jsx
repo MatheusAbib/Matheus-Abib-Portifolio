@@ -1,3 +1,4 @@
+import ProjectSkeletonImage from '../ProjectSkeletonImage';
 import { useTranslation } from '../../../hooks/useTranslation';
 import React, { useState } from 'react';
 import { localized } from './localized';
@@ -37,7 +38,7 @@ export default function ProjectDetailBlocks({ items, language }) {
                 onClick={() => setSelected(item)}
                 aria-label={`${t('diagram_expand')} ${localized(item.title, language)}`}
               >
-                <img
+                <ProjectSkeletonImage
                   className="project-detail-diagram"
                   src={item.src}
                   alt={localized(item.title, language)}
@@ -69,7 +70,7 @@ export default function ProjectDetailBlocks({ items, language }) {
           href={selected.src}
           linkLabel={t('diagram_open_original')}
         >
-          <img
+          <ProjectSkeletonImage
             className="image-preview-modal-image"
             src={selected.src}
             alt={localized(selected.title, language)}

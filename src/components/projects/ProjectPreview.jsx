@@ -1,3 +1,5 @@
+import useDragScroll from '../../hooks/useDragScroll';
+import ProjectSkeletonImage from './ProjectSkeletonImage';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../../hooks/useTranslation';
 import Panel from '../shared/Panel';
@@ -21,6 +23,7 @@ export default function ProjectPreview({ project, onClose }) {
   const { t, language } = useTranslation();
   const ref = useRef(null);
   const navRef = useRef(null);
+  const navDrag = useDragScroll();
   const [activeSection, setActiveSection] = useState('');
   const [progress, setProgress] = useState(0);
   const closeRef = useRef(null);
@@ -121,7 +124,7 @@ export default function ProjectPreview({ project, onClose }) {
           <span className="project-preview-signature" aria-hidden="true" />
           <button ref={closeRef} type="button" className="project-preview-close" onClick={close} aria-label={t('portfolio_close')}><i className="bi bi-x-lg" aria-hidden="true" /></button>
         </header>
-        {sections.length > 1 && <nav ref={navRef} className="project-preview-nav" aria-label={t('project_detail_header')}>{sections.map((id) => <button key={id} type="button" aria-current={activeSection === id ? 'location' : undefined} className={activeSection === id ? 'active' : undefined} onClick={() => navigate(id)}>{t(`project_detail_${id}`)}</button>)}</nav>}
+        {sections.length > 1 && <nav ref={navRef} {...navDrag} data-lenis-prevent-touch className="project-preview-nav" aria-label={t('project_detail_header')}>{sections.map((id) => <button key={id} type="button" aria-current={activeSection === id ? 'location' : undefined} className={activeSection === id ? 'active' : undefined} onClick={() => navigate(id)}>{t(`project_detail_${id}`)}</button>)}</nav>}
         <div className="project-preview-progress" role="progressbar" aria-label={t('reading_progress')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
           <div className="project-preview-progress-fill" style={{ clipPath: `inset(0 ${100 - progress}% 0 0)` }} />
         </div>
@@ -129,7 +132,7 @@ export default function ProjectPreview({ project, onClose }) {
           <div className="project-preview-main">
             <div className="project-preview-intro">
               <div className="project-preview-identity">
-                {logo && failedLogo !== logo && <div className="project-preview-logo-frame"><img className="project-preview-logo" src={logo} alt="" onError={() => setFailedLogo(logo)} /></div>}
+                {logo && failedLogo !== logo && <div className="project-preview-logo-frame"><ProjectSkeletonImage className="project-preview-logo" src={logo} alt="" onError={() => setFailedLogo(logo)} /></div>}
                 <div className="project-preview-identity-text">
                   <span className="project-preview-meta"><span>{t(CATEGORY_KEYS[project.category] || 'category_site')}</span><span>{project.stack === 'fullstack' ? 'Full-stack' : 'Front-end'}</span></span>
                   <h2 id="project-preview-title">{title}</h2>

@@ -62,6 +62,27 @@ export const PROJECTS = [
   },
 
   {
+    "id": 9,
+    "title": "Florenza — Plataforma de Biodiversidade Vegetal",
+    "title_key": "project_florenza",
+    "description_key": "project_florenza_desc",
+    "category": "Sistema",
+    "filter": "motion",
+    "stack": "fullstack",
+    "image": "/assets/img/portfolio/florenza/principal.webp",
+    "github": "https://github.com/MatheusAbib/Florenza-biodiversidade",
+    "live": "https://florenzabiodiversidade.vercel.app/#/",
+    "tags": [
+      "Vue 3",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "MySQL",
+      "ONNX"
+    ],
+    "priority": 1
+  },
+  {
     "id": 15,
     "title": "Imperatore — Gestão de Estabelecimentos",
     "title_key": "project_imperatore",
@@ -137,20 +158,6 @@ export const PROJECTS = [
     tags: ['React', 'JavaScript', 'CSS', 'GSAP'],
     priority: 1
   },
-  // {
-  //   id: 9,
-  //   title: 'Floricultura Dama da Noite',
-  //   title_key: 'project_floricultura',
-  //   description_key: 'project_floricultura_desc',
-  //   category: 'Site',
-  //   filter: 'web',
-  //   stack: 'frontend-only',
-  //   image: '/assets/img/portfolio/floricultura/principal.png',
-  //   github: 'https://github.com/MatheusAbib/Floricultura-Dama-da-Noite',
-  //   live: 'https://matheusabib.github.io/Floricultura-Dama-da-Noite/',
-  //   tags: ['React', 'HTML', 'SCSS', 'JavaScript'],
-  //   priority: 2
-  // },
   {
     id: 10,
     title: 'Bloco de Notas',
