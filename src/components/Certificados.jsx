@@ -17,6 +17,16 @@ const certificates = [
       icon: 'bi bi-code-slash'
     },
     {
+      id: 'aws',
+      title_key: 'certificate_aws_title',
+      institution: 'Amazon Web Services (AWS)',
+      description_key: 'certificate_aws_desc',
+      skills: ['AWS', 'Cloud Computing', 'IAM', 'EC2', 'ECS', 'EKS', 'Fargate', 'Lambda', 'VPC', 'RDS', 'ELB', 'Auto Scaling'],
+      date: '2026',
+      image: 'assets/img/services/AWS-Technical-Essentials.webp',
+      icon: 'bi bi-cloud'
+    },
+    {
       id: 'react',
       title_key: 'certificate_react_title',
       institution: 'Cursa',
@@ -99,7 +109,7 @@ const Certificates = () => {
   const { t, language } = useTranslation();
   const [selected, setSelected] = useState(certificates[0]);
   const [open, setOpen] = useState(false);
-  const labels = { Database: 'Banco de dados', 'Data Analysis': 'Análise de dados', 'Spreadsheet Management': 'Gestão de planilhas', 'Machine Learning': 'Aprendizado de máquina', 'Deep Learning': 'Aprendizado profundo' };
+  const labels = { 'Cloud Computing': 'Computação em nuvem', Database: 'Banco de dados', 'Data Analysis': 'Análise de dados', 'Spreadsheet Management': 'Gestão de planilhas', 'Machine Learning': 'Aprendizado de máquina', 'Deep Learning': 'Aprendizado profundo' };
   return (
     <Section id="certificates" className="certificates-section" titleKey="menu_certificates">
       <Panel className="certificate-panel" title={t('cert_collection')}>

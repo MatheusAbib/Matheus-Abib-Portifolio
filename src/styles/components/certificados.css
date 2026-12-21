@@ -56,3 +56,6 @@
 .certificate-original-link { display: block; width: 100%; cursor: zoom-in; }
 .certificate-original-link:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -3px; }
 .image-preview-modal .certificate-image { aspect-ratio: 1.55; max-height: 62dvh; }
+
+.certificates-section [data-certificate="aws"] { --certificate-color: #e6a45d; }
+[data-theme="light"] .certificates-section [data-certificate="aws"] { --certificate-color: #995400; }

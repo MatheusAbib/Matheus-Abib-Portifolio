@@ -1,5 +1,7 @@
 const translations = {
   "pt": {
+    "certificate_aws_title": "AWS Technical Essentials",
+    "certificate_aws_desc": "Curso de fundamentos de computação em nuvem com AWS, abrangendo infraestrutura global, IAM, EC2, contêineres, arquitetura serverless, VPC, bancos de dados gerenciados, escalabilidade, balanceamento de carga e alta disponibilidade.",
     "project_florenza": "Florenza — Arquivo de Biodiversidade",
     "project_florenza_desc": "Plataforma de investigação botânica com inteligência artificial, cartografia e acervo científico.",
     "florenza_gallery_principal": "Início",
@@ -1434,6 +1436,8 @@ const translations = {
     "florenza_doc_5": "Metodologia científica e IA"
   },
   "en": {
+    "certificate_aws_title": "AWS Technical Essentials",
+    "certificate_aws_desc": "Course on AWS cloud computing fundamentals, covering global infrastructure, IAM, EC2, containers, serverless architecture, VPC, managed databases, scalability, load balancing and high availability.",
     "project_florenza": "Florenza — Biodiversity Archive",
     "project_florenza_desc": "Botanical research platform combining AI, mapping and scientific data.",
     "florenza_gallery_principal": "Home",
