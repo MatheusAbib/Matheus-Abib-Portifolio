@@ -22,7 +22,8 @@ export default function ProjectCard({ project, isActive = true, eager = false, o
         <div className="portfolio-project-details">
           <h3 className="portfolio-project-title">{title}</h3>
           <BadgeGroup className="portfolio-project-tags" color="var(--project-badge-color)">
-            {project.tags.map(tag => <Badge key={tag}>{tag}</Badge>)}
+            {project.tags.slice(0, 4).map(tag => <Badge key={tag}>{tag}</Badge>)}
+            {project.tags.length > 4 && <Badge>+{project.tags.length - 4}</Badge>}
           </BadgeGroup>
           <div className="portfolio-project-actions">
             <button type="button" className="portfolio-project-open" tabIndex={isActive ? 0 : -1} aria-label={`${t('portfolio_explore')}: ${title}`} onClick={event => { if (isActive) { event.stopPropagation(); onOpen(project); } }}>

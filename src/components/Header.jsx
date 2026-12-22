@@ -4,11 +4,10 @@ import CurriculumDropdown, { CURRICULA } from './shared/CurriculumDropdown';
 
 const NAV_ITEMS = [
   { id: 'sobre-mim', textKey: 'menu_about' },
+  { id: 'portfolio', textKey: 'menu_projects' },
   { id: 'journey', textKey: 'menu_methodologies' },
   { id: 'skills', textKey: 'menu_skills' },
-  { id: 'certificates', textKey: 'menu_certificates' },
   { id: 'publicacao', textKey: 'menu_publicacao' },
-  { id: 'portfolio', textKey: 'menu_projects' },
   { id: 'form-section', textKey: 'menu_contact' }
 ];
 

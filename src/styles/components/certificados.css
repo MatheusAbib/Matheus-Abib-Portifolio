@@ -59,3 +59,58 @@
 
 .certificates-section [data-certificate="aws"] { --certificate-color: #e6a45d; }
 [data-theme="light"] .certificates-section [data-certificate="aws"] { --certificate-color: #995400; }
+
+.cert-access, .cert-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: var(--type-button);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+.cert-access { margin-top: 1.25rem; align-self: flex-start; padding: .62rem .9rem; }
+.cert-access i:first-child { color: var(--journey-accent, var(--accent-color)); font-size: 1.05rem; }
+.cert-access:hover, .cert-dismiss:hover { background: var(--surface-2); }
+.cert-access:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+.cert-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(1060px, 94vw);
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  color: var(--fg);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.cert-dialog::backdrop { background: rgb(0 0 0 / 65%); backdrop-filter: blur(6px); }
+.cert-dialog .certificate-panel { overflow: visible; backdrop-filter: none; }
+.cert-dialog .portfolio-panel-top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: color-mix(in srgb, var(--ink) 92%, var(--fg));
+  padding: .55rem 1rem;
+  border-bottom: 1px solid var(--hairline);
+}
+.cert-dialog .portfolio-panel-header-action { order: 2; }
+.cert-dialog .portfolio-panel-top > span { margin-left: auto; }
+.cert-dismiss { width: 36px; height: 36px; }
+.cert-dialog .certificate-option { min-height: 76px; padding: .75rem 1rem; }
+@media (max-width: 768px) {
+  .cert-dialog .certificate-list { max-height: 26vh; max-height: 26dvh; overflow-y: auto; }
+  .cert-dialog .certificate-option { flex: none; min-height: 58px; gap: .55rem; padding: .6rem .75rem; }
+  .cert-dialog .certificate-detail { min-width: 0; padding: 1rem; }
+  .cert-dialog .portfolio-panel-top > span { display: none; }
+  .cert-dialog .certificate-heading-text { min-width: 0; overflow-wrap: anywhere; }
+}

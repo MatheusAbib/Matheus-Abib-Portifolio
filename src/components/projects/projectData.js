@@ -1,65 +1,4 @@
 export const PROJECTS = [
-  {
-    id: 0,
-    title: 'E-Commerce - Livraria Online',
-    title_key: 'project_livros',
-    description_key: 'project_livros_desc',
-    category: 'Site',
-    filter: 'web',
-    stack: 'fullstack',
-    image: '/assets/img/portfolio/livraria-online/principal.png',
-    github: 'https://github.com/MatheusAbib/e-commerce-livraria',
-    live: 'https://livrariaonline-gold.vercel.app/',
-    tags: ['Angular', 'TypeScript', 'Java', 'SpringBoot', 'MySQL'],
-    priority: 1,
-    featured: true
-  },
-
-  {
-    id: 1,
-    title: 'Jornal de Receitas',
-    title_key: 'project_receitas',
-    description_key: 'project_receitas_desc',
-    category: 'Site',
-    filter: 'web',
-    stack: 'fullstack',
-    image: '/assets/img/portfolio/jornal-de-receitas/principal.png',
-    github: 'https://github.com/MatheusAbib/Jornal-de-Receitas',
-    live: 'https://jornaldereceitas.vercel.app/',
-    tags: ['React', 'Java', 'SpringBoot', 'JavaScript', 'MySQL'],
-    priority: 1
-  },
-
-  {
-    id: 2,
-    title: 'Organizador de Arquivos',
-    title_key: 'project_arquivos',
-    description_key: 'project_arquivos_desc',
-    category: 'Ferramenta',
-    filter: 'motion',
-    stack: 'fullstack',
-    image: '/assets/img/portfolio/organizador-arquivos/principal.png',
-    github: 'https://github.com/MatheusAbib/Organizador-de-Arquivos',
-    live: 'https://organizadordearquivos.vercel.app/',
-    tags: ['React', 'Typescript', 'Node.Js', 'Express', 'MySQL'],
-    priority: 1,
-    featured: true
-  },
-  {
-    id: 3,
-    title: 'Desfumo - Controle de Consumo ao Tabagismo',
-    title_key: 'project_desfumo',
-    description_key: 'project_desfumo_desc',
-    category: 'Site',
-    filter: 'web',
-    stack: 'fullstack',
-    image: '/assets/img/portfolio/desfumo/principal.png',
-    github: 'https://github.com/MatheusAbib/Tabagismo-Saude-Publica',
-    live: 'https://desfumo.vercel.app/',
-    tags: ['Flutter', 'Dart', 'Node.js', 'Express', 'MySQL'],
-    priority: 1,
-    featured: true
-  },
 
   {
     "id": 9,
@@ -103,6 +42,35 @@ export const PROJECTS = [
     "github": "https://github.com/MatheusAbib/Imperatore-Sistema-de-Gestao-saas"
   },
   {
+    id: 3,
+    title: 'Desfumo - Controle de Consumo ao Tabagismo',
+    title_key: 'project_desfumo',
+    description_key: 'project_desfumo_desc',
+    category: 'Site',
+    filter: 'web',
+    stack: 'fullstack',
+    image: '/assets/img/portfolio/desfumo/principal.png',
+    github: 'https://github.com/MatheusAbib/Tabagismo-Saude-Publica',
+    live: 'https://desfumo.vercel.app/',
+    tags: ['Flutter', 'Dart', 'Node.js', 'Express', 'MySQL'],
+    priority: 1
+  },
+
+  {
+    id: 2,
+    title: 'Organizador de Arquivos',
+    title_key: 'project_arquivos',
+    description_key: 'project_arquivos_desc',
+    category: 'Ferramenta',
+    filter: 'motion',
+    stack: 'fullstack',
+    image: '/assets/img/portfolio/organizador-arquivos/principal.png',
+    github: 'https://github.com/MatheusAbib/Organizador-de-Arquivos',
+    live: 'https://organizadordearquivos.vercel.app/',
+    tags: ['React', 'TypeScript', 'Node.js', 'Express', 'MySQL'],
+    priority: 1
+  },
+  {
     id: 11,
     title: 'UNO',
     title_key: 'project_uno',
@@ -117,6 +85,20 @@ export const PROJECTS = [
     priority: 2
   },
   {
+    id: 0,
+    title: 'E-Commerce - Livraria Online',
+    title_key: 'project_livros',
+    description_key: 'project_livros_desc',
+    category: 'Site',
+    filter: 'web',
+    stack: 'fullstack',
+    image: '/assets/img/portfolio/livraria-online/principal.png',
+    github: 'https://github.com/MatheusAbib/e-commerce-livraria',
+    live: 'https://livrariaonline-gold.vercel.app/',
+    tags: ['Angular', 'TypeScript', 'Java', 'Spring Boot', 'MySQL'],
+    priority: 1
+  },
+  {
     id: 6,
     title: 'Dashboard de Vendas',
     title_key: 'project_dashboard',
@@ -127,7 +109,36 @@ export const PROJECTS = [
     image: '/assets/img/portfolio/dashboard/principal.png',
     github: 'https://github.com/MatheusAbib/Dashboard-Vendas',
     live: 'https://dashboard-vendas-node.netlify.app/',
-    tags: ['Node.Js', 'Express', 'MySQL', 'Charts'],
+    tags: ['Node.js', 'Express', 'MySQL', 'Charts'],
+    priority: 1
+  },
+
+  {
+    id: 1,
+    title: 'Jornal de Receitas',
+    title_key: 'project_receitas',
+    description_key: 'project_receitas_desc',
+    category: 'Site',
+    filter: 'web',
+    stack: 'fullstack',
+    image: '/assets/img/portfolio/jornal-de-receitas/principal.png',
+    github: 'https://github.com/MatheusAbib/Jornal-de-Receitas',
+    live: 'https://jornaldereceitas.vercel.app/',
+    tags: ['React', 'Java', 'Spring Boot', 'JavaScript', 'MySQL'],
+    priority: 1
+  },
+  {
+    id: 8,
+    title: 'Gataria - Adoção Responsável',
+    title_key: 'project_gataria',
+    description_key: 'project_gataria_desc',
+    category: 'Site',
+    filter: 'web',
+    stack: 'frontend-only',
+    image: '/assets/img/portfolio/gataria/principal.png',
+    github: 'https://github.com/MatheusAbib/Gataria-adocao-responsavel',
+    live: 'https://gatariaadocao.vercel.app/',
+    tags: ['React', 'JavaScript', 'CSS', 'GSAP'],
     priority: 1
   },
   {
@@ -145,20 +156,6 @@ export const PROJECTS = [
     priority: 2
   },
   {
-    id: 8,
-    title: 'Gataria - Adoção Responsável',
-    title_key: 'project_gataria',
-    description_key: 'project_gataria_desc',
-    category: 'Site',
-    filter: 'web',
-    stack: 'frontend-only',
-    image: '/assets/img/portfolio/gataria/principal.png',
-    github: 'https://github.com/MatheusAbib/Gataria-adocao-responsavel',
-    live: 'https://gatariaadocao.vercel.app/',
-    tags: ['React', 'JavaScript', 'CSS', 'GSAP'],
-    priority: 1
-  },
-  {
     id: 10,
     title: 'Bloco de Notas',
     title_key: 'project_notas',
@@ -169,21 +166,6 @@ export const PROJECTS = [
     image: '/assets/img/portfolio/bloco-de-notas/principal.png',
     github: 'https://github.com/MatheusAbib/Bloco-de-Notas',
     live: 'https://matheusabib.github.io/Bloco-de-Notas/',
-    tags: ['HTML', 'CSS', 'JavaScript'],
-    priority: 2
-  },
-
-  {
-    id: 4,
-    title: 'A FORCA',
-    title_key: 'project_forca',
-    description_key: 'project_forca_desc',
-    category: 'Diversão',
-    filter: 'brand',
-    stack: 'frontend-only',
-    image: '/assets/img/portfolio/jogo-da-forca/principal.png',
-    github: 'https://github.com/MatheusAbib/Jogo-da-Forca',
-    live: 'https://matheusabib.github.io/Jogo-da-Forca/',
     tags: ['HTML', 'CSS', 'JavaScript'],
     priority: 2
   },

@@ -5,8 +5,9 @@ import Panel from './shared/Panel';
 
 const categories = [
   { key: 'frontend', labelKey: 'skill_category_front_end', items: [
-    ['Angular', 'logos:angular-icon', '#dd0031'],
     ['React', 'logos:react', '#61dafb'],
+    ['Angular', 'logos:angular-icon', '#dd0031'],
+    ['Vue.js', 'logos:vue', '#42b883'],
     ['TypeScript', 'logos:typescript-icon', '#3178c6'],
     ['JavaScript', 'logos:javascript', '#f7df1e'],
     ['HTML', 'vscode-icons:file-type-html', '#e34f26'],
@@ -32,6 +33,7 @@ const categories = [
     ['Figma', 'logos:figma', '#a259ff'],
     ['Trello', 'logos:trello', '#0079bf'],
     ['Power BI', 'simple-icons:powerbi', '#e8bd26'],
+    ['AWS', 'mdi:aws', '#ff9900'],
     ['Inteligência Artificial', 'mdi:robot-outline', '#a1aebc', 'tool_ai']
   ] }
 ];
@@ -57,6 +59,10 @@ const SkillCategory = ({ category, index, t }) => (
     </ul>
   </div>
 );
+
+export const technologyCount = new Set(categories.flatMap(category =>
+  category.items.map(([name]) => name.toLowerCase())
+)).size;
 
 const HardSkills = () => {
   const { t } = useTranslation();

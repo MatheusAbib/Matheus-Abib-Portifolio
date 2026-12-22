@@ -1,3 +1,5 @@
+import { PROJECTS } from './projects/projectData';
+import { technologyCount } from './Hard-skills';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import CurriculumDropdown from './shared/CurriculumDropdown';
@@ -328,7 +330,7 @@ const Inicio = () => {
           <div className="hero-actions">
             <CurriculumDropdown direction="down" />
             <button type="button" className="hero-projects" onClick={() => scrollToSection('portfolio')}>
-              <i className="bi bi-folder" aria-hidden="true" /> {t('menu_projects')} <i className="bi bi-arrow-up-right" aria-hidden="true" />
+              <i className="bi bi-folder" aria-hidden="true" /> {t('menu_projects')}
             </button>
             <button type="button" className="hero-contact" onClick={() => scrollToSection('form-section')}>
               <i className="bi bi-envelope" aria-hidden="true" /> {t('menu_contact')}
@@ -337,8 +339,8 @@ const Inicio = () => {
         </div>
         <div className="hero-stats">
           {[
-            { value: '22', label: t('hero_stat_projects'), id: 'portfolio' },
-            { value: '06', label: t('hero_stat_certificates'), id: 'certificates' },
+            { value: String(PROJECTS.length).padStart(2, '0'), label: t('hero_stat_projects'), id: 'portfolio' },
+            { value: String(technologyCount).padStart(2, '0'), label: t('hero_stat_tech'), id: 'skills' },
             { value: '01', label: t('hero_stat_publications'), id: 'publicacao' }
           ].map((stat) => (
             <button type="button" className="hero-stat" aria-label={`${Number(stat.value)} ${stat.label}`} key={stat.id} onClick={() => scrollToSection(stat.id)}>

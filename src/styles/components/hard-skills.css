@@ -128,3 +128,5 @@
     transition: none;
   }
 }
+
+[data-theme="light"] .inventory-skill iconify-icon[icon="mdi:aws"] { color: #995400; }

@@ -3,7 +3,6 @@ import livrariaOnline from './livrariaOnline';
 import jornalReceitas from './jornalReceitas';
 import organizadorArquivos from './organizadorArquivos';
 import desfumo from './desfumo';
-import forca from './forca';
 import dashboard from './dashboard';
 import yummyLamen from './yummyLamen';
 import gataria from './gataria';
@@ -18,7 +17,6 @@ export const PROJECT_DETAILS = {
   1: jornalReceitas,
   2: organizadorArquivos,
   3: desfumo,
-  4: forca,
   6: dashboard,
   7: yummyLamen,
   8: gataria,

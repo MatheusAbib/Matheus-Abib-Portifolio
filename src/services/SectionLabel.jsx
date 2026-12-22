@@ -5,7 +5,6 @@ const LABELS = {
   'sobre-mim': 'sticky_about',
   journey: 'sticky_trajectory',
   skills: 'sticky_hard_skills',
-  certificates: 'sticky_certificates',
   publicacao: 'sticky_publications',
   portfolio: 'sticky_projects',
   'form-section': 'sticky_contact'

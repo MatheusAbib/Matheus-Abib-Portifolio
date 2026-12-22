@@ -1,3 +1,4 @@
+import { CertificateButton } from './Certificados';
 import { useTranslation } from '../hooks/useTranslation';
 import Section from './shared/Section';
 import Badge, { BadgeGroup } from './shared/Badge';
@@ -15,17 +16,13 @@ const education = [
     topics: [
       "journey_topic_requirements_engineering",
       "journey_topic_system_modeling", "UML", "Scrum",
-      "Java", "Dart", "Flutter", "SQL", "Power BI",
-      "Front-end", "Back-end"
+      "Dart", "Flutter", "Power BI"
     ]
   },
   {
     id: 'journey_education_fatec',
     topics: [
-      "journey_topic_requirements_engineering", "UML",
-      "Java", "Spring Boot", "C#",
-      "journey_topic_html_and_css", "Bootstrap",
-      "SQL", "MySQL", "Linux", "UI/UX", "Figma",
+      "Java", "Spring Boot", "C#", "MySQL", "Linux", "UI/UX",
       "journey_topic_quality_assurance",
       "journey_topic_artificial_intelligence"
     ]
@@ -56,7 +53,7 @@ const JourneyEntry = ({ entry }) => {
   );
 };
 
-const JourneyColumn = ({ titleKey, entries, type }) => {
+const JourneyColumn = ({ titleKey, entries, type, onCertificates }) => {
   const { t } = useTranslation();
 
   return (
@@ -65,16 +62,21 @@ const JourneyColumn = ({ titleKey, entries, type }) => {
         <div className="journey-entries">
           {entries.map(entry => <JourneyEntry key={entry.id} entry={entry} />)}
         </div>
+        {onCertificates && (
+          <div className="journey-cert-footer">
+            <CertificateButton onClick={onCertificates} />
+          </div>
+        )}
       </div>
     </Panel>
   );
 };
 
-const Journey = () => (
+const Journey = ({ onCertificates }) => (
   <Section id="journey" className="journey-section" titleKey="journey_title" decoration={<div className="section-waves-enhanced" aria-hidden="true" />}>
     <div className="journey-layout">
       <JourneyColumn titleKey="journey_work" entries={experiences} type="work" />
-      <JourneyColumn titleKey="journey_education" entries={education} type="education" />
+      <JourneyColumn titleKey="journey_education" entries={education} type="education" onCertificates={onCertificates} />
     </div>
   </Section>
 );

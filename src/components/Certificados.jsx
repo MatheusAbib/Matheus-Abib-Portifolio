@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import Section from './shared/Section';
 import Badge, { BadgeGroup } from './shared/Badge';
 import Panel from './shared/Panel';
 import ImagePreviewModal from './shared/ImagePreviewModal';
@@ -105,14 +104,48 @@ const CertificateImage = ({ certificate, t }) => {
   );
 };
 
-const Certificates = () => {
+export function CertificateButton({ onClick }) {
+  const { t } = useTranslation();
+  return (
+    <button className="cert-access" type="button" aria-haspopup="dialog" onClick={onClick}>
+      <i aria-hidden="true" className="bi bi-award" />
+      <span className="cert-caption">
+        <strong>{t('cert_courses')}</strong>
+        <span>{t('cert_access')} ({certificates.length})</span>
+      </span>
+      <i aria-hidden="true" className="bi bi-arrow-right" />
+    </button>
+  );
+}
+
+const Certificates = ({ onClose }) => {
+  const dialog = useRef(null);
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    const previous = document.body.style.overflow;
+    const trigger = document.activeElement;
+    document.body.style.overflow = 'hidden';
+    element.showModal();
+    return () => {
+      element.close();
+      document.body.style.overflow = previous;
+      trigger?.focus?.({ preventScroll: true });
+    };
+  }, []);
   const { t, language } = useTranslation();
   const [selected, setSelected] = useState(certificates[0]);
   const [open, setOpen] = useState(false);
   const labels = { 'Cloud Computing': 'Computação em nuvem', Database: 'Banco de dados', 'Data Analysis': 'Análise de dados', 'Spreadsheet Management': 'Gestão de planilhas', 'Machine Learning': 'Aprendizado de máquina', 'Deep Learning': 'Aprendizado profundo' };
   return (
-    <Section id="certificates" className="certificates-section" titleKey="menu_certificates">
-      <Panel className="certificate-panel" title={t('cert_collection')}>
+    <dialog ref={dialog} className="certificates-section cert-dialog" data-lenis-prevent
+      aria-labelledby="cert-heading" onCancel={event => {
+        event.preventDefault();
+        if (!open) onClose();
+      }} onClick={event => {
+        if (event.target === event.currentTarget && !open) onClose();
+      }}>
+      <Panel className="certificate-panel" titleId="cert-heading" title={t('cert_collection')}
+        headerAction={<button type="button" className="cert-dismiss" onClick={onClose} aria-label={t('cert_close')}><i className="bi bi-x-lg" aria-hidden="true" /></button>}>
         <div className="certificate-collection">
           <div className="certificate-list" role="group" aria-label={t('menu_certificates')}>
             {certificates.map((cert, index) => (
@@ -147,7 +180,7 @@ const Certificates = () => {
           <CertificateImage certificate={selected} t={t} />
         </a>
       </ImagePreviewModal>}
-    </Section>
+    </dialog>
   );
 };
 
