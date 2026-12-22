@@ -169,8 +169,10 @@
   min-height: 38px;
   margin: 0;
   padding: 0 0.9rem;
+  background: var(--surface-1);
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
+  color: var(--accent-color);
   font-family: var(--default-font);
   font-size: .8rem;
   font-weight: var(--weight-medium);
@@ -184,15 +186,14 @@
     color 0.2s ease;
 }
 
-.btn-translate {
-  background: transparent;
-  color: var(--fg);
+.btn-translate:hover {
+  background: color-mix(in srgb, var(--accent-color) 14%, var(--surface-1));
+  border-color: var(--accent-color);
+  color: var(--accent-color);
 }
 
-.btn-translate:hover {
-  background: var(--surface-1);
-  border-color: transparent;
-  color: var(--accent-color);
+.btn-translate:active {
+  background: color-mix(in srgb, var(--accent-color) 22%, var(--surface-1));
 }
 
 .btn-translate i {
@@ -236,6 +237,12 @@
   filter: none;
   background: var(--surface-1);
   border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.header-actions .curriculum-trigger:hover span,
+.header-actions .curriculum-trigger:hover i {
+  color: var(--accent-color);
 }
 .header-actions .curriculum-trigger .bi-download { display: inline-flex; font-size: .9rem; }
 @media (max-width: 480px) {

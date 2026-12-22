@@ -19,8 +19,8 @@ const Home = () => {
       <main>
         <Inicio />
         <SobreMim />
-        <Portfolio />
         <Tragetoria onCertificates={openCertificates} />
+        <Portfolio />
         <HardSkills />
         <Publicacao />
         <ContactForm />

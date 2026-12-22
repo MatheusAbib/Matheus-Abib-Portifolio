@@ -349,21 +349,21 @@ const ContactForm = () => {
       titleKey="contact_section_title"
       afterContent={overlay}
     >
-      <Panel title={t('contact_panel_title')} className="contact-panel">
+      
       <div
         className="contact-wrapper"
         data-aos-delay="100"
       >
-        <aside className="contact-info">
-          <h4 className="contact-column-title">{t('contact_info_title')}</h4>
+        <Panel as="aside" className="contact-panel contact-channels-panel" title={t('contact_info_title')}><div className="contact-info">
+          
 
           <div className="contact-info-links">
             {contactLinks.map(renderContactLink)}
           </div>
-        </aside>
+        </div></Panel>
 
-        <div className="contact-form-container">
-          <h4 className="contact-column-title">{t('contact_form_title')}</h4>
+        <Panel className="contact-panel contact-message-panel" title={t('contact_form_title')}><div className="contact-form-container">
+          
           <form
             id="emailForm"
             className="contact-form"
@@ -615,8 +615,8 @@ const ContactForm = () => {
             )}
           </form>
         </div>
+        </Panel>
       </div>
-      </Panel>
     </Section>
   );
 };
