@@ -102,3 +102,12 @@
 @media (prefers-reduced-motion: reduce) {
   .curriculum-trigger { transition: none; }
 }
+
+
+@media (max-width: 768px) {
+  .hero-actions .curriculum-dropdown--down .curriculum-options {
+    left: 0;
+    right: auto;
+    max-width: calc(92vw - 16px);
+  }
+}
