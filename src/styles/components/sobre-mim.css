@@ -15,7 +15,7 @@
 
 .about-biography {
   display: grid; flex: 0; align-content: space-between;
-  gap: 2.5rem;
+  gap: 1.75rem;
 }
 
 .about-topic {
@@ -23,7 +23,7 @@
   display: grid;
   gap: .5rem;
   padding-inline-start: 1.15rem;
-  border-inline-start: 4px solid var(--topic-accent);
+  border-inline-start: 3px solid var(--topic-accent);
 }
 
 .about-topic:nth-child(2) {
@@ -44,16 +44,6 @@
   font-weight: var(--weight-semibold);
   line-height: 1.35;
   letter-spacing: -.025em;
-}
-
-.about-topic-number { font-family: var(--mono-font); font-size: var(--type-number); font-weight: var(--weight-medium);
-  flex-shrink: 0;
-  color: var(--topic-accent);
-  
-  
-  
-  letter-spacing: .02em;
-  font-variant-numeric: tabular-nums;
 }
 
 .about-topic p {
@@ -82,14 +72,10 @@
 }
 
 .about-profile-group:nth-child(2) {
-  --profile-accent: #d2b66d;
-}
-
-.about-profile-group:nth-child(3) {
   --profile-accent: #8ba9bb;
 }
 
-.about-profile-group:nth-child(4) {
+.about-profile-group:nth-child(3) {
   --profile-accent: #b87e70;
 }
 
@@ -130,7 +116,6 @@
   overflow-wrap: anywhere;
 }
 
-.about-profile-specialties,
 .about-profile-mobility {
   display: grid;
   gap: .25rem;
@@ -205,10 +190,6 @@
   .about-profile-list {
     padding-inline: 1rem;
   }
-}
-
-.about-biography .about-topic-number {
-  font-size: var(--type-subtitle);
 }
 
 .about-profile .about-profile-group dt {

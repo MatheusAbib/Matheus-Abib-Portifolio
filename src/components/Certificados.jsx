@@ -37,9 +37,9 @@ const certificates = [
       title_key: 'certificate_react_title',
       institution: 'Cursa',
       description_key: 'certificate_react_desc',
-      skills: ['React', 'API Rest', 'JavaScript'],
+      skills: ['React', 'API REST', 'JavaScript'],
       date: '2026',
-      image: 'assets/img/services/react.png',
+      image: 'assets/img/services/React.png',
       icon: 'bi bi-filetype-js'
     },
     {
@@ -47,7 +47,7 @@ const certificates = [
       title_key: 'certificate_java_title',
       institution: 'Rocketseat',
       description_key: 'certificate_java_desc',
-      skills: ['Java', 'Spring Boot', 'API Rest', 'Database', 'Lombok'],
+      skills: ['Java', 'Spring Boot', 'API REST', 'Database', 'Lombok'],
       date: '2025',
       image: 'assets/img/services/Java.png',
       icon: 'bi bi-cup-hot'
@@ -282,8 +282,8 @@ const Certificates = ({ onClose }) => {
             <p className="certificate-description">
               {selected.id === 'diploma'
                 ? en
-                  ? 'Higher education degree in Systems Analysis and Development, covering software development, databases, systems architecture and software engineering.'
-                  : 'Graduação em Análise e Desenvolvimento de Sistemas, abrangendo desenvolvimento de software, bancos de dados, arquitetura de sistemas e engenharia de software.'
+                  ? 'Higher education degree focused on information systems and software development.'
+                  : 'Graduação tecnológica voltada à análise, ao desenvolvimento e à gestão de sistemas de informação.'
                 : t(selected.description_key)}
             </p>
 

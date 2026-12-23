@@ -12,10 +12,6 @@ export default function ProjectDetailBlocks({ items, language }) {
     <div className="project-preview-detail-grid">
       {items.map((item, index) => (
         <article key={index} className="project-preview-detail">
-          <span className="project-preview-detail-number">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-
           <div>
             <h4>{localized(item.title, language)}</h4>
 

@@ -17,7 +17,7 @@ const education = [
     topics: [
       "journey_topic_requirements_engineering",
       "journey_topic_system_modeling", "UML", "Scrum",
-      "Dart", "Flutter", "Power BI"
+      "Flutter", "Power BI"
     ]
   },
   {

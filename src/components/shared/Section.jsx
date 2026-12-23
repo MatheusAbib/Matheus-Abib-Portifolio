@@ -12,7 +12,7 @@ const Section = ({ id, className, titleKey, children, decoration, afterContent }
       <div className="container section-container">
         <div className="section-heading">
           <SectionLabel sectionId={id} />
-          <h2 id={titleId} className="section-title" data-aos="fade-up">{t(titleKey)}</h2>
+          <h2 id={titleId} className="section-title" data-aos="fade">{t(titleKey)}</h2>
         </div>
         {children}
       </div>

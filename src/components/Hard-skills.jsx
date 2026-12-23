@@ -18,7 +18,7 @@ const categories = [
     ['Java', 'logos:java', '#d38756'],
     ['Spring Boot', 'logos:spring-icon', '#6db33f'],
     ['Node.js', 'logos:nodejs-icon', '#539e43'],
-    ['Express', 'simple-icons:express', 'var(--fg)']
+    ['Express', 'simple-icons:express', 'var(--fg)'],
   ] },
   { key: 'mobile', labelKey: 'skill_category_mobile', items: [
     ['Flutter', 'logos:flutter-icon', '#42a5f5'],
@@ -48,10 +48,9 @@ const SkillItem = ({ item, t }) => {
   );
 };
 
-const SkillCategory = ({ category, index, t }) => (
+const SkillCategory = ({ category, t }) => (
   <div className="inventory-category">
     <div className="inventory-category-heading">
-      <span className="inventory-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
       <h3>{t(category.labelKey)}</h3>
     </div>
     <ul className="inventory-items">
@@ -69,8 +68,8 @@ const HardSkills = () => {
   return (
     <Section id="skills" className="skills-section" titleKey="tech_title">
       <Panel className="skills-inventory" title={t("skills_panel_title")}>
-        {categories.map((category, index) => (
-          <SkillCategory key={category.key} category={category} index={index} t={t} />
+        {categories.map(category => (
+          <SkillCategory key={category.key} category={category} t={t} />
         ))}
       </Panel>
     </Section>

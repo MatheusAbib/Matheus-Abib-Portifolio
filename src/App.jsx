@@ -23,6 +23,7 @@ function App() {
     }
 
     const handleAnchorClick = (e) => {
+      if (e.defaultPrevented) return;
       const target = e.target.closest('a[href^="#"]');
       if (target && target.hash && target.hash !== '#') {
         e.preventDefault();

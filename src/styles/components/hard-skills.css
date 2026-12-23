@@ -25,12 +25,6 @@
   padding-right: 16px;
 }
 
-.inventory-number { font-family: var(--mono-font); font-size: var(--type-number); font-weight: var(--weight-medium);
-  color: var(--category-accent);
-  
-  letter-spacing: 0.08em;
-}
-
 .inventory-category-heading h3 {
   margin: 0;
   font-family: var(--heading-font);

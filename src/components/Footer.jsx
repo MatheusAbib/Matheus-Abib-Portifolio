@@ -1,3 +1,4 @@
+import { useSectionNavigation } from '../hooks/useSectionNavigation';
 import { createPortal } from 'react-dom';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
@@ -10,6 +11,7 @@ const socialLinks = [
 ];
 
 const Footer = () => {
+  const scrollToSection = useSectionNavigation();
   const { t } = useTranslation();
   const [showNotification, setShowNotification] = useState(false);
   const notificationTimeoutRef = useRef(null);
@@ -51,13 +53,12 @@ const Footer = () => {
             </div>
             <div className="footer-buttons">
               <CurriculumDropdown direction="up" />
-              <a href="#form-section" className="footer-contact">{t('menu_contact')}<i className="bi bi-arrow-up-right" aria-hidden="true" /></a>
             </div>
           </div>
         </div>
         <div className="footer-bottom-content">
           <p>{t('footer_copyright').replace(/2026/, String(new Date().getFullYear()))}</p>
-          <button type="button" className="footer-back-top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>
+          <button type="button" className="footer-back-top" onClick={() => scrollToSection("hero")}>
             {t('footer_back_to_top')}<i className="bi bi-arrow-up" aria-hidden="true" />
           </button>
         </div>

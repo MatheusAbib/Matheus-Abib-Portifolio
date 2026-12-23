@@ -8,7 +8,6 @@ const initialFormData = {
   name: '',
   email: '',
   subject: '',
-  phone: '',
   message: ''
 };
 
@@ -96,41 +95,6 @@ const ContactForm = () => {
       ...previous,
       [name]: validateField(name, value)
     }));
-  };
-
-  const formatPhone = (input) => {
-    const digits = input.replace(/\D/g, '').slice(0, 11);
-
-    if (!digits) {
-      return '';
-    }
-
-    if (digits.length <= 2) {
-      return `(${digits}`;
-    }
-
-    if (digits.length <= 6) {
-      return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-    }
-
-    if (digits.length <= 10) {
-      return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
-    }
-
-    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-  };
-
-  const handlePhoneInput = (event) => {
-    const formattedPhone = formatPhone(event.target.value);
-
-    setFormData((previous) => ({
-      ...previous,
-      phone: formattedPhone
-    }));
-
-    if (responseMessage) {
-      clearResponse();
-    }
   };
 
   const validateForm = () => {
@@ -462,70 +426,41 @@ const ContactForm = () => {
               </div>
             </div>
 
-            <div className="form-row">
-              <div className="form-group">
-                <label htmlFor="subject">
-                  <span data-translate="form_subject">
-                    {t('form_subject')}
-                  </span>
+            <div className="form-group full-width">
+              <label htmlFor="subject">
+                <span data-translate="form_subject">
+                  {t('form_subject')}
+                </span>
 
-                  <span className="required">*</span>
-                </label>
+                <span className="required">*</span>
+              </label>
 
-                <div className="input-wrapper">
-                  <i
-                    className="input-icon bi bi-tag"
-                    aria-hidden="true"
-                  ></i>
+              <div className="input-wrapper">
+                <i
+                  className="input-icon bi bi-tag"
+                  aria-hidden="true"
+                ></i>
 
-                  <input
-                    type="text"
-                    id="subject"
-                    name="subject"
-                    className={`form-input ${fieldErrors.subject ? 'error' : ''}`}
-                    value={formData.subject}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    placeholder={t('form_placeholder_subject')}
-                    aria-invalid={Boolean(fieldErrors.subject)}
-                    aria-describedby={
-                      fieldErrors.subject ? 'subject-error' : undefined
-                    }
-                    required
-                  />
-                </div>
-
-                {renderFieldError('subject')}
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  className={`form-input ${fieldErrors.subject ? 'error' : ''}`}
+                  value={formData.subject}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  placeholder={t('form_placeholder_subject')}
+                  aria-invalid={Boolean(fieldErrors.subject)}
+                  aria-describedby={
+                    fieldErrors.subject ? 'subject-error' : undefined
+                  }
+                  required
+                />
               </div>
 
-              <div className="form-group">
-                <label htmlFor="phone">
-                  <span data-translate="form_phone">
-                    {t('form_phone')}
-                  </span>
-                </label>
-
-                <div className="input-wrapper">
-                  <i
-                    className="input-icon bi bi-telephone"
-                    aria-hidden="true"
-                  ></i>
-
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    className="form-input"
-                    value={formData.phone}
-                    onChange={handlePhoneInput}
-                    placeholder={t('form_placeholder_phone')}
-                    autoComplete="tel"
-                    inputMode="tel"
-                    maxLength={15}
-                  />
-                </div>
-              </div>
+              {renderFieldError('subject')}
             </div>
+
 
             <div className="form-group full-width">
               <label htmlFor="message">

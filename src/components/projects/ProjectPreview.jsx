@@ -17,7 +17,6 @@ import { localized } from './sections/localized';
 import '../../styles/components/project-preview.css';
 
 
-const SECTION_COLORS = ['#a9b18a', '#d2b66d', '#b87e70', '#a56f77', '#8ba9bb'];
 
 export default function ProjectPreview({ project, onClose }) {
   const { t, language } = useTranslation();
@@ -39,7 +38,22 @@ export default function ProjectPreview({ project, onClose }) {
   const technologies = details.technologies?.length ? details.technologies : groupTechnologies(project.tags);
   const images = details.gallery?.length ? details.gallery : [{ src: project.image, title }];
   const order = details.order || ['gallery', 'overview', 'technologies', 'palette', 'features', 'architecture', 'rules', 'requirements', 'stories', 'diagrams', 'database', 'integrations'];
-  const sections = [...new Set([...order, 'gallery', 'overview', 'technologies'])].filter(id => ['gallery', 'overview', 'technologies'].includes(id) || details[id]?.length);
+  const originalSections = [...new Set([...order, 'gallery', 'overview', 'technologies'])].filter(id => ['gallery', 'overview', 'technologies'].includes(id) || details[id]?.length);
+  const technical = new Set(['architecture', 'technical', 'database', 'security', 'design_patterns', 'solid', 'quality', 'api_documentation', 'game_engine', 'storage']);
+  const functional = new Set(['features', 'rules', 'requirements', 'stories', 'profiles', 'care_flow', 'clinical_records', 'stock_management', 'stock_control', 'financial_rules', 'product_modes', 'pricing', 'operation_flow', 'purchase_flow', 'adoption', 'special_cards', 'tournament', 'difficulty', 'formats', 'image_editor', 'reports']);
+  const design = new Set(['identity', 'inspirations', 'palette']);
+  const groups = new Map();
+  originalSections.forEach(id => {
+    const group = technical.has(id) ? 'technical_group' : functional.has(id) ? 'features' : design.has(id) ? 'identity_group' : id;
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push(id);
+  });
+  const priority = ['gallery', 'overview', 'technologies', 'figma_projects', 'powerbi_projects', 'features', 'technical_group', 'diagrams', 'documentation', 'identity_group'];
+  const sectionGroups = Array.from(groups, ([group, items]) => ({ group, id: items.length === 1 ? items[0] : group, items })).sort((a, b) => {
+    const rank = entry => priority.includes(entry.group) ? priority.indexOf(entry.group) : priority.length;
+    return rank(a) - rank(b);
+  });
+  const sections = sectionGroups.map(group => group.id);
   usePreviewLock(ref, closeRef, timer);
   useEffect(() => {
     const scroll = scrollRef.current;
@@ -115,7 +129,7 @@ export default function ProjectPreview({ project, onClose }) {
     setActiveSection(id);
     scrollRef.current.scrollTo({ top: target.getBoundingClientRect().top - scrollRef.current.getBoundingClientRect().top + scrollRef.current.scrollTop - 20, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   };
-  const heading = (key, index) => <h3 className="project-preview-heading"><span className="project-preview-section-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{t(`project_detail_${key}`)}</h3>;
+  const heading = key => <h3 className="project-preview-heading">{t(`project_detail_${key}`)}</h3>;
   return (
     <dialog ref={ref} data-lenis-prevent className={`project-preview${closing ? ' is-closing' : ''}`} aria-labelledby="project-preview-title" onCancel={event => { event.preventDefault(); close(); }} onClick={event => { if (event.target === event.currentTarget) close(); }}>
       <div className="project-preview-shell">
@@ -134,7 +148,7 @@ export default function ProjectPreview({ project, onClose }) {
               <div className="project-preview-identity">
                 {logo && failedLogo !== logo && <div className="project-preview-logo-frame"><ProjectSkeletonImage className="project-preview-logo" src={logo} alt="" onError={() => setFailedLogo(logo)} /></div>}
                 <div className="project-preview-identity-text">
-                  <span className="project-preview-meta"><span>{t(CATEGORY_KEYS[project.category] || 'category_site')}</span><span>{project.stack === 'fullstack' ? 'Full-stack' : 'Front-end'}</span></span>
+                  <span className="project-preview-meta"><span>{t(CATEGORY_KEYS[project.category] || 'category_site')}</span>{project.stack && <span>{project.stack === 'fullstack' ? 'Full-stack' : 'Front-end'}</span>}</span>
                   <h2 id="project-preview-title">{title}</h2>
                 </div>
               </div>
@@ -143,11 +157,14 @@ export default function ProjectPreview({ project, onClose }) {
                 {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer"><i className="bi bi-github" aria-hidden="true" />{t('project_detail_repository')}<i className="bi bi-arrow-up-right" aria-hidden="true" /></a>}
               </div>
             </div>
-            {sections.map((id, index) => <section key={id} data-project-section={id} className="project-preview-section" style={{ '--section-accent': SECTION_COLORS[index % SECTION_COLORS.length] }}>
-              {heading(id, index)}
-              {id === 'gallery' ? <ProjectGallery images={images} title={title} projectUrl={project.live} /> : id === 'inspirations' ? <ProjectGallery images={details.inspirations} title={t('project_detail_inspirations')} /> : id === 'overview' ? <ProjectOverview content={details.overview} fallback={t(project.description_key)} language={language} /> : id === 'technologies' ? <Panel title={t('project_detail_technologies')} className="project-preview-tech">
-                {technologies.map((group, index) => <div className="project-preview-tech-row" key={index}><span className="project-preview-tech-label"><i className={`bi ${group.icon || 'bi-code-slash'}`} style={{ color: group.color || 'var(--accent-color)' }} aria-hidden="true" />{localized(group.title, language)}</span><BadgeGroup color="var(--preview-badge)">{group.items.map(item => <Badge key={item}>{item}</Badge>)}</BadgeGroup></div>)}
-              </Panel> : id === 'palette' ? <ProjectColorPalette groups={details.palette} /> : ['figma_projects', 'powerbi_projects', 'documentation'].includes(id) ? <ProjectExternalLinks items={details[id]} language={language} platform={id === 'documentation' ? 'PDF' : id === 'figma_projects' ? 'Figma' : 'Power BI'} /> : <ProjectDetailBlocks items={details[id]} language={language} />}
+            {sectionGroups.map(({ id, items }) => <section key={id} data-project-section={id} className="project-preview-section">
+              {heading(id)}
+              {items.map(item => <div className="project-preview-subsection" key={item}>
+                {items.length > 1 && item !== id && <h4 className="project-preview-subheading">{t(`project_detail_${item}`)}</h4>}
+                {item === 'gallery' ? <ProjectGallery images={images} title={title} projectUrl={project.live} /> : item === 'inspirations' ? <ProjectGallery images={details.inspirations} title={t('project_detail_inspirations')} /> : item === 'overview' ? <ProjectOverview content={details.overview} fallback={t(project.description_key)} language={language} /> : item === 'technologies' ? <Panel showHeader={false} className="project-preview-tech">
+                  {technologies.map((group, i) => <div className="project-preview-tech-row" key={i}><span className="project-preview-tech-label"><i className={`bi ${group.icon || 'bi-code-slash'}`} style={{ color: group.color || 'var(--accent-color)' }} aria-hidden="true" />{localized(group.title, language)}</span><BadgeGroup color="var(--preview-badge)">{group.items.map(technology => <Badge key={technology}>{technology}</Badge>)}</BadgeGroup></div>)}
+                </Panel> : item === 'palette' ? <ProjectColorPalette groups={details.palette} /> : ['figma_projects', 'powerbi_projects', 'documentation'].includes(item) ? <ProjectExternalLinks items={details[item]} language={language} platform={item === 'documentation' ? 'PDF' : item === 'figma_projects' ? 'Figma' : 'Power BI'} /> : <ProjectDetailBlocks items={details[item]} language={language} />}
+              </div>)}
             </section>)}
           </div>
         </div>

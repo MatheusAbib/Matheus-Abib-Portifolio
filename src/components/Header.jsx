@@ -1,3 +1,4 @@
+import { useSectionNavigation } from '../hooks/useSectionNavigation';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import CurriculumDropdown, { CURRICULA } from './shared/CurriculumDropdown';
@@ -25,26 +26,7 @@ const Header = () => {
     setMobileNavActive(false);
   };
 
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-
-    if (!element) {
-      return;
-    }
-
-    const headerHeight = headerRef.current?.offsetHeight || 80;
-    const offset = headerHeight + 28;
-
-    const targetPosition =
-      element.getBoundingClientRect().top +
-      window.scrollY -
-      offset;
-
-    window.scrollTo({
-      top: Math.max(0, targetPosition),
-      behavior: 'smooth'
-    });
-  };
+  const scrollToSection = useSectionNavigation();
 
   const handleNavClick = (event, id) => {
     event.preventDefault();

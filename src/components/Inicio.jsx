@@ -1,3 +1,4 @@
+import { useSectionNavigation } from '../hooks/useSectionNavigation';
 import { PROJECTS } from './projects/projectData';
 import { technologyCount } from './Hard-skills';
 import React, { useEffect, useRef } from 'react';
@@ -282,25 +283,7 @@ const StatValue = ({ value }) => {
 const Inicio = () => {
   const { t, toggleLanguage } = useTranslation();
 
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-
-    if (!element) return;
-
-    const header = document.getElementById('header');
-    const headerHeight = header?.offsetHeight || 80;
-
-    const position =
-      element.getBoundingClientRect().top +
-      window.scrollY -
-      headerHeight -
-      28;
-
-    window.scrollTo({
-      top: Math.max(0, position),
-      behavior: 'smooth'
-    });
-  };
+  const scrollToSection = useSectionNavigation();
 
   return (
     <section id="hero" className="hero" aria-labelledby="hero-name">

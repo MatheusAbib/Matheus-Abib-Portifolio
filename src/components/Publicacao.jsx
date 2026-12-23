@@ -134,9 +134,7 @@ const Publicacao = () => {
                     aria-hidden="true"
                   ></i>
 
-                  <span data-translate="publicacao_title">
-                    {t('publicacao_title')}
-                  </span>
+                  <span data-translate="publicacao_btn_site">{t('publicacao_btn_site')}</span>
                 </div>
 
                 <span className="publicacao-preview-link">

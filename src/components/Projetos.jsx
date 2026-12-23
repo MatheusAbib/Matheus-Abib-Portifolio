@@ -14,6 +14,7 @@ export default function Portfolio() {
   const { t } = useTranslation();
   const [selected, setSelected] = useState(null);
   const [activeFilter, setActiveFilter] = useState('*');
+  const [showAll, setShowAll] = useState(false);
   const [view, setViewState] = useState(() => {
     try { return localStorage.getItem('portfolio-project-view') === 'carousel' ? 'carousel' : 'grid'; } catch { return 'grid'; }
   });
@@ -22,8 +23,18 @@ export default function Portfolio() {
     try { localStorage.setItem('portfolio-project-view', mode); } catch {}
   };
   const projects = activeFilter === '*' ? PROJECTS : PROJECTS.filter(project => project.filter === activeFilter);
+  const canExpand = activeFilter === '*' && projects.length > 6;
+  const visibleProjects = canExpand && !showAll ? projects.filter(project => project.featured) : projects;
+  const selectFilter = filter => { setActiveFilter(filter); setShowAll(false); };
   return <><Section id="portfolio" className="portfolio-section" titleKey="portfolio_title" afterContent={view === 'carousel' ? <ProjectCarousel key={activeFilter} projects={projects} onOpen={setSelected} /> : null}>
-    <ProjectFilters activeFilter={activeFilter} handleFilterClick={setActiveFilter} totalProjects={projects.length} view={view} setView={setView} />
-    {view === 'grid' && <ProjectGrid projects={projects} onOpen={setSelected} />}
+    <ProjectFilters activeFilter={activeFilter} handleFilterClick={selectFilter} totalProjects={projects.length} view={view} setView={setView} />
+    {view === 'grid' && <>
+      <ProjectGrid projects={visibleProjects} onOpen={setSelected} />
+      {canExpand && <div className="portfolio-more">
+        <button type="button" className="portfolio-filter" aria-expanded={showAll} onClick={() => setShowAll(value => !value)}>
+          {t(showAll ? 'portfolio_show_less' : 'portfolio_show_all').replace('{count}', String(projects.length))} <i className={`bi bi-chevron-${showAll ? 'up' : 'down'}`} aria-hidden="true" />
+        </button>
+      </div>}
+    </>}
   </Section>{selected && <ProjectPreview project={selected} onClose={() => setSelected(null)} />}</>;
 }

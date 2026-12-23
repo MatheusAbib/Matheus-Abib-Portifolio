@@ -908,6 +908,8 @@
 .portfolio-mosaic { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 16px; }
 .portfolio-mosaic > article:first-child { grid-row: span 2; }
 .portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.portfolio-more { display: grid; justify-items: center; gap: .65rem; margin-top: 24px; }
+.portfolio-more button { display: inline-flex; align-items: center; gap: .65rem; }
 .portfolio-grid > article, .portfolio-mosaic > article { min-width: 0; display: flex; }
 .portfolio-grid .portfolio-slide-inner, .portfolio-mosaic .portfolio-slide-inner { background: var(--surface-1); backdrop-filter: blur(10px); transition: border-color .2s ease; }
 .portfolio-grid .portfolio-project-visual, .portfolio-mosaic .portfolio-project-visual, .portfolio-grid .portfolio-project-details, .portfolio-mosaic .portfolio-project-details { background: transparent; }

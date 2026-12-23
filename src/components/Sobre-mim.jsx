@@ -15,12 +15,9 @@ const Biography = () => {
 
   return (
     <div className="about-biography">
-      {topics.map(({ key, label }, index) => (
+      {topics.map(({ key, label }) => (
         <div className="about-topic" key={key}>
           <h3>
-            <span className="about-topic-number" aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </span>
             {label}
           </h3>
           <p dangerouslySetInnerHTML={translateHTML(key)} />
@@ -45,7 +42,6 @@ const ProfileGroup = ({ icon, title, children }) => (
 const AboutProfile = () => {
   const { t } = useTranslation();
   
-  const specialties = [t('profile_development'), t('profile_design'), t('profile_architecture'), t('profile_integration')];
   const modalities = [t('profile_remote'), t('profile_hybrid'), t('profile_onsite')];
   const mobility = [t('profile_travel'), t('profile_relocation')];
   const languages = [
@@ -59,13 +55,6 @@ const AboutProfile = () => {
       <dl className="about-profile-list">
         <ProfileGroup icon="bi-geo-alt" title={t('profile_location')}>
           <dd>Mogi das Cruzes, SP</dd>
-        </ProfileGroup>
-        <ProfileGroup icon="bi-code-slash" title={t('profile_specialty')}>
-          <dd>
-            <ul className="about-profile-specialties">
-              {specialties.map(item => <li key={item}>{item}</li>)}
-            </ul>
-          </dd>
         </ProfileGroup>
         <ProfileGroup icon="bi-briefcase" title={t('profile_availability')}>
           <dd className="about-profile-availability">
