@@ -7,7 +7,7 @@ export const CURRICULA = [
   { key: 'cv_english', href: '/assets/CV/matheus_abib_resume.pdf', icon: 'bi-globe2' }
 ];
 
-const CurriculumDropdown = ({ direction = "up", visible = true }) => {
+const CurriculumDropdown = ({ direction = "up", visible = true, openOnHover = false }) => {
   const { t, language } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const optionsId = useId();
@@ -40,12 +40,25 @@ const CurriculumDropdown = ({ direction = "up", visible = true }) => {
   }, [isOpen]);
 
   return (
-    <div className={`curriculum-dropdown curriculum-dropdown--${direction}`} ref={dropdownRef}>
+    <div className={`curriculum-dropdown curriculum-dropdown--${direction}`} ref={dropdownRef}
+      onPointerEnter={(event) => {
+        if (openOnHover && visible && event.pointerType === 'mouse') setIsOpen(true);
+      }}
+      onPointerLeave={(event) => {
+        if (openOnHover && event.pointerType === 'mouse' && !event.currentTarget.querySelector('a:focus')) setIsOpen(false);
+      }}
+      onBlur={(event) => {
+        if (openOnHover && !event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+      }}
+    >
       <button
         ref={buttonRef}
         type="button"
         className="curriculum-trigger"
-        onClick={() => setIsOpen((current) => !current)}
+        onClick={(event) => {
+          if (openOnHover && event.nativeEvent.pointerType === 'mouse' && event.detail > 0) setIsOpen(true);
+          else setIsOpen((current) => !current);
+        }}
         aria-expanded={isOpen}
         aria-controls={isOpen ? optionsId : undefined}
       >

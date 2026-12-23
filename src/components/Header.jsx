@@ -21,6 +21,7 @@ const Header = () => {
   const [mobileNavActive, setMobileNavActive] = useState(false);
 
   const headerRef = useRef(null);
+  const pendingNav = useRef(null);
 
   const closeMenus = () => {
     setMobileNavActive(false);
@@ -31,12 +32,14 @@ const Header = () => {
   const handleNavClick = (event, id) => {
     event.preventDefault();
 
+    pendingNav.current = { id, until: performance.now() + 3000 };
     setActiveSection(id);
     closeMenus();
     scrollToSection(id);
   };
 
   const handleLogoClick = () => {
+    pendingNav.current = null;
     closeMenus();
 
     window.scrollTo({
@@ -58,22 +61,32 @@ const Header = () => {
 
       if (!visible) closeMenus();
 
-      const offset = (headerRef.current?.offsetHeight || 80) + 100;
-      const position = window.scrollY + offset;
-
+      const anchor = (headerRef.current?.offsetHeight || 80) + 28;
+      const bottom = maximum > 0 && window.scrollY >= maximum - 4;
+      const pending = pendingNav.current;
+      if (pending) {
+        const target = document.getElementById(pending.id);
+        const reached = target && Math.abs(target.getBoundingClientRect().top - anchor) <= 3;
+        if (target && !reached && !(bottom && target.getBoundingClientRect().top >= anchor) && performance.now() < pending.until) return;
+        pendingNav.current = null;
+      }
       let current = '';
-
-      NAV_ITEMS.forEach((item) => {
-        const section = document.getElementById(item.id);
-
-        if (section && section.offsetTop <= position) {
-          current = item.id;
-        }
-      });
-
-      setActiveSection(maximum > 0 && window.scrollY >= maximum - 2 ? NAV_ITEMS[NAV_ITEMS.length - 1].id : current);
+      for (const { id } of NAV_ITEMS) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= anchor + 6) current = id;
+      }
+      setActiveSection(bottom ? 'form-section' : current);
     };
 
+    const interrupt = (event) => {
+      if (event.type === 'keydown' && !['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key)) return;
+      if (pendingNav.current) {
+        pendingNav.current = null;
+        handleScroll();
+      }
+    };
+    const inputs = ['wheel','touchmove','keydown'];
+    inputs.forEach(type => window.addEventListener(type, interrupt, { passive: true }));
     window.addEventListener('scroll', handleScroll, {
       passive: true
     });
@@ -82,6 +95,7 @@ const Header = () => {
     handleScroll();
 
     return () => {
+      inputs.forEach(type => window.removeEventListener(type, interrupt));
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
@@ -164,7 +178,7 @@ const Header = () => {
           </nav>
 
           <div className="header-actions">
-            <CurriculumDropdown direction="down" visible={scrolled && !mobileNavActive} />
+            <CurriculumDropdown openOnHover direction="down" visible={scrolled && !mobileNavActive} />
 
             <button
               type="button"
@@ -208,11 +222,11 @@ const Header = () => {
               ></i>
             </button>
           </div>
-          <div className="header-progress" role="progressbar" aria-label={t('reading_progress')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
-            <div className="header-progress-fill" style={{ clipPath: `inset(0 ${100 - progress}% 0 0)` }} />
-          </div>
         </div>
       </header>
+      <div className="flow-progress" role="progressbar" aria-label={t('reading_progress')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
+        <i style={{clipPath:'inset(0 '+(100-progress)+'% 0 0)'}} />
+      </div>
 
       {mobileNavActive && (
         <>

@@ -22,7 +22,10 @@ export default function usePreviewLock(ref, closeRef, timer) {
     root.style.setProperty('overflow', 'hidden', 'important');
     root.style.setProperty('scroll-behavior', 'auto', 'important');
     root.style.overscrollBehavior = 'none';
-    Object.assign(body.style, { position: 'fixed', top: `-${y}px`, left: `-${x}px`, width: '100%', boxSizing: 'border-box', paddingRight: `${padding + gap}px`, overflow: 'hidden', overscrollBehavior: 'none' });
+    Object.assign(body.style, {
+      paddingRight: `${padding + gap}px`,
+      overscrollBehavior: 'none'
+    });
     dialog.showModal();
     closeRef.current?.focus({ preventScroll: true });
 

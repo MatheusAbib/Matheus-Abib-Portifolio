@@ -1,3 +1,4 @@
+import Flow from '../components/Flow';
 import React, { useState } from 'react';
 import Header from '../components/Header';
 import Certificates from '../components/Certificados';
@@ -16,6 +17,7 @@ const Home = () => {
   return (
     <>
       <Header />
+      <Flow />
       <main>
         <Inicio />
         <SobreMim />
