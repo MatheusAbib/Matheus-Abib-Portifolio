@@ -37,7 +37,7 @@ const Home = () => {
   const openCertificates = () => setShowCertificates(true);
   return (
     <>
-      <Header theme={theme} />
+      <Header theme={theme} onCertificates={openCertificates} />
       <Flow />
       <main>
         <Inicio theme={theme} />

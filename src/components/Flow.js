@@ -14,9 +14,9 @@ export default function Flow(){
     mm.add('(prefers-reduced-motion: no-preference)',()=>{
       
       const section=document.querySelector('#portfolio');
-      if(section) gsap.fromTo(section,{'--edge':'11%','--curve':'32px','--work-scale':.78,'--work-top':'32px'},{
+      if(section && window.innerWidth >= 769) gsap.fromTo(section,{'--edge':'11%','--curve':'32px','--work-scale':.78,'--work-top':'32px'},{
         '--edge':'0%','--curve':'0px','--work-scale':1,'--work-top':'0px',ease:'none',
-        scrollTrigger:{trigger:section,start:'top bottom',end:()=> 'top '+((document.getElementById('header')?.offsetHeight || 80)+32)+'px',scrub:true,invalidateOnRefresh:true}
+        scrollTrigger:{trigger:section,start:'top bottom',end:()=> 'top '+((document.getElementById('header')?.offsetHeight || 80)+48)+'px',scrub:true,invalidateOnRefresh:true}
       });
       document.querySelectorAll('.section-title').forEach(el=>{
         gsap.from(el,{

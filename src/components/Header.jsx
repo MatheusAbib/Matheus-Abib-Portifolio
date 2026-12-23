@@ -1,7 +1,7 @@
 import { useSectionNavigation } from '../hooks/useSectionNavigation';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import CurriculumDropdown, { CURRICULA } from './shared/CurriculumDropdown';
+import CurriculumDropdown from './shared/CurriculumDropdown';
 
 const NAV_ITEMS = [
   { id: 'sobre-mim', textKey: 'menu_about' },
@@ -18,7 +18,7 @@ export function ThemeSwitch({theme}) {
   return <button type="button" className="tone-switch" aria-label={label} title={label} onClick={theme.toggle}><i aria-hidden="true" className={theme.dark?'bi bi-sun':'bi bi-moon-stars'} /></button>;
 }
 
-const Header = ({theme}) => {
+const Header = ({theme, onCertificates}) => {
   const { t, toggleLanguage, language } = useTranslation();
 
   const [scrolled, setScrolled] = useState(false);
@@ -27,6 +27,8 @@ const Header = ({theme}) => {
   const [mobileNavActive, setMobileNavActive] = useState(false);
 
   const headerRef = useRef(null);
+  const menuRef = useRef(null);
+  const menuButtonRef = useRef(null);
   const pendingNav = useRef(null);
 
   const closeMenus = () => {
@@ -108,29 +110,28 @@ const Header = ({theme}) => {
   }, []);
 
   useEffect(() => {
-    document.body.classList.toggle(
-      'mobile-nav-active',
-      mobileNavActive
-    );
-
-    return () => {
-      document.body.classList.remove('mobile-nav-active');
+    if (!mobileNavActive) return;
+    const outside = event => {
+      if (!menuRef.current?.contains(event.target)) setMobileNavActive(false);
     };
-  }, [mobileNavActive]);
-
-  useEffect(() => {
-    const handleEscape = (event) => {
+    const escape = event => {
       if (event.key === 'Escape') {
-        closeMenus();
+        setMobileNavActive(false);
+        menuButtonRef.current?.focus();
       }
     };
-
-    document.addEventListener('keydown', handleEscape);
-
-    return () => {
-      document.removeEventListener('keydown', handleEscape);
+    const resize = () => {
+      if (window.innerWidth > 1100) setMobileNavActive(false);
     };
-  }, []);
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    window.addEventListener('resize', resize);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', escape);
+      window.removeEventListener('resize', resize);
+    };
+  }, [mobileNavActive]);
 
   const renderNavItems = () =>
     NAV_ITEMS.map((item) => (
@@ -205,29 +206,32 @@ const Header = ({theme}) => {
               </span>
             </button>
 
-            <button
-              type="button"
-              className={`mobile-nav-toggle ${
-                mobileNavActive ? 'active' : ''
-              }`}
-              onClick={() =>
-                setMobileNavActive((previous) => !previous)
-              }
-              aria-label={
-                mobileNavActive
-                  ? t('header_close_menu')
-                  : t('header_open_menu')
-              }
-              aria-expanded={mobileNavActive}
-              aria-controls="mobile-navigation"
-            >
-              <i
-                className={`bi ${
-                  mobileNavActive ? 'bi-x-lg' : 'bi-list'
-                }`}
-                aria-hidden="true"
-              ></i>
-            </button>
+            <div className="header-menu" ref={menuRef}>
+              <button ref={menuButtonRef} type="button"
+                className={`mobile-nav-toggle ${mobileNavActive ? 'active' : ''}`}
+                onClick={() => setMobileNavActive(value => !value)}
+                aria-label={t(mobileNavActive ? 'header_close_menu' : 'header_open_menu')}
+                aria-expanded={mobileNavActive} aria-controls={mobileNavActive ? 'mobile-navigation' : undefined}>
+                <i className={`bi ${mobileNavActive ? 'bi-x-lg' : 'bi-list'}`} aria-hidden="true" />
+              </button>
+              {mobileNavActive && (
+                <nav id="mobile-navigation" className="header-menu-dropdown" aria-label={t('header_navigation')} data-lenis-prevent>
+                  <span className="header-menu-label">{t('header_navigation')}</span>
+                  <ul className="mobile-nav-list">{renderNavItems()}</ul>
+                  <div className="header-menu-documents">
+                    <span className="header-menu-label">{language === 'en' ? 'Documents' : 'Documentos'}</span>
+                    <div className="header-menu-curriculum">
+  <CurriculumDropdown direction="down" openOnHover={false} />
+</div>
+                    <button type="button" className="header-menu-document" aria-haspopup="dialog" onClick={() => { menuButtonRef.current?.focus(); closeMenus(); onCertificates(); }}>
+                      <i className="bi bi-award" aria-hidden="true" />
+                      <span>{language === 'en' ? 'Certificates and diplomas' : 'Certificados e diplomas'}</span>
+                      <i className="bi bi-chevron-right" aria-hidden="true" />
+                    </button>
+                  </div>
+                </nav>
+              )}
+            </div>
           </div>
         </div>
       </header>
@@ -235,76 +239,6 @@ const Header = ({theme}) => {
         <i style={{clipPath:'inset(0 '+(100-progress)+'% 0 0)'}} />
       </div>
 
-      {mobileNavActive && (
-        <>
-          <div
-            className="mobile-nav-overlay"
-            onClick={closeMenus}
-            aria-hidden="true"
-          ></div>
-
-          <nav
-            id="mobile-navigation"
-            className="mobile-nav-panel"
-            aria-label={t('header_navigation')}
-          >
-            <div className="mobile-nav-header">
-              <span className="mobile-nav-title">
-                {t('header_navigation')}
-              </span>
-
-              <button
-                type="button"
-                className="mobile-nav-close-btn"
-                onClick={closeMenus}
-                aria-label={t('header_close_menu')}
-              >
-                <i
-                  className="bi bi-x-lg"
-                  aria-hidden="true"
-                ></i>
-              </button>
-            </div>
-
-            <ul className="mobile-nav-list">
-              {renderNavItems()}
-            </ul>
-
-            <div className="mobile-nav-footer">
-              <span className="mobile-nav-footer-label">
-                {t('header_documents')}
-              </span>
-
-              <div className="mobile-cv-links">
-                {CURRICULA.map((item) => (
-                  <a
-                    key={item.key}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mobile-cv-link"
-                    onClick={closeMenus}
-                  >
-                    <i
-                      className={`bi ${item.icon}`}
-                      aria-hidden="true"
-                    ></i>
-
-                    <span data-translate={item.key}>
-                      {t(item.key)}
-                    </span>
-
-                    <i
-                      className="bi bi-arrow-up-right"
-                      aria-hidden="true"
-                    ></i>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </nav>
-        </>
-      )}
     </>
   );
 };

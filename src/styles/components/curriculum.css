@@ -91,8 +91,12 @@
 .curriculum-options { width: max-content; max-width: calc(100vw - 28px); }
 
 @media (hover: hover) and (pointer: fine) {
+  @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
   .curriculum-trigger:hover { background: var(--accent-strong); border-color: var(--accent-strong); filter: brightness(1.1); }
+  }
+  @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
   .curriculum-options a:hover { background: var(--surface-2); color: var(--accent-color) !important; }
+  }
 }
 
 @media (max-width: 480px) {

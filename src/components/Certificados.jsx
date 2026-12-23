@@ -247,7 +247,7 @@ const Certificates = ({ onClose }) => {
           >
             {imageStatus === 'loading' && (
               <span
-                className="certificate-spinner"
+                className="certificate-skeleton"
                 role="status"
                 aria-label={t('cert_loading')}
               />

@@ -6,12 +6,12 @@ const art={
   9:['#b9c9a6','florenza/identificacao.webp'],
   15:['#dfb69e','imperatore/insumos.webp'],
   3:['#a5cfcc','desfumo/acompanhamento-pessoal.webp'],
-  2:['#c1c7de'],11:['#b5a2cd'],0:['#dfc58d'],6:['#adbfd0'],1:['#e1b29d'],
+  2:['#c1c7de'],11:['#b5a2cd','uno/partida.png'],0:['#dfc58d'],6:['#adbfd0'],1:['#e1b29d'],
   8:['#edd0c8'],7:['#c48168'],10:['#b4c7af'],12:['#acaccd'],14:['#d3c5ac']
 };
 
 export default function ProjectCard({project,isActive=true,eager=false,onOpen}){
-  const {t}=useTranslation();
+  const {t,language}=useTranslation();
   const title=t(project.title_key).split(/ [—-] /)[0];
   const [tone,extra]=art[project.id]||['#d0cabc'];
   const asset=extra?'/assets/img/portfolio/'+extra:project.image;
@@ -24,6 +24,24 @@ export default function ProjectCard({project,isActive=true,eager=false,onOpen}){
         onError={e=>{if(main!==project.image && e.currentTarget.getAttribute('src')!==project.image)e.currentTarget.src=project.image}}/>
       {extra && project.id!==15 && <img className="inset-shot" alt="" loading="lazy" decoding="async" src={asset} onError={e=>{e.currentTarget.hidden=true}}/>}
     </span>
-    <span className="work-caption"><strong>{title}</strong><span>{t(CATEGORY_KEYS[project.category]||'category_site')}{project.year?' · '+project.year:''}</span><i className="bi bi-arrow-up-right" aria-hidden="true"/></span>
+    <span className="work-caption"><strong>{title}</strong>
+      {project.featured && (
+        <span className="work-featured">
+          <i className="bi bi-star-fill" aria-hidden="true"/>
+          {language === 'en' ? 'Featured' : 'Destaque'}
+        </span>
+      )}<span className="work-meta">
+  <span className="work-category">
+    {t(CATEGORY_KEYS[project.category] || 'category_site')}
+  </span>
+  {project.stack && (
+    <span className={`work-stack work-stack-${project.stack}`}>
+      {project.stack === 'fullstack' ? 'Full Stack' : 'Front-end'}
+    </span>
+  )}
+  {project.year && (
+    <span className="work-year">{project.year}</span>
+  )}
+</span><i className="bi bi-arrow-up-right" aria-hidden="true"/></span>
   </button>;
 }

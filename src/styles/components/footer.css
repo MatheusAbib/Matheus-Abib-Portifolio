@@ -33,7 +33,9 @@
 .footer-back-top i { color: var(--accent-color); }
 .footer-back-top:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
+  @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
   .footer-back-top:hover { background: var(--surface-2); border-color: var(--accent-color); color: var(--accent-color) !important; }
+  }
 }
 @media (max-width: 600px) {
   .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
@@ -71,10 +73,13 @@
     transition: color .2s, background-color .2s, border-color .2s;
 }
 
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+
 .footer-social-link:hover {
     color: var(--accent-color);
     border-color: var(--accent-color);
     background: var(--surface-2);
+}
 }
 
 .footer-social-link:focus-visible {
@@ -115,9 +120,17 @@
   display: none;
 }
 
-.footer-social-link:hover::after,
 .footer-social-link:focus-visible::after {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0);
+}
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+
+.footer-social-link:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
 }

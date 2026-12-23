@@ -217,13 +217,17 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
   .hero-stat:hover span { color: var(--stat-color); }
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .hero-stat strong { transition: transform .2s ease; }
   .hero-stat span { transition: color .2s ease; }
+  @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
   .hero-stat:hover strong { transform: translateY(-3px); }
+  }
 }
 
 @media (max-width: 768px) {
@@ -283,9 +287,11 @@
 .hero-language { border-color: transparent; }
 .hero-actions i, .hero-language i { display: inline-flex; align-items: center; font-size: .92rem; }
 .hero-actions i::before, .hero-language i::before { vertical-align: 0; }
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
 .hero-projects:hover, .hero-contact:hover, .hero-language:hover {
   background: var(--surface-1);
   border-color: var(--accent-color);
+}
 }
 .hero-actions .curriculum-dropdown--down .curriculum-options { left: 0; right: auto; }
 .hero-projects:focus-visible, .hero-contact:focus-visible, .hero-language:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
@@ -347,4 +353,92 @@
   .hero-actions .curriculum-label-short {
     display: none;
   }
+}
+
+.hero-specialties {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+    max-width: 540px;
+    list-style: none;
+    padding: 0;
+    margin: clamp(24px, 2.5vw, 36px) 0 clamp(26px, 3vw, 38px);
+}
+
+.hero-specialties li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: .85rem;
+    color: var(--fg-muted);
+}
+
+.hero-specialties li::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #a9b18a;
+}
+
+.hero-specialties li:nth-child(2)::before {
+    background: #d2b66d;
+}
+
+.hero-specialties li:nth-child(3)::before {
+    background: #739ab5;
+}
+
+.hero-specialties li:nth-child(4)::before {
+    background: #b87e70;
+}
+
+@media (max-width: 480px) {
+    .hero-specialties {
+        gap: 10px;
+    }
+
+    .hero-specialties li {
+        font-size: .75rem;
+    }
+}
+#hero .hero-actions > :has(.curriculum-trigger) {
+    order: -1;
+}
+@media (max-width: 768px) {
+    main .section-rail {
+        display: none;
+    }
+
+    #hero .hero-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+    }
+
+    #hero .hero-actions > * {
+        width: 100%;
+        min-width: 0;
+        order: 0;
+    }
+
+    #hero .hero-actions > :has(.curriculum-trigger) {
+        order: 1;
+    }
+
+    #hero .hero-actions > :first-child {
+        grid-column: 1 / -1;
+        order: -2;
+    }
+
+    #hero .hero-actions > :last-child {
+        order: 2;
+    }
+
+    #hero .hero-actions .curriculum-trigger {
+        width: 100%;
+        justify-content: center;
+    }
 }

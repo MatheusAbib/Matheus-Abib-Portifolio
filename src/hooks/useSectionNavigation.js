@@ -12,7 +12,7 @@ export function useSectionNavigation() {
         if (!element) return;
 
         const header = document.getElementById('header');
-        const offset = (header?.offsetHeight || 80) + 28;
+        const offset = (id === 'portfolio' ? -24 : (header?.offsetHeight || 80) + 28);
         const reducedMotion = window.matchMedia(
           '(prefers-reduced-motion: reduce)'
         ).matches;

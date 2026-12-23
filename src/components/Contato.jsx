@@ -170,7 +170,7 @@ const ContactForm = () => {
         setShowNotification(false);
       }, 5000);
     } catch (error) {
-      window.location.href = 'mailto:matheus.abib.ma@gmail.com';
+      console.error('Clipboard unavailable', error);
     }
   };
 
@@ -258,10 +258,10 @@ const ContactForm = () => {
 
         <h2 id="invitation" className="section-title">{en?'Let’s ':'Vamos '}<em>{en?'talk.':'conversar?'}</em></h2>
         <p>{en?'Hiring a developer, building a project together or looking to talk through an idea? Tell me what you have in mind.':'Quer me contratar, desenvolver um projeto comigo ou conversar sobre uma ideia? Me conte o que você tem em mente.'}</p>
-        <div className="mail-line"><a href="mailto:matheus.abib.ma@gmail.com">matheus.abib.ma@gmail.com</a>
+        <div className="mail-line"><button type="button" className="mail-address" onClick={copyEmail}>matheus.abib.ma@gmail.com</button>
           <button type="button" onClick={copyEmail} aria-label={t('contact_copy_email')}><i className="bi bi-copy"/></button>
         </div>
-        <div className="contact-links-ed">{contactLinks.filter(item=>item.href).map(item=><a key={item.id} href={item.href} target="_blank" rel="noreferrer"><i aria-hidden="true" className={item.icon}/> {item.label} <i className="bi bi-arrow-up-right" aria-hidden="true"/></a>)}</div>
+        <div className="contact-links-ed">{contactLinks.filter(item=>item.href).map(item=><a key={item.id} href={item.href} target="_blank" rel="noreferrer" data-social-tooltip={item.value} aria-label={`${item.label}: ${item.value}`}><i aria-hidden="true" className={item.icon}/> {item.label} <i className="bi bi-arrow-up-right" aria-hidden="true"/></a>)}</div>
         <button type="button" className="ed-button" onClick={()=>modal.current.showModal()}>{en?'Send a message':'Enviar mensagem'} ↗</button>
       </div>
       {overlay && createPortal(overlay,document.body)}

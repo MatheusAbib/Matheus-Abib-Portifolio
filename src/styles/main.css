@@ -27,8 +27,11 @@
   border-radius: var(--radius-sm);
 }
 
+@media (min-width: 769px) and (hover: hover) and (pointer: fine){
+
 ::-webkit-scrollbar-thumb:hover {
   background-color: var(--green-deep);
+}
 }
 
 body {
@@ -48,9 +51,12 @@ a {
   transition: 0.3s !important;
 }
 
+@media (min-width: 769px) and (hover: hover) and (pointer: fine){
+
 a:hover {
   color: var(--accent-strong) !important;
   text-decoration: none !important;
+}
 }
 
 h1,
@@ -161,9 +167,12 @@ textarea {
   color: var(--contrast-color);
 }
 
+@media (min-width: 769px) and (hover: hover) and (pointer: fine){
+
 .scroll-top:hover {
   transform: translateY(-3px);
   background-color: var(--accent-strong);
+}
 }
 
 .scroll-top.active {
@@ -234,236 +243,6 @@ textarea {
 }
 
 @media (hover: none) and (pointer: coarse) {
-  [class*="hover"] {
-    transform: none !important;
-    transition: none !important;
-  }
-
-  .tech-card:hover,
-  .portfolio-card:hover,
-  .cert-preview-card:hover,
-  .contact-link:hover,
-  .social-btn:hover,
-  .btn-primary:hover,
-  .btn-secondary:hover,
-  .certificate-sidebar-item:hover,
-  .skill-pill:hover,
-  .tech-category:hover,
-  .cert-view-btn-mobile:hover,
-  .cert-view-btn:hover,
-  .scroll-arrow:hover,
-  .image-sidebar-close:hover,
-  .show-more-tags:hover,
-  .cta-button:hover,
-  .submit-btn:hover:not(:disabled),
-  .social-icon-btn:hover,
-  .btn-glass:hover,
-  .glass-card:hover,
-  .btn-cv:hover,
-  .btn-translate:hover,
-  .mobile-nav-toggle:hover,
-  .mobile-nav-close:hover,
-  .cert-accordion-header:hover,
-  .cert-accordion-view-btn:hover,
-  .skill-item:hover,
-  .journey-card:hover,
-  .github-badge:hover,
-  .portfolio-filters li:hover,
-  .scroll-top:hover,
-  .cert-image-overlay-btn:hover,
-  .cert-preview-card:hover .cert-preview-overlay,
-  .contact-link-mini:hover,
-  .dropdown-item:hover,
-  .dropdown-item-cv:hover {
-    transform: none !important;
-    box-shadow: none !important;
-    background: none !important;
-    border-color: var(--hairline) !important;
-    color: var(--fg-muted) !important;
-  }
-
-  .social-icon-btn:hover {
-    background: var(--surface-2) !important;
-    color: var(--fg-muted) !important;
-    transform: none !important;
-    border-color: var(--hairline) !important;
-  }
-
-  .journey-card:hover {
-    transform: none !important;
-    border-color: var(--hairline) !important;
-    box-shadow: none !important;
-  }
-
-  .journey-card:hover .journey-icon {
-    transform: none !important;
-    background: var(--green-soft) !important;
-  }
-
-  .journey-card:hover .journey-content h3 {
-    color: var(--fg) !important;
-  }
-
-  .journey-card:hover .journey-number {
-    transform: translateY(-50%) !important;
-    opacity: 0.3 !important;
-    font-size: 4rem !important;
-  }
-
-  .skill-item:hover {
-    transform: none !important;
-    border-color: var(--hairline) !important;
-    box-shadow: none !important;
-  }
-
-  .skill-item:hover .skill-icon i,
-  .skill-item:hover .skill-icon iconify-icon {
-    transform: none !important;
-  }
-
-  .skill-item:hover .skill-name {
-    color: var(--fg-muted) !important;
-  }
-
-  .skill-item:hover .skill-level-value {
-    color: var(--fg-faint) !important;
-  }
-
-  .skill-item:hover::after {
-    opacity: 0 !important;
-  }
-
-  .skill-item:hover::before {
-    opacity: 0 !important;
-    visibility: hidden !important;
-  }
-
-  .portfolio-card:hover {
-    transform: none !important;
-    border-color: var(--hairline) !important;
-    box-shadow: none !important;
-  }
-
-  .portfolio-card:hover .portfolio-image img {
-    transform: none !important;
-  }
-
-  .portfolio-card:hover .portfolio-content h3 {
-    color: var(--fg) !important;
-  }
-
-  .portfolio-card:hover .portfolio-overlay {
-    opacity: 1 !important;
-    visibility: visible !important;
-  }
-
-  .portfolio-actions a:hover {
-    transform: none !important;
-    background: var(--surface-2) !important;
-    color: var(--fg-muted) !important;
-    box-shadow: none !important;
-  }
-
-  .cert-accordion-header:hover {
-    background: transparent !important;
-  }
-
-  .cert-accordion-view-btn:hover {
-    transform: none !important;
-    background: var(--accent-color) !important;
-    color: var(--contrast-color) !important;
-  }
-
-  .github-badge:hover {
-    transform: none !important;
-    border-color: var(--hairline) !important;
-    background: var(--surface-1) !important;
-    color: var(--fg-muted) !important;
-  }
-
-  .github-badge:hover .bi-arrow-right {
-    transform: none !important;
-  }
-
-  .portfolio-filters li:hover {
-    transform: none !important;
-    background: var(--surface-1) !important;
-    color: var(--fg-muted) !important;
-    border-color: var(--hairline) !important;
-  }
-
-  .scroll-top:hover {
-    transform: none !important;
-  }
-
-  .cert-preview-card:hover .cert-preview-overlay {
-    opacity: 1 !important;
-  }
-
-  .contact-link-mini:hover {
-    transform: none !important;
-    border-color: var(--hairline) !important;
-    background: var(--surface-2) !important;
-  }
-
-  .dropdown-item:hover,
-  .dropdown-item-cv:hover {
-    transform: none !important;
-    background: var(--surface-2) !important;
-    color: var(--ink) !important;
-  }
-
-  .btn-cv:hover,
-  .btn-translate:hover {
-    transform: none !important;
-    background: var(--surface-2) !important;
-    color: var(--fg-muted) !important;
-  }
-
-  .mobile-nav-toggle:hover {
-    transform: none !important;
-    background: var(--surface-1) !important;
-    border-color: var(--hairline) !important;
-  }
-
-  .mobile-nav-close:hover {
-    transform: none !important;
-    background: var(--surface-1) !important;
-    border-color: var(--hairline) !important;
-  }
-
-  .glass-card:hover {
-    transform: none !important;
-    background: var(--surface-1) !important;
-    border-color: var(--hairline) !important;
-  }
-
-  .btn-glass:hover {
-    transform: none !important;
-    background: var(--surface-1) !important;
-    border-color: var(--hairline) !important;
-  }
-
-  .btn-primary:hover,
-  .btn-secondary:hover {
-    transform: none !important;
-    background: var(--surface-1) !important;
-    color: var(--fg-muted) !important;
-    border-color: var(--hairline) !important;
-  }
-
-  .cta-button:hover {
-    transform: none !important;
-    background: var(--green-soft) !important;
-    color: var(--contrast-color) !important;
-    box-shadow: none !important;
-  }
-
-  .submit-btn:hover:not(:disabled) {
-    transform: none !important;
-    box-shadow: none !important;
-    filter: none !important;
-  }
 
   [data-aos] {
     opacity: 1 !important;

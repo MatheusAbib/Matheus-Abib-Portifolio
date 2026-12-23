@@ -306,6 +306,13 @@ const Inicio = ({theme}) => {
     <SectionLabel sectionId="hero"/>
     <AnimatedRibbons />
     <div className="hero-veil" aria-hidden="true" />
+    <div className="hero-graphics" aria-hidden="true">
+      <span className="hero-grid-crosses" />
+      <span className="hero-dot-texture" />
+      <span className="hero-frame" />
+      <span className="hero-ruler hero-ruler-horizontal" />
+      <span className="hero-ruler hero-ruler-vertical" />
+    </div>
     <div className="ed-wrap intro-wrap">
       <div className="intro-top"><span className="monogram" aria-hidden="true">M</span>
         <div><ThemeSwitch theme={theme}/><button type="button" onClick={toggleLanguage} aria-label={t('btn_translate')}>{t('hero_language_label')}</button></div>
@@ -313,7 +320,12 @@ const Inicio = ({theme}) => {
       <div className="intro-copy">
         <p className="kicker">{en?'Full-stack developer':'Desenvolvedor Full Stack'}</p>
         <h1 id="hero-name">Matheus <em>Abib</em></h1>
-        <p>{en?'I build web applications, from restaurant inventory tools to a plant identification app that works from a photo.':'Desenvolvo aplicações web, de sistemas de estoque para restaurantes a um app que identifica plantas por foto.'}</p>
+        <ul className="hero-specialties">
+          {(en
+            ? ['Full Stack Development', 'Interface Design (UI/UX)', 'Artificial Intelligence', 'Software Architecture']
+            : ['Desenvolvimento Full Stack', 'Design de interfaces (UI/UX)', 'Inteligência artificial', 'Arquitetura de software']
+          ).map(item => <li key={item}>{item}</li>)}
+        </ul>
         <div className="hero-actions">
           <button className="ed-button" type="button" onClick={()=>scrollToSection('portfolio')}>{en?'View my work':'Ver projetos'} <i className="bi bi-arrow-down-right" /></button>
           <CurriculumDropdown direction="down" />

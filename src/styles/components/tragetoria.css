@@ -101,7 +101,6 @@
 .journey-entry h4 {
   margin: 0 0 0.35rem;
   color: var(--heading-color);
-  font-size: var(--type-subtitle);
   font-weight: var(--weight-semibold);
   line-height: 1.4;
   overflow-wrap: anywhere;

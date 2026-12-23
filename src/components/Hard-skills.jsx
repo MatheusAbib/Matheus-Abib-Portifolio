@@ -41,19 +41,19 @@ const categories = [
 const SkillItem = ({ item, t }) => {
   const [name, icon, color, translationKey] = item;
   return (
-    <li className="stack-skill" style={{ '--skill-color': color }}>
-      <iconify-icon icon={icon} width="30" height="30" aria-hidden="true" />
+    <li className="inventory-skill" style={{ '--skill-color': color }}>
+      <iconify-icon icon={icon} width="28" height="28" aria-hidden="true" />
       <span>{translationKey ? t(translationKey) : name}</span>
     </li>
   );
 };
 
 const SkillCategory = ({ category, t }) => (
-  <div className={"stack-category stack-"+category.key}>
-    <div className="stack-category-heading">
+  <div className="inventory-category">
+    <div className="inventory-category-heading">
       <h3>{t(category.labelKey)}</h3>
     </div>
-    <ul className="stack-items">
+    <ul className="inventory-items">
       {category.items.map(item => <SkillItem key={item[0]} item={item} t={t} />)}
     </ul>
   </div>
@@ -67,8 +67,8 @@ const HardSkills = () => {
   const { t } = useTranslation();
   return (
     <Section id="skills" className="skills-section" titleKey="tech_title">
-      <div className="stack-list">
-        {[categories[0],categories[1],categories[3],categories[4],categories[2]].map(category => (
+      <div className="skills-inventory">
+        {categories.map(category => (
           <SkillCategory key={category.key} category={category} t={t} />
         ))}
       </div>

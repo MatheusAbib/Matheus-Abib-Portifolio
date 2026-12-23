@@ -42,7 +42,7 @@ const CurriculumDropdown = ({ direction = "up", visible = true, openOnHover = tr
   return (
     <div className={`curriculum-dropdown curriculum-dropdown--${direction}`} ref={dropdownRef}
       onPointerEnter={(event) => {
-        if (openOnHover && visible && event.pointerType === 'mouse') setIsOpen(true);
+        if (openOnHover && visible && window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)').matches && event.pointerType === 'mouse') setIsOpen(true);
       }}
       onPointerLeave={(event) => {
         if (openOnHover && event.pointerType === 'mouse' && !event.currentTarget.querySelector('a:focus')) setIsOpen(false);
@@ -56,7 +56,7 @@ const CurriculumDropdown = ({ direction = "up", visible = true, openOnHover = tr
         type="button"
         className="curriculum-trigger"
         onClick={(event) => {
-          if (openOnHover && event.nativeEvent.pointerType === 'mouse' && event.detail > 0) setIsOpen(true);
+          if (openOnHover && window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)').matches && event.nativeEvent.pointerType === 'mouse' && event.detail > 0) setIsOpen(true);
           else setIsOpen((current) => !current);
         }}
         aria-expanded={isOpen}
@@ -85,4 +85,3 @@ const CurriculumDropdown = ({ direction = "up", visible = true, openOnHover = tr
 };
 
 export default CurriculumDropdown;
-

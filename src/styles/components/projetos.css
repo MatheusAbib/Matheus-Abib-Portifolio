@@ -59,9 +59,12 @@
     color 0.2s ease;
 }
 
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+
 .portfolio-filter:hover {
   color: var(--accent-color);
   border-color: var(--accent-color);
+}
 }
 
 .portfolio-filter.filter-active {
@@ -104,10 +107,13 @@
     color 0.2s ease;
 }
 
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+
 .github-badge:hover {
   background: var(--surface-2);
   border-color: var(--accent-color);
   color: var(--accent-color);
+}
 }
 
 .github-badge .bi-github {
@@ -204,10 +210,13 @@
     color 0.2s ease;
 }
 
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+
 .portfolio-nav-button:hover:not(:disabled) {
   background: var(--accent-color);
   border-color: var(--accent-color);
   color: var(--contrast-color);
+}
 }
 
 .portfolio-nav-button:disabled {
@@ -268,9 +277,11 @@
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
 .portfolio-navigation-sides .portfolio-nav-button:hover:not(:disabled) {
   background: var(--fg);
   color: var(--background-color);
+}
 }
 
 .portfolio-navigation-sides .portfolio-nav-button:disabled {
@@ -507,8 +518,11 @@
     opacity 0.3s ease;
 }
 
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+
 .portfolio-pagination-dot:hover {
   opacity: 0.75;
+}
 }
 
 .portfolio-pagination-dot.is-active {
@@ -644,7 +658,6 @@
   }
 
   .portfolio-carousel-footer {
-    margin-top: 12px;
     justify-content: center;
   }
 
@@ -932,7 +945,8 @@
 .portfolio-view-toggle button[aria-pressed="true"] { background: var(--accent-color); border-color: var(--accent-color); color: var(--contrast-color); }
 .portfolio-view-toggle button:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
 .portfolio-image-error { display: grid; place-items: center; aspect-ratio: 16 / 9; color: var(--fg-muted); font-size: var(--type-caption); }
-@media (hover: hover) and (pointer: fine) { .portfolio-grid .portfolio-slide-inner:hover, .portfolio-mosaic .portfolio-slide-inner:hover, .portfolio-view-toggle button:hover { border-color: var(--accent-color); } }
+@media (hover: hover) and (pointer: fine) { @media (min-width: 769px) and (hover: hover) and (pointer: fine) { .portfolio-grid .portfolio-slide-inner:hover, .portfolio-mosaic .portfolio-slide-inner:hover, .portfolio-view-toggle button:hover { border-color: var(--accent-color); }
+  } }
 @media (max-width: 992px) { .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1100px) { .portfolio-mosaic { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .portfolio-mosaic > article:not(:first-child) .portfolio-project-visual { width: 30%; } }
 @media (max-width: 900px) { .portfolio-mosaic { grid-template-columns: minmax(0, 1fr); } .portfolio-mosaic > article:first-child { grid-row: auto; } .portfolio-mosaic > article:first-child .portfolio-project-visual { flex: none; } .portfolio-highlights { margin-bottom: 32px; } }
@@ -953,12 +967,21 @@
 .portfolio-project-open { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 0; border: 0; background: transparent; color: var(--accent-color); font: inherit; font-size: var(--type-button); font-weight: var(--weight-semibold); text-align: left; cursor: pointer; }
 .portfolio-project-open::after { content: none; }
 .portfolio-slide-inner:focus-within { border-color: var(--accent-color); }
-@media (hover: hover) and (pointer: fine) { .portfolio-slide-inner:hover { border-color: var(--accent-color); } .portfolio-slide-inner:hover .portfolio-project-open i { transform: translateX(3px); } }
+@media (hover: hover) and (pointer: fine) { @media (min-width: 769px) and (hover: hover) and (pointer: fine) { .portfolio-slide-inner:hover { border-color: var(--accent-color); }
+  } @media (min-width: 769px) and (hover: hover) and (pointer: fine) { .portfolio-slide-inner:hover .portfolio-project-open i { transform: translateX(3px); }
+  } }
 .portfolio-project-open i { transition: transform .2s ease; }
 @media (prefers-reduced-motion: reduce) { .portfolio-project-open i { transition: none; } }
 
-.portfolio-section .portfolio-project-image img,
+.portfolio-section .portfolio-project-image img {
+  transform: none !important;
+  scale: 1 !important;
+}
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+
 .portfolio-section .portfolio-slide-inner:hover .portfolio-project-image img {
   transform: none !important;
   scale: 1 !important;
+}
 }

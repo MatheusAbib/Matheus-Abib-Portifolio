@@ -37,7 +37,7 @@ const Publicacao = () => {
     }
   ];
 
-  const [name,subject]=t('publicacao_card_title').split(': ');
+
   const en=language==='en';
   return <section id="publicacao" className="sheet" aria-labelledby="paper-name">
     <SectionLabel sectionId="publicacao"/>
@@ -47,14 +47,23 @@ const Publicacao = () => {
         <a className="acceptance" href={cartaUrl} target="_blank" rel="noreferrer">
           <i className="bi bi-award" aria-hidden="true"/>{en?'Accepted for publication':'Artigo aceito para publicação'}
         </a>
-        <h2 id="paper-name" className="section-title">{name}</h2>
-        <p>{subject && subject.charAt(0).toUpperCase()+subject.slice(1)}.</p>
+        <h2 id="paper-name" className="section-title">
+  {language === 'en' ? 'Between technology' : 'Entre a tecnologia'}
+  <em>{language === 'en' ? 'and care:' : 'e o cuidado:'}</em>
+  <span>{t('publicacao_card_title').split(': ').slice(1).join(': ')}</span>
+</h2>
+        
         <div className="journal"><strong>Revista Perspectiva em Educação, Gestão e Tecnologia</strong><span>Fatec Itapetininga</span></div>
-        <a className="ed-button" href={siteUrl} target="_blank" rel="noreferrer">{t('publicacao_btn_site')} ↗</a>
+        
       </div>
       <div className="paper-visual">
-        <a className="paper-photo" href={siteUrl} target="_blank" rel="noreferrer"><img src="/assets/img/publicacao/artigo-cientifico.png" loading="lazy" alt={t('publicacao_card_title')}/></a>
-        <div className="paper-links">{secondaryLinks.map(link=><a key={link.href} href={link.href} target="_blank" rel="noreferrer"><i className={link.icon} aria-hidden="true"/>{t(link.translationKey)}</a>)}</div>
+        <a className="paper-photo" href={siteUrl} target="_blank" rel="noreferrer"><img src="/assets/img/publicacao/artigo-cientifico.png" loading="lazy" alt={t('publicacao_card_title')}/>
+          <span className="paper-photo-action">
+            <span><i className="bi bi-journal-text" aria-hidden="true"/> {t('publicacao_btn_site')}</span>
+            <i className="bi bi-arrow-up-right" aria-hidden="true"/>
+          </span>
+        </a>
+        <div className="paper-links">{secondaryLinks.map(link=><a key={link.href} href={link.href} target="_blank" rel="noreferrer"><i className={link.icon} aria-hidden="true"/>{t(link.translationKey)}<i className="bi bi-arrow-up-right paper-link-arrow" aria-hidden="true"/></a>)}</div>
       </div>
     </div>
   </section>;

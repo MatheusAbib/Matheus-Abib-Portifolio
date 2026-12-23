@@ -27,6 +27,17 @@ const education = [
   }
 ];
 
+const academicDescriptions = {
+  journey_education_umc: {
+    pt: 'Aprofundamento em engenharia de software, levantamento de requisitos, modelagem de sistemas e metodologias de desenvolvimento, com foco na construção de soluções estruturadas.',
+    en: 'Further studies in software engineering, requirements engineering, system modeling and development methodologies, focusing on structured software solutions.'
+  },
+  journey_education_fatec: {
+    pt: 'Formação voltada à análise, ao desenvolvimento e à manutenção de sistemas, abrangendo programação, bancos de dados, qualidade de software e desenvolvimento de aplicações web.',
+    en: 'Education focused on systems analysis, development and maintenance, covering programming, databases, software quality and web application development.'
+  }
+};
+
 const JourneyTopics = ({ topics }) => {
   const { t } = useTranslation();
 
@@ -47,9 +58,22 @@ const JourneyEntry = ({ entry }) => {
   return (
     <details className={'timeline-row '+(entry.id.startsWith('exp_')?'job-row':'study-row')}><summary>
       <span className="journey-period">{t(`${entry.id}_period`)}</span>
-      <strong><i aria-hidden="true" className={entry.id.startsWith('exp_')?'bi bi-briefcase':'bi bi-mortarboard'}/>{t(`${entry.id}_title`)}</strong>
-      <span className="timeline-role">{t(`${entry.id}_role`)}</span><i aria-hidden="true">+</i></summary>
-      <div className="journey-content" dangerouslySetInnerHTML={{ __html: t(`${entry.id}_text`) }} />
+      <span className="timeline-heading">
+        <strong>
+          <i aria-hidden="true" className={entry.id.startsWith('exp_') ? 'bi bi-briefcase' : 'bi bi-mortarboard'}/>
+          {t(`${entry.id}_title`)}
+        </strong>
+        <span className="timeline-role">{t(`${entry.id}_role`)}</span>
+      </span>
+      <i aria-hidden="true">+</i>
+      </summary>
+      {entry.id.startsWith('exp_') ? (
+        <div className="journey-content" dangerouslySetInnerHTML={{ __html: t(`${entry.id}_text`) }} />
+      ) : (
+        <div className="journey-content">
+          <p>{academicDescriptions[entry.id][language === 'en' ? 'en' : 'pt']}</p>
+        </div>
+      )}
       {topics?.length > 0 && <JourneyTopics topics={topics} />}
     </details>
   );

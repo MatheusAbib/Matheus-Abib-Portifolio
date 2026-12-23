@@ -81,17 +81,25 @@
 }
 
 @media (hover: hover) {
+  @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
   .inventory-category:hover {
     background-color: color-mix(in srgb, var(--category-accent) 9%, transparent);
     border-left-color: var(--category-accent);
   }
+  }
+
+  @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
 
   .inventory-skill:hover {
     background-color: color-mix(in srgb, var(--skill-color) 9%, transparent);
   }
+  }
+
+  @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
 
   .inventory-skill:hover iconify-icon {
     transform: translateY(-3px);
+  }
   }
 }
 
