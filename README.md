@@ -41,7 +41,6 @@ No [catálogo do portfólio](https://matheus-abib-portfolio.netlify.app/#portfol
 | Projeto | Experiência | Acesso |
 | --- | --- | --- |
 | **UNO Arcade** | Jogo em Angular e TypeScript com adversários controlados pelo sistema, cartas exclusivas, torneio eliminatório e classificação de vitórias. | [Deploy ↗](https://matheusabib.github.io/UNO/)<br>[Repositório ↗](https://github.com/MatheusAbib/UNO) |
-| **Jogo da Forca** | Mais de 350 palavras em seis categorias, com três níveis de dificuldade, dicas e classificação local. | [Deploy ↗](https://matheusabib.github.io/Jogo-da-Forca/)<br>[Repositório ↗](https://github.com/MatheusAbib/Jogo-da-Forca) |
 | **Tocador de Música** | Biblioteca de artistas e álbuns, listas de reprodução, favoritos e visualizador de áudio em uma interface inspirada nos anos 2000. | [Deploy ↗](https://vintagemusicplayery2k.vercel.app/)<br>[Repositório ↗](https://github.com/MatheusAbib/Tocador-de-Musica) |
 
 ### Design e análise de dados
@@ -133,18 +132,6 @@ Este repositório contém o código do meu portfólio pessoal, desenvolvido em *
 - Navegação entre seções com Lenis e atalhos para projetos, certificados e publicação.
 - Galerias com ampliação de imagens e navegação lateral que acompanha a leitura de cada projeto.
 - Componentes compartilhados para painéis, etiquetas, seleção de currículos e visualização de imagens.
-
-### Estrutura do código
-
-| Diretório | Conteúdo |
-| --- | --- |
-| [src/components](src/components) | Seções da página e componentes da interface |
-| [src/components/projects](src/components/projects) | Catálogo, filtros, galerias e detalhes dos projetos |
-| [src/components/shared](src/components/shared) | Componentes reutilizados entre seções |
-| [src/hooks](src/hooks) | Tradução, rolagem, navegação e zoom |
-| [src/styles](src/styles) | Estilos globais, variáveis de tema e estilos por componente |
-| [src/utils/translations.js](src/utils/translations.js) | Textos em português e inglês |
-| [public/assets](public/assets) | Currículos e imagens do portfólio |
 
 ---
 
