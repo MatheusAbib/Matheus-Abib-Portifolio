@@ -1,4 +1,5 @@
 .section.section.publicacao-section {
+  position: relative;
   isolation: isolate;
 }
 
@@ -485,5 +486,27 @@
   .publicacao-section *::before,
   .publicacao-section *::after {
     transition: none !important;
+  }
+}
+
+.publicacao-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--section-decoration) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--section-decoration) 1px, transparent 1px);
+  background-size: 80px 80px;
+  background-position: center top;
+  background-repeat: repeat round;
+  box-shadow: inset 0 -1px 0 var(--section-decoration);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .publicacao-section::before {
+    background-size: 48px 48px;
   }
 }

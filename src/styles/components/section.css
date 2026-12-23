@@ -16,6 +16,7 @@
 #skills, .skills-section, .hard-skills-section {
   --section-tone: #777777;
   --section-dark: #252525;
+  background-color: color-mix(in srgb, var(--background-color) 92%, #73794e 8%);
 }
 
 #publicacao, .publicacao-section {

@@ -4,23 +4,11 @@
 
 .portfolio-section {
   --project-badge-color: #bd8e6d;
+  background-color: color-mix(in srgb, var(--background-color) 95%, var(--fg) 5%);
   color: var(--fg);
   isolation: isolate;
 }
 
-.portfolio-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(to right, var(--section-decoration) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--section-decoration) 1px, transparent 1px);
-  background-size: 80px 80px;
-  background-position: center top;
-  opacity: 0.3;
-  pointer-events: none;
-}
 
 .portfolio-controls {
   display: flex;
@@ -660,9 +648,6 @@
     justify-content: center;
   }
 
-  .portfolio-section::before {
-    background-size: 48px 48px;
-  }
 
   .portfolio-controls {
     align-items: flex-start;

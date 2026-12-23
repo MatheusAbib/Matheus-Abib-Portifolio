@@ -1,5 +1,5 @@
 const figmaPowerBi = {
-  "logo": "/assets/img/portfolio/figma-powerbi/logo.webp",
+  "logo": "/assets/img/favicon.png?v=2",
   "order": [
     "gallery",
     "overview",
