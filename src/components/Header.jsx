@@ -5,14 +5,20 @@ import CurriculumDropdown, { CURRICULA } from './shared/CurriculumDropdown';
 
 const NAV_ITEMS = [
   { id: 'sobre-mim', textKey: 'menu_about' },
-  { id: 'journey', textKey: 'menu_methodologies' },
   { id: 'portfolio', textKey: 'menu_projects' },
+  { id: 'journey', textKey: 'menu_methodologies' },
   { id: 'skills', textKey: 'menu_skills' },
   { id: 'publicacao', textKey: 'menu_publicacao' },
   { id: 'form-section', textKey: 'menu_contact' }
 ];
 
-const Header = () => {
+export function ThemeSwitch({theme}) {
+  const {language}=useTranslation();
+  const label=language==='en' ? (theme.dark?'Light mode':'Dark mode') : (theme.dark?'Modo claro':'Modo escuro');
+  return <button type="button" className="tone-switch" aria-label={label} title={label} onClick={theme.toggle}><i aria-hidden="true" className={theme.dark?'bi bi-sun':'bi bi-moon-stars'} /></button>;
+}
+
+const Header = ({theme}) => {
   const { t, toggleLanguage, language } = useTranslation();
 
   const [scrolled, setScrolled] = useState(false);
@@ -178,6 +184,7 @@ const Header = () => {
           </nav>
 
           <div className="header-actions">
+            <ThemeSwitch theme={theme} />
             <CurriculumDropdown openOnHover direction="down" visible={scrolled && !mobileNavActive} />
 
             <button
@@ -303,3 +310,4 @@ const Header = () => {
 };
 
 export default Header;
+

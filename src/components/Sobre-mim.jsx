@@ -1,98 +1,29 @@
+import SectionLabel from '../services/SectionLabel';
 import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import Section from './shared/Section';
-import Panel from './shared/Panel';
-import Badge, { BadgeGroup } from './shared/Badge';
 
-const Biography = () => {
-  const { t, translateHTML } = useTranslation();
-  
-  const topics = [
-    { key: 'hero_desc_1', label: t('profile_experience') },
-    { key: 'hero_desc_2', label: t('profile_education') },
-    { key: 'hero_desc_3', label: t('profile_skills') }
-  ];
+export default function About(){
+  const {language,t}=useTranslation();
+  const en=language==='en';
+  return <section id="sobre-mim" className="sheet" aria-labelledby="story">
+    <SectionLabel sectionId="sobre-mim"/>
+    <div className="ed-wrap">
 
-  return (
-    <div className="about-biography">
-      {topics.map(({ key, label }) => (
-        <div className="about-topic" key={key}>
-          <h3>
-            {label}
-          </h3>
-          <p dangerouslySetInnerHTML={translateHTML(key)} />
+      <h2 id="story" className="section-title">{en?'Before I design a screen, I want to understand ':'Antes de desenhar uma tela, quero entender '}<em>{en?'who will use it.':'quem vai usar.'}</em></h2>
+      <div className="bio">
+        <div>
+          <p>{en?'I started at BootComp, helping customers configure chatbots and testing their conversations. That experience taught me to look at software from the perspective of the person trying to get something done.':'Comecei na BootComp, onde ajudava clientes a configurar chatbots e testava os fluxos de atendimento. Foi ali que aprendi a olhar para um sistema pela perspectiva de quem precisa resolver um problema com ele.'}</p>
+          <p>{en?'Today I work as a software development intern at Mogi das Cruzes City Hall. I meet with teams across municipal departments, map their processes and build web applications with Angular and Spring Boot. I also investigate reported issues and test fixes.':'Hoje, no estágio em desenvolvimento na Prefeitura de Mogi das Cruzes, converso com equipes de diferentes secretarias, mapeio processos e desenvolvo aplicações com Angular e Spring Boot. Também investigo falhas relatadas pelos servidores e testo as correções.'}</p>
+          <p>{en?'I graduated in Systems Analysis and Development at Fatec and now study Software Engineering at UMC. In my own projects, I use React to build management tools like Imperatore. For Florenza, I combined Vue and AI to identify plants from photos.':'Sou formado em Análise e Desenvolvimento de Sistemas pela Fatec e curso Engenharia de Software na UMC. Nos meus projetos, uso React para criar sistemas de gestão como o Imperatore. No Florenza, combinei Vue e inteligência artificial para identificar plantas por foto.'}</p>
         </div>
-      ))}
-    </div>
-  );
-};
-
-const ProfileGroup = ({ icon, title, children }) => (
-  <div className="about-profile-group">
-    <dt>
-      <span className="about-profile-icon" aria-hidden="true">
-        <i className={`bi ${icon}`} />
-      </span>
-      {title}
-    </dt>
-    {children}
-  </div>
-);
-
-const AboutProfile = () => {
-  const { t } = useTranslation();
-  
-  const modalities = [t('profile_remote'), t('profile_hybrid'), t('profile_onsite')];
-  const mobility = [t('profile_travel'), t('profile_relocation')];
-  const languages = [
-    [t('profile_portuguese'), t('profile_native')],
-    [t('profile_english'), t('profile_advanced')],
-    [t('profile_italian'), t('profile_beginner')]
-  ];
-
-  return (
-    <Panel as="aside" className="about-profile" aria-labelledby="about-profile-title" title={t('profile_summary')} titleId="about-profile-title">
-      <dl className="about-profile-list">
-        <ProfileGroup icon="bi-geo-alt" title={t('profile_location')}>
-          <dd>Mogi das Cruzes, SP</dd>
-        </ProfileGroup>
-        <ProfileGroup icon="bi-briefcase" title={t('profile_availability')}>
-          <dd className="about-profile-availability">
-            <BadgeGroup color="var(--accent-color)">
-              {modalities.map(item => <Badge key={item}>{item}</Badge>)}
-            </BadgeGroup>
-            <ul className="about-profile-mobility">
-              {mobility.map(item => (
-                <li key={item}><i className="bi bi-check2" aria-hidden="true" /><span>{item}</span></li>
-              ))}
-            </ul>
-          </dd>
-        </ProfileGroup>
-        <ProfileGroup icon="bi-translate" title={t('profile_languages')}>
-          <dd>
-            <ul className="about-profile-languages">
-              {languages.map(([name, level]) => (
-                <li key={name}><span>{name}</span><small>{level}</small></li>
-              ))}
-            </ul>
-          </dd>
-        </ProfileGroup>
-      </dl>
-    </Panel>
-  );
-};
-
-const SobreMim = () => {
-  return (
-    <Section id="sobre-mim" className="sobre-mim" titleKey="about_title">
-      <div className="about-layout">
-        <div className="about-introduction">
-          <Biography />
-        </div>
-        <AboutProfile />
+        <aside className="profile-facts">
+          <div><i className="bi bi-geo-alt" aria-hidden="true"/><div><strong>{t('profile_location')}</strong><span>Mogi das Cruzes, SP</span></div></div>
+          <div><i className="bi bi-briefcase" aria-hidden="true"/><div><strong>{t('profile_availability')}</strong><span>{en?'On-site, hybrid or remote':'Presencial, híbrido ou remoto'}</span><span>{en?'Open to travel and relocation':'Disponível para viagens e mudança'}</span></div></div>
+          <div><i className="bi bi-translate" aria-hidden="true"/><div><strong>{t('profile_languages')}</strong>
+            <dl>{[[en?'Portuguese':'Português',en?'Native':'Nativo'],[en?'English':'Inglês','C1'],[en?'Italian':'Italiano','A2']].map(([name,level])=><div key={name}><dt>{name}</dt><dd>{level}</dd></div>)}</dl>
+          </div></div>
+        </aside>
       </div>
-    </Section>
-  );
-};
-
-export default SobreMim;
+    </div>
+  </section>;
+}

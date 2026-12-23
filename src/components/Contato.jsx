@@ -1,8 +1,7 @@
+import SectionLabel from '../services/SectionLabel';
 import { createPortal } from 'react-dom';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import Section from './shared/Section';
-import Panel from './shared/Panel';
 
 const initialFormData = {
   name: '',
@@ -21,7 +20,9 @@ const initialFieldErrors = {
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const ContactForm = () => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+  const en=language==='en';
+  const modal=useRef(null);
 
   const [formData, setFormData] = useState(initialFormData);
   const [fieldErrors, setFieldErrors] = useState(initialFieldErrors);
@@ -212,63 +213,6 @@ const ContactForm = () => {
     }
   ];
 
-  const renderContactLink = (contact) => {
-    const content = (
-      <>
-        <span className="contact-link-icon">
-          <i className={contact.icon} aria-hidden="true"></i>
-        </span>
-
-        <span className="contact-link-content">
-          <span className="contact-link-label">
-            {contact.label}
-          </span>
-
-          <strong className="contact-link-value">
-            {contact.value}
-          </strong>
-        </span>
-
-        <span className="contact-link-arrow">
-          <i
-            className={
-              contact.action
-                ? 'bi bi-copy'
-                : 'bi bi-arrow-up-right'
-            }
-            aria-hidden="true"
-          ></i>
-        </span>
-      </>
-    );
-
-    if (contact.action) {
-      return (
-        <button
-          key={contact.id}
-          type="button"
-          className={`contact-link contact-link-${contact.id}`}
-          onClick={contact.action}
-          aria-label={t('contact_copy_email')}
-        >
-          {content}
-        </button>
-      );
-    }
-
-    return (
-      <a
-        key={contact.id}
-        href={contact.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`contact-link contact-link-${contact.id}`}
-      >
-        {content}
-      </a>
-    );
-  };
-
   const renderFieldError = (field) => {
     if (!fieldErrors[field]) {
       return null;
@@ -308,26 +252,25 @@ const ContactForm = () => {
   );
 
   return (
-    <Section
-      id="form-section"
-      className="contact-section"
-      titleKey="contact_section_title"
-      afterContent={overlay ? createPortal(overlay, document.body) : null}
-    >
-      
-      <div
-        className="contact-wrapper"
-        data-aos-delay="100"
-      >
-        <Panel as="aside" className="contact-panel contact-channels-panel" title={t('contact_info_title')}><div className="contact-info">
-          
+    <section id="form-section" className="sheet contact-section" aria-labelledby="invitation">
+    <SectionLabel sectionId="form-section"/>
+      <div className="ed-wrap">
 
-          <div className="contact-info-links">
-            {contactLinks.map(renderContactLink)}
-          </div>
-        </div></Panel>
-
-        <Panel className="contact-panel contact-message-panel" title={t('contact_form_title')}><div className="contact-form-container">
+        <h2 id="invitation" className="section-title">{en?'Let’s ':'Vamos '}<em>{en?'talk.':'conversar?'}</em></h2>
+        <p>{en?'Hiring a developer, building a project together or looking to talk through an idea? Tell me what you have in mind.':'Quer me contratar, desenvolver um projeto comigo ou conversar sobre uma ideia? Me conte o que você tem em mente.'}</p>
+        <div className="mail-line"><a href="mailto:matheus.abib.ma@gmail.com">matheus.abib.ma@gmail.com</a>
+          <button type="button" onClick={copyEmail} aria-label={t('contact_copy_email')}><i className="bi bi-copy"/></button>
+        </div>
+        <div className="contact-links-ed">{contactLinks.filter(item=>item.href).map(item=><a key={item.id} href={item.href} target="_blank" rel="noreferrer"><i aria-hidden="true" className={item.icon}/> {item.label} <i className="bi bi-arrow-up-right" aria-hidden="true"/></a>)}</div>
+        <button type="button" className="ed-button" onClick={()=>modal.current.showModal()}>{en?'Send a message':'Enviar mensagem'} ↗</button>
+      </div>
+      {overlay && createPortal(overlay,document.body)}
+      <dialog ref={modal} className="message-box" aria-labelledby="message-heading" data-lenis-prevent="" onClick={e=>{if(e.target===e.currentTarget)e.currentTarget.close()}}>
+        <div className="message-inner"><div className="message-title"><div><span className="mail-stamp"><i className="bi bi-envelope-paper" aria-hidden="true"/>Matheus Abib</span>
+          <h3 id="message-heading">{en?'Write to me':'Me mande uma mensagem'}</h3></div>
+        <button type="button" aria-label={en?'Close':'Fechar'} onClick={()=>modal.current.close()}>×</button></div>
+        <p className="mail-hint">{en?'Tell me about the role or project and where I can reach you.':'Conte um pouco sobre a vaga ou o projeto e deixe um e-mail para eu responder.'}</p>
+        <div className="contact-form-container">
           
           <form
             id="emailForm"
@@ -551,10 +494,10 @@ const ContactForm = () => {
             )}
           </form>
         </div>
-        </Panel>
-      </div>
-    </Section>
+        </div></dialog>
+    </section>
   );
 };
 
 export default ContactForm;
+

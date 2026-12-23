@@ -14,9 +14,9 @@ export default function Flow(){
     mm.add('(prefers-reduced-motion: no-preference)',()=>{
       
       const section=document.querySelector('#portfolio');
-      if(section) gsap.fromTo(section,{'--edge':'13%','--curve':'40px'},{
-        '--edge':'0%','--curve':'0px',ease:'none',
-        scrollTrigger:{trigger:section,start:'top bottom',end:'top 8%',scrub:.35}
+      if(section) gsap.fromTo(section,{'--edge':'11%','--curve':'32px','--work-scale':.78,'--work-top':'32px'},{
+        '--edge':'0%','--curve':'0px','--work-scale':1,'--work-top':'0px',ease:'none',
+        scrollTrigger:{trigger:section,start:'top bottom',end:()=> 'top '+((document.getElementById('header')?.offsetHeight || 80)+32)+'px',scrub:true,invalidateOnRefresh:true}
       });
       document.querySelectorAll('.section-title').forEach(el=>{
         gsap.from(el,{
@@ -33,17 +33,18 @@ export default function Flow(){
         });
       });
 
-      for(const row of document.querySelectorAll('.inventory-items')){
-        gsap.from(row.children,{y:18,opacity:0,duration:.46,stagger:.065,ease:'power2.out',
-          scrollTrigger:{trigger:row,start:'top 94%',once:true}});
-      }
-      gsap.from('.hero-role,.hero-introduction h1,.hero-details,.hero-stats',{
+      gsap.from('.intro-copy > *',{
         y:17,opacity:0,stagger:.085,duration:.65,ease:'power3.out',clearProps:'opacity,transform'});
       
     });
-    const observer=new ResizeObserver(()=>ScrollTrigger.refresh());
+    let frame;
+    const observer=new ResizeObserver(()=>{
+      cancelAnimationFrame(frame);
+      frame=requestAnimationFrame(()=>ScrollTrigger.refresh());
+    });
     observer.observe(document.querySelector('main'));
-    return ()=>{observer.disconnect();mm.revert()};
+    return ()=>{observer.disconnect();cancelAnimationFrame(frame);mm.revert()};
   },[language]);
   return null;
 }
+

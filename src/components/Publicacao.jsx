@@ -1,10 +1,11 @@
+import SectionLabel from '../services/SectionLabel';
 import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import Section from './shared/Section';
-import Panel from './shared/Panel';
+
+
 
 const Publicacao = () => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
 
   const pdfUrl =
     'https://matheusabib.github.io/ArtigoCientifico-Saude-Digital/docs/Artigo-Cientifico.pdf';
@@ -36,120 +37,26 @@ const Publicacao = () => {
     }
   ];
 
-  return (
-    <Section id="publicacao" className="publicacao-section" titleKey="publicacao_title">
-      <Panel
-        as="article"
-        title="Revista Perspectiva"
-        className="publicacao-card"
-        data-aos-delay="100"
-      >
-        <div className="publicacao-content">
-          <div className="publicacao-text">
-            <div className="publicacao-heading">
-              <div className="publicacao-badge">
-                <i
-                  className="bi bi-check-circle"
-                  aria-hidden="true"
-                ></i>
-
-                <span data-translate="publicacao_badge">
-                  {t('publicacao_badge')}
-                </span>
-              </div>
-
-              <h3
-                className="publicacao-card-title"
-                data-translate="publicacao_card_title"
-              >
-                {t('publicacao_card_title')}
-              </h3>
-
-              <p
-                className="publicacao-card-desc"
-                data-translate="publicacao_card_desc"
-              >
-                {t('publicacao_card_desc')}
-              </p>
-            </div>
-
-            <div className="publicacao-actions">
-
-              <div className="publicacao-secondary-actions">
-                {secondaryLinks.map((link) => (
-                  <a
-                    key={link.translationKey}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="pub-btn pub-btn-secondary"
-                  >
-                    <i
-                      className={link.icon}
-                      aria-hidden="true"
-                    ></i>
-
-                    <span data-translate={link.translationKey}>
-                      {t(link.translationKey)}
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="publicacao-meta">
-              <div className="publicacao-meta-icon">
-                <i
-                  className="bi bi-building"
-                  aria-hidden="true"
-                ></i>
-              </div>
-
-              <span data-translate="publicacao_meta">
-                {t('publicacao_meta')}
-              </span>
-            </div>
-          </div>
-
-          <div className="publicacao-visual">
-            <a
-              href={siteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="publicacao-preview"
-              aria-label={t('publicacao_btn_site')}
-            >
-              <div className="publicacao-preview-image">
-                <img
-                  src="/assets/img/publicacao/artigo-cientifico.png"
-                  alt={t('publicacao_card_title')}
-                  loading="lazy"
-                />
-              </div>
-
-              <div className="publicacao-preview-footer">
-                <div className="publicacao-preview-label">
-                  <i
-                    className="bi bi-file-earmark-text"
-                    aria-hidden="true"
-                  ></i>
-
-                  <span data-translate="publicacao_btn_site">{t('publicacao_btn_site')}</span>
-                </div>
-
-                <span className="publicacao-preview-link">
-                  <i
-                    className="bi bi-arrow-up-right"
-                    aria-hidden="true"
-                  ></i>
-                </span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </Panel>
-    </Section>
-  );
+  const [name,subject]=t('publicacao_card_title').split(': ');
+  const en=language==='en';
+  return <section id="publicacao" className="sheet" aria-labelledby="paper-name">
+    <SectionLabel sectionId="publicacao"/>
+    <div className="section-waves-enhanced" aria-hidden="true"/>
+    <div className="ed-wrap paper-layout">
+      <div>
+        <a className="acceptance" href={cartaUrl} target="_blank" rel="noreferrer">
+          <i className="bi bi-award" aria-hidden="true"/>{en?'Accepted for publication':'Artigo aceito para publicação'}
+        </a>
+        <h2 id="paper-name" className="section-title">{name}</h2>
+        <p>{subject && subject.charAt(0).toUpperCase()+subject.slice(1)}.</p>
+        <div className="journal"><strong>Revista Perspectiva em Educação, Gestão e Tecnologia</strong><span>Fatec Itapetininga</span></div>
+        <a className="ed-button" href={siteUrl} target="_blank" rel="noreferrer">{t('publicacao_btn_site')} ↗</a>
+      </div>
+      <div className="paper-visual">
+        <a className="paper-photo" href={siteUrl} target="_blank" rel="noreferrer"><img src="/assets/img/publicacao/artigo-cientifico.png" loading="lazy" alt={t('publicacao_card_title')}/></a>
+        <div className="paper-links">{secondaryLinks.map(link=><a key={link.href} href={link.href} target="_blank" rel="noreferrer"><i className={link.icon} aria-hidden="true"/>{t(link.translationKey)}</a>)}</div>
+      </div>
+    </div>
+  </section>;
 };
-
 export default Publicacao;

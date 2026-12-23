@@ -1,71 +1,28 @@
-import { useSectionNavigation } from '../hooks/useSectionNavigation';
-import { createPortal } from 'react-dom';
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
+import { useSectionNavigation } from '../hooks/useSectionNavigation';
 import CurriculumDropdown from './shared/CurriculumDropdown';
 
-const socialLinks = [
-  { name: 'GitHub', icon: 'bi bi-github', href: 'https://github.com/MatheusAbib', tooltip: '/MatheusAbib' },
-  { name: 'LinkedIn', icon: 'bi bi-linkedin', href: 'https://www.linkedin.com/in/matheusabib/', tooltip: '/in/matheusabib' },
-  { name: 'WhatsApp', icon: 'bi bi-whatsapp', href: 'https://wa.me/5511975072008', tooltip: '(11) 97507-2008' }
-];
-
-const Footer = () => {
-  const scrollToSection = useSectionNavigation();
-  const { t } = useTranslation();
-  const [showNotification, setShowNotification] = useState(false);
-  const notificationTimeoutRef = useRef(null);
-  const emailLabel = t('footer_copy_email');
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText('matheus.abib.ma@gmail.com');
-      setShowNotification(true);
-      clearTimeout(notificationTimeoutRef.current);
-      notificationTimeoutRef.current = setTimeout(() => setShowNotification(false), 5000);
-    } catch {
-      window.location.href = 'mailto:matheus.abib.ma@gmail.com';
-    }
-  };
-
-  useEffect(() => () => clearTimeout(notificationTimeoutRef.current), []);
-
-  return (
-    <footer id="footer" className="footer">
-      <div className="container">
-        <div className="footer-grid">
-          <div className="footer-about">
-            <h2 className="footer-name">Matheus Abib</h2>
-            <p className="footer-role">{t('hero_role')}</p>
-            <p className="footer-location"><i className="bi bi-geo-alt" aria-hidden="true" />{t('footer_location')}</p>
-            <span className="footer-signature" aria-hidden="true" />
-          </div>
-          <div className="footer-actions">
-            <div className="footer-socials">
-              {socialLinks.map(social => (
-                <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" className="footer-social-link" data-tooltip={social.tooltip} aria-label={social.name} title={social.name}>
-                  <i className={social.icon} aria-hidden="true" />
-                </a>
-              ))}
-              <button type="button" className="footer-social-link" onClick={copyEmail} data-tooltip="matheus.abib.ma@gmail.com" aria-label={emailLabel} title={emailLabel}>
-                <i className="bi bi-envelope" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="footer-buttons">
-              <CurriculumDropdown direction="up" />
-            </div>
-          </div>
+export default function Footer(){
+  const {language,t}=useTranslation();
+  const go=useSectionNavigation();
+  const en=language==='en';
+  return <footer id="footer" className="signature">
+    <div className="ed-wrap">
+      <div className="signature-main">
+        <div><button className="signature-name" type="button" onClick={()=>go('hero')}>Matheus <em>Abib</em></button>
+          <p>{en?'Full-stack developer':'Desenvolvedor Full Stack'} · Mogi das Cruzes, SP</p>
         </div>
-        <div className="footer-bottom-content">
-          <p>{t('footer_copyright').replace(/2026/, String(new Date().getFullYear()))}</p>
-          <button type="button" className="footer-back-top" onClick={() => scrollToSection("hero")}>
-            {t('footer_back_to_top')}<i className="bi bi-arrow-up" aria-hidden="true" />
-          </button>
-        </div>
+        <nav aria-label={en?'Footer':'Rodapé'}>
+          {[['sobre-mim','menu_about'],['portfolio','menu_projects'],['journey','menu_methodologies'],['form-section','menu_contact']].map(([id,key])=>
+            <a key={id} href={'#'+id} onClick={event=>{event.preventDefault();go(id)}}>{t(key)}</a>)}
+        </nav>
+        <CurriculumDropdown direction="up"/>
       </div>
-      {showNotification && createPortal(<div className="portfolio-email-toast show" role="status" aria-live="polite"><i className="bi bi-check-circle-fill" aria-hidden="true" /><span>{t('email_copied')}</span></div>, document.body)}
-    </footer>
-  );
-};
-
-export default Footer;
+      <div className="signature-base"><span>© {new Date().getFullYear()} Matheus Bilitardo Abib</span>
+        <div>{[['github','GitHub','https://github.com/MatheusAbib'],['linkedin','LinkedIn','https://www.linkedin.com/in/matheusabib/'],['whatsapp','WhatsApp','https://wa.me/5511975072008']].map(([icon,name,url])=>
+          <a key={icon} aria-label={name} href={url} target="_blank" rel="noreferrer"><i className={'bi bi-'+icon} aria-hidden="true"/></a>)}</div>
+      </div>
+    </div>
+  </footer>;
+}

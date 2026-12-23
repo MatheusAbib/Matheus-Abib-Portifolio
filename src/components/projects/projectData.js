@@ -155,20 +155,7 @@ const projectList = [
     tags: ['HTML', 'CSS', 'JavaScript'],
     priority: 2
   },
-  {
-    id: 10,
-    title: 'Bloco de Notas',
-    title_key: 'project_notas',
-    description_key: 'project_notas_desc',
-    category: 'Ferramenta',
-    filter: 'motion',
-    stack: 'frontend-only',
-    image: '/assets/img/portfolio/bloco-de-notas/principal.png',
-    github: 'https://github.com/MatheusAbib/Bloco-de-Notas',
-    live: 'https://matheusabib.github.io/Bloco-de-Notas/',
-    tags: ['HTML', 'CSS', 'JavaScript'],
-    priority: 2
-  },
+
   {
     id: 12,
     title: 'Tocador de Música',
@@ -220,3 +207,4 @@ export const CATEGORY_KEYS = {
   Links: 'category_links',
   Sistema: 'category_system'
 };
+

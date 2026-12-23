@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import { getFatecSkills } from '../utils/fatecSkills';
 import { CertificateButton } from './Certificados';
 import { useTranslation } from '../hooks/useTranslation';
 import Section from './shared/Section';
 import Badge, { BadgeGroup } from './shared/Badge';
-import Panel from './shared/Panel';
+
 
 const experiences = [
   { id: 'exp_2', active: true },
@@ -44,42 +45,25 @@ const JourneyEntry = ({ entry }) => {
     : entry.topics;
 
   return (
-    <article className={`journey-entry${entry.active ? ' journey-entry-active' : ''}`}>
+    <details className={'timeline-row '+(entry.id.startsWith('exp_')?'job-row':'study-row')}><summary>
       <span className="journey-period">{t(`${entry.id}_period`)}</span>
-      <h4>{t(`${entry.id}_title`)}</h4>
-      <p className="journey-role">{t(`${entry.id}_role`)}</p>
+      <strong><i aria-hidden="true" className={entry.id.startsWith('exp_')?'bi bi-briefcase':'bi bi-mortarboard'}/>{t(`${entry.id}_title`)}</strong>
+      <span className="timeline-role">{t(`${entry.id}_role`)}</span><i aria-hidden="true">+</i></summary>
       <div className="journey-content" dangerouslySetInnerHTML={{ __html: t(`${entry.id}_text`) }} />
       {topics?.length > 0 && <JourneyTopics topics={topics} />}
-    </article>
+    </details>
   );
 };
 
-const JourneyColumn = ({ titleKey, entries, type }) => {
-  const { t } = useTranslation();
-
-  return (
-    <Panel className={`journey-column journey-column-${type}`} data-aos="fade-up" title={t(titleKey)}>
-      <div className="journey-column-body">
-        <div className="journey-entries">
-          {entries.map(entry => <JourneyEntry key={entry.id} entry={entry} />)}
-        </div>
-      </div>
-    </Panel>
-  );
-};
-
-const Journey = ({ onCertificates }) => (
-  <Section id="journey" className="journey-section" titleKey="journey_title" decoration={<div className="section-waves-enhanced" aria-hidden="true" />}>
-    <div className="journey-layout">
-      <JourneyColumn titleKey="journey_work" entries={experiences} type="work" />
-      <JourneyColumn titleKey="journey_education" entries={education} type="education" />
-      {onCertificates && (
-        <div className="journey-cert-footer" data-aos="fade-up">
-          <CertificateButton onClick={onCertificates} />
-        </div>
-      )}
+export default function Journey({onCertificates}){
+  const {t}=useTranslation();
+  const [study,setStudy]=useState(false);
+  return <Section id="journey" className="timeline" titleKey="journey_title">
+    <div className="line-switch">
+      <button type="button" aria-pressed={!study} onClick={()=>setStudy(false)}>{t('journey_work')}</button>
+      <button type="button" aria-pressed={study} onClick={()=>setStudy(true)}>{t('journey_education')}</button>
     </div>
-  </Section>
-);
-
-export default Journey;
+    {(study?education:experiences).map(entry=><JourneyEntry key={entry.id} entry={entry}/>)}
+    <div className="credentials"><CertificateButton onClick={onCertificates}/></div>
+  </Section>;
+}

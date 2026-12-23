@@ -7,7 +7,7 @@ export const CURRICULA = [
   { key: 'cv_english', href: '/assets/CV/matheus_abib_resume.pdf', icon: 'bi-globe2' }
 ];
 
-const CurriculumDropdown = ({ direction = "up", visible = true, openOnHover = false }) => {
+const CurriculumDropdown = ({ direction = "up", visible = true, openOnHover = true }) => {
   const { t, language } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const optionsId = useId();
@@ -85,3 +85,4 @@ const CurriculumDropdown = ({ direction = "up", visible = true, openOnHover = fa
 };
 
 export default CurriculumDropdown;
+

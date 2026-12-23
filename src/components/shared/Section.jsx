@@ -6,19 +6,24 @@ const Section = ({ id, className, titleKey, children, decoration, afterContent }
   const { t } = useTranslation();
   const titleId = `${id}-title`;
 
-  return (
-    <section id={id} className={`section ${className}`} aria-labelledby={titleId}>
-      {decoration}
+  const content = <>
       <div className="container section-container">
         <div className="section-heading">
-          <SectionLabel sectionId={id} />
-          <h2 id={titleId} className="section-title" data-aos="fade">{t(titleKey)}</h2>
+
+          <h2 id={titleId} className="section-title">{t(titleKey)}</h2>
         </div>
         {children}
       </div>
       {afterContent}
+  </>;
+  return (
+    <section id={id} className={`section ${className}`} aria-labelledby={titleId}>
+      {decoration}
+      <SectionLabel sectionId={id} />
+      {id==='portfolio'?<div className="work-stage">{content}</div>:content}
     </section>
   );
 };
 
 export default Section;
+

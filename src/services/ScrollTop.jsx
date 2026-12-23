@@ -1,57 +1,26 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from '../hooks/useTranslation';
+import { useSectionNavigation } from '../hooks/useSectionNavigation';
 
-const ScrollTop = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const toggleVisibility = () => {
-      const sobreSection = document.querySelector('.how-we-work');
-
-      if (sobreSection) {
-        const sobreTop = sobreSection.offsetTop;
-        const scrollPosition = window.pageYOffset;
-        const sobreVisible = scrollPosition >= sobreTop - 200;
-        
-        setIsVisible(sobreVisible);
-      }
-    };
-
-    const handleMobileMenuChange = () => {
-      const isMenuOpen = document.body.classList.contains('mobile-nav-active');
-      setIsMobileMenuOpen(isMenuOpen);
-    };
-
-    const observer = new MutationObserver(handleMobileMenuChange);
-    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-
-    window.addEventListener('scroll', toggleVisibility);
-    toggleVisibility();
-
-    return () => {
-      window.removeEventListener('scroll', toggleVisibility);
+export default function ScrollTop(){
+  const [show,setShow]=useState(false);
+  const {t}=useTranslation();
+  const go=useSectionNavigation();
+  useEffect(()=>{
+    const about=document.getElementById('sobre-mim');
+    if(!about) return;
+    const check=()=>setShow(about.getBoundingClientRect().bottom <= (document.getElementById('header')?.offsetHeight || 80)+28);
+    const observer=new ResizeObserver(check);
+    observer.observe(document.querySelector('main'));
+    window.addEventListener('scroll',check,{passive:true});
+    window.addEventListener('resize',check);
+    check();
+    return ()=>{
       observer.disconnect();
+      window.removeEventListener('scroll',check);
+      window.removeEventListener('resize',check);
     };
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
-
-  if (!isVisible || isMobileMenuOpen) return null;
-
-  return (
-    <button type="button" 
-      id="scroll-top" 
-      className="scroll-top d-flex align-items-center justify-content-center active"
-      onClick={scrollToTop}
-    >
-      <i className="bi bi-arrow-up-short"></i>
-    </button>
-  );
-};
-
-export default ScrollTop;
+  },[]);
+  if(!show) return null;
+  return <button type="button" className="back-home" onClick={()=>go('hero')} title={t('footer_back_to_top')} aria-label={t('footer_back_to_top')}><i className="bi bi-arrow-up" aria-hidden="true"/></button>;
+}

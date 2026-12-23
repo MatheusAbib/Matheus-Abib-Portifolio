@@ -19,11 +19,11 @@ export default function Portfolio() {
   const [showAll, setShowAll] = useState(false);
   const [isCollapsing, setIsCollapsing] = useState(false);
   const [view, setViewState] = useState(() => {
-    try { return localStorage.getItem('portfolio-project-view') === 'carousel' ? 'carousel' : 'grid'; } catch { return 'grid'; }
+    try { return localStorage.getItem('abib-edition-view') === 'carousel' ? 'carousel' : 'grid'; } catch { return 'grid'; }
   });
   const setView = mode => {
     setViewState(mode);
-    try { localStorage.setItem('portfolio-project-view', mode); } catch {}
+    try { localStorage.setItem('abib-edition-view', mode); } catch {}
   };
   const projects = activeFilter === '*' ? PROJECTS : PROJECTS.filter(project => project.filter === activeFilter);
   const canExpand = activeFilter === '*' && projects.length > 6;
@@ -59,3 +59,4 @@ export default function Portfolio() {
     </>}
   </Section>{selected && <ProjectPreview project={selected} onClose={() => setSelected(null)} />}</>;
 }
+

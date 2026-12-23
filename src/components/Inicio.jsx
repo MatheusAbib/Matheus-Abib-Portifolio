@@ -1,3 +1,5 @@
+import SectionLabel from '../services/SectionLabel';
+import { ThemeSwitch } from './Header';
 import { useSectionNavigation } from '../hooks/useSectionNavigation';
 import { PROJECTS } from './projects/projectData';
 import { technologyCount } from './Hard-skills';
@@ -172,7 +174,7 @@ const translateY =
         });
       }
 
-      animationRef.current = requestAnimationFrame(updateAnimation);
+      if (!reducedMotion.matches) animationRef.current = requestAnimationFrame(updateAnimation);
     };
 
     const handleScroll = () => {
@@ -196,6 +198,8 @@ const translateY =
       scrollImpulse = 0;
       previousTime = 0;
       updateScrollProgress();
+      cancelAnimationFrame(animationRef.current);
+      animationRef.current = requestAnimationFrame(updateAnimation);
     };
 
     updateScrollProgress();
@@ -256,84 +260,70 @@ const translateY =
   );
 };
 
-const StatValue = ({ value }) => {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const node = ref.current;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!node || motion.matches) return;
-
+export function Numbers(){
+  const {t}=useTranslation();
+  const scrollToSection=useSectionNavigation();
+  const strip=useRef(null);
+  useEffect(()=>{
+    const el=strip.current;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
     let frame;
-    const start = performance.now();
-    const tick = now => {
-      const progress = motion.matches ? 1 : clamp((now - start) / 900, 0, 1);
-      const count = Math.round(Number(value) * (1 - (1 - progress) ** 2));
-      node.textContent = String(count).padStart(value.length, '0');
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    };
-
-    tick(start);
-    return () => cancelAnimationFrame(frame);
-  }, [value]);
-
-  return <strong ref={ref} aria-hidden="true">{value}</strong>;
-};
-
-const Inicio = () => {
-  const { t, toggleLanguage } = useTranslation();
-
-  const scrollToSection = useSectionNavigation();
-
-  return (
-    <section id="hero" className="hero" aria-labelledby="hero-name">
-      <AnimatedRibbons />
-      <div className="hero-veil" aria-hidden="true" />
-      <div className="hero-graphics" aria-hidden="true">
-        <span className="hero-grid-crosses" />
-        <span className="hero-dot-texture" />
-        <span className="hero-frame" />
-        <span className="hero-ruler hero-ruler-horizontal" />
-        <span className="hero-ruler hero-ruler-vertical" />
-      </div>
-      <div className="hero-container">
-        <div className="hero-top">
-          <button type="button" className="hero-language" onClick={toggleLanguage} aria-label={t('btn_translate')}>
-            <i className="bi bi-translate" aria-hidden="true" /> {t('hero_language_label')}
-          </button>
-        </div>
-        <div className="hero-introduction">
-          <p className="hero-role"><span aria-hidden="true" />{t('hero_role')}</p>
-          <h1 id="hero-name">{t('hero_name').split(' ').map((part, index) => <span key={index}>{part}</span>)}</h1>
-          <div className="hero-details">
-            <ul className="hero-specialties">
-              {['hero_tag_full_stack', 'hero_tag_uiux', 'hero_tag_systems', 'hero_tag_ai'].map(key => <li key={key}>{t(key)}</li>)}
-            </ul>
-          </div>
-          <div className="hero-actions">
-            <CurriculumDropdown direction="down" />
-            <button type="button" className="hero-projects" onClick={() => scrollToSection('portfolio')}>
-              <i className="bi bi-folder" aria-hidden="true" /> {t('menu_projects')}
-            </button>
-            <button type="button" className="hero-contact" onClick={() => scrollToSection('form-section')}>
-              <i className="bi bi-envelope" aria-hidden="true" /> {t('menu_contact')}
-            </button>
-          </div>
-        </div>
-        <div className="hero-stats">
+    const observer=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting) return;
+      observer.disconnect();
+      const start=performance.now();
+      const nums=Array.from(el.querySelectorAll('strong'));
+      const values=nums.map(n=>Number(n.dataset.count));
+      function paint(now){
+        const p=Math.min(1,(now-start)/750);
+        nums.forEach((n,i)=>{n.textContent=String(Math.round(values[i]*(1-(1-p)**3))).padStart(2,'0')});
+        if(p<1) frame=requestAnimationFrame(paint);
+      }
+      frame=requestAnimationFrame(paint);
+    },{threshold:.2});
+    observer.observe(el);
+    return ()=>{observer.disconnect();cancelAnimationFrame(frame)};
+  },[]);
+  return <div ref={strip} className="numbers"><SectionLabel sectionId="numbers"/><div className="number-strip">
           {[
             { value: String(PROJECTS.length).padStart(2, '0'), label: t('hero_stat_projects'), id: 'portfolio' },
             { value: String(technologyCount).padStart(2, '0'), label: t('hero_stat_tech'), id: 'skills' },
             { value: '01', label: t('hero_stat_publications'), id: 'publicacao' }
           ].map((stat) => (
-            <button type="button" className="hero-stat" aria-label={`${Number(stat.value)} ${stat.label}`} key={stat.id} onClick={() => scrollToSection(stat.id)}>
-              <StatValue value={stat.value} /><span>{stat.label}</span>
+            <button type="button" className="number-cell" aria-label={`${Number(stat.value)} ${stat.label}`} key={stat.id} onClick={() => scrollToSection(stat.id)}>
+              <strong aria-hidden="true" data-count={stat.value}>{stat.value}</strong><span>{stat.label}</span>
             </button>
           ))}
         </div>
-      </div>
-    </section>
-  );
-};
+</div>;
+}
 
+const Inicio = ({theme}) => {
+  const { t, toggleLanguage, language } = useTranslation();
+  const en=language==='en';
+  const scrollToSection=useSectionNavigation();
+  return <section id="hero" className="hero" aria-labelledby="hero-name">
+    <SectionLabel sectionId="hero"/>
+    <AnimatedRibbons />
+    <div className="hero-veil" aria-hidden="true" />
+    <div className="ed-wrap intro-wrap">
+      <div className="intro-top"><span className="monogram" aria-hidden="true">M</span>
+        <div><ThemeSwitch theme={theme}/><button type="button" onClick={toggleLanguage} aria-label={t('btn_translate')}>{t('hero_language_label')}</button></div>
+      </div>
+      <div className="intro-copy">
+        <p className="kicker">{en?'Full-stack developer':'Desenvolvedor Full Stack'}</p>
+        <h1 id="hero-name">Matheus <em>Abib</em></h1>
+        <p>{en?'I build web applications, from restaurant inventory tools to a plant identification app that works from a photo.':'Desenvolvo aplicações web, de sistemas de estoque para restaurantes a um app que identifica plantas por foto.'}</p>
+        <div className="hero-actions">
+          <button className="ed-button" type="button" onClick={()=>scrollToSection('portfolio')}>{en?'View my work':'Ver projetos'} <i className="bi bi-arrow-down-right" /></button>
+          <CurriculumDropdown direction="down" />
+          <button type="button" className="intro-contact" onClick={()=>scrollToSection('form-section')}>
+            <i className="bi bi-envelope" aria-hidden="true"/> {t('menu_contact')}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>;
+};
 export default Inicio;
+

@@ -1,24 +1,12 @@
 body .flow-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:1100;pointer-events:none;background:var(--hairline);overflow:hidden}
 body .flow-progress i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#73794e,#a7aa63,#d4b84c,#bd8e6d,#a56f77)}
-#portfolio.portfolio-section{position:relative;isolation:isolate}
-#portfolio.portfolio-section::before{opacity:1;background-color:rgba(192,163,101,.105);clip-path:inset(0 var(--edge,0%) round var(--curve,0px))}
-#skills .skills-inventory{
-  background:none;border:none;box-shadow:none;border-radius:0;backdrop-filter:none;overflow:visible}
-#skills .portfolio-panel-top{background:none;border:0;border-bottom:1px solid var(--hairline);padding-inline:0;border-radius:0}
-#skills .portfolio-panel-top::after{display:none}
-#skills .skills-inventory>.portfolio-panel-top{display:none}
-#skills .inventory-category{border-bottom:1px solid var(--hairline);background:none}
-
-@media(max-width:768px){}
 @keyframes flowIn{from{clip-path:inset(14% 15% 14% 15% round 24px);opacity:.3}to{clip-path:inset(0 round 0);opacity:1}}
 @keyframes flowLift{from{translate:0 34px;opacity:0}to{translate:0 0;opacity:1}}
 @media(prefers-reduced-motion:no-preference){
   dialog.project-preview[open]:not(.is-closing) .project-preview-shell{animation:flowIn .57s cubic-bezier(.18,.8,.22,1) both}
   dialog.project-preview[open]:not(.is-closing) :is(.project-preview-identity,.project-preview-links,.project-preview-meta){animation:flowLift .55s .14s both}
   dialog.project-preview[open].is-closing .project-preview-shell{animation:flowIn .24s ease-in reverse both}
-  #portfolio .portfolio-project-image img.loaded{animation:flowIn .65s cubic-bezier(.2,.72,.2,1)}
 }
-
 #header.header.scrolled .header-shell {
   box-sizing:border-box;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr;
   width:100%;max-width:1300px;height:72px;gap:0;align-items:center;
@@ -37,24 +25,12 @@ body .flow-progress i{display:block;width:100%;height:100%;background:linear-gra
  #header.header.scrolled .header-actions>.mobile-nav-toggle{display:none!important}
  #header.header.scrolled #navmenu{grid-area:1/2;justify-self:center;display:flex}
  #header.header.scrolled #navmenu .nav-list{display:flex;align-items:center;gap:0;padding:4px;border-radius:100px;background:color-mix(in srgb,var(--fg) 6%,transparent)}
- #header.header.scrolled #navmenu .nav-link{box-sizing:border-box;height:40px;padding:0 15px;font-size:15px;border:0;border-radius:100px;color:var(--fg)!important;font-weight:400}
+ #header.header.scrolled #navmenu .nav-link{box-sizing:border-box;height:40px;padding:0 11px;font-size:14px;border:0;border-radius:100px;color:var(--fg)!important;font-weight:400}
  #header.header.scrolled #navmenu .nav-link:is(.active,:hover){background:var(--background-color);box-shadow:0 1px 4px rgb(0 0 0 / 9%)}
 }
 @media(max-width:1100px){
  #header.header.scrolled .header-shell{height:60px;padding:0 10px;position:relative}
  #header.header.scrolled .header-logo-name{width:28px;height:22px}
-}
-@media(max-width:390px){
- #header.header.scrolled .header-actions>:not(.btn-translate):not(.mobile-nav-toggle){display:none}
-}
-
-#header.header.scrolled > .header-shell {
-  background:rgba(57,60,48,.85) !important;
-  border-color:rgba(255,255,255,.16);
-}
-[data-theme="light"] #header.header.scrolled > .header-shell {
-  background:rgba(232,232,232,.9) !important;
-  border-color:rgba(0,0,0,.06);
 }
 #header.header.scrolled .header-actions .curriculum-trigger{background:transparent;border:0;border-radius:99px;height:42px;padding:0 10px;white-space:nowrap;color:var(--fg)}
 #header.header.scrolled .header-actions .curriculum-trigger:hover{background:var(--hairline)}
@@ -62,11 +38,6 @@ body .flow-progress i{display:block;width:100%;height:100%;background:linear-gra
  #header.header.scrolled #navmenu .nav-link{padding-inline:10px;font-size:14px}
  #header.header.scrolled .header-actions{gap:2px}
 }
-@media(max-width:390px){
- #header.header.scrolled .header-actions>.curriculum-dropdown{display:inline-flex!important}
- #header.header.scrolled .header-actions .curriculum-trigger{padding:0 4px}
-}
-
 #header .curriculum-dropdown--down .curriculum-options::before {
   content: "";
   position: absolute;
@@ -75,302 +46,13 @@ body .flow-progress i{display:block;width:100%;height:100%;background:linear-gra
   right: -1px;
   height: calc(.5rem + 2px);
 }
+#header.header.scrolled > .header-shell{background:var(--glass);border-color:var(--hairline);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+#header.header.scrolled .header-actions{gap:3px}
+#header.header.scrolled .curriculum-trigger:hover{color:var(--fg)}
+@media(max-width:1270px){
+ #header .curriculum-label-full{display:none}
+ #header .curriculum-label-short{display:inline}
+ #header.header.scrolled #navmenu .nav-link{padding-inline:7px;font-size:13px}
+}
+@media(max-width:380px){#header.header.scrolled .header-actions .curriculum-dropdown{display:none}}
 
-#header .header-actions .curriculum-trigger:hover,
-#header .header-actions .curriculum-trigger:hover * {
-    color: #fff !important;
-}
-#portfolio.portfolio-section {
-    position: relative;
-    isolation: isolate;
-    background: transparent !important;
-}
-
-#portfolio.portfolio-section::before {
-    content: "";
-    display: block;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 1;
-    background: #383d2e;
-    clip-path: inset(
-        0 var(--edge, 0%)
-        round var(--curve, 0px)
-    );
-}
-
-[data-theme="light"] #portfolio.portfolio-section::before {
-    background: #e2e5d5;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #portfolio.portfolio-section::before {
-        clip-path: none;
-    }
-}
-#portfolio.portfolio-section {
-    background: transparent !important;
-    --project-section-bg: #393936;
-    --project-card-bg: rgba(255, 255, 255, .06);
-}
-
-#portfolio.portfolio-section::before {
-    background: var(--project-section-bg) !important;
-    clip-path: inset(
-        var(--curve, 0px)
-        var(--edge, 0%)
-        round var(--curve, 0px)
-    );
-}
-
-#portfolio .portfolio-slide-inner {
-    background: var(--project-card-bg) !important;
-    backdrop-filter: blur(6px) !important;
-    -webkit-backdrop-filter: blur(6px) !important;
-    border-color: rgba(255, 255, 255, .14);
-}
-
-#portfolio .portfolio-slide-inner .portfolio-panel-top {
-    background: rgba(255, 255, 255, .055);
-}
-
-[data-theme="light"] #portfolio.portfolio-section {
-    --project-section-bg: #c3c9ae;
-    --project-card-bg: rgba(247, 246, 239, .97);
-}
-
-[data-theme="light"] #portfolio .portfolio-slide-inner {
-    border-color: rgba(0, 0, 0, .14);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #portfolio.portfolio-section::before {
-        clip-path: none;
-    }
-}
-#portfolio.portfolio-section {
-    background: #1c1c1a !important;
-}
-
-[data-theme="light"] #portfolio.portfolio-section {
-    background: #faf8f3 !important;
-}
-:root:not([data-theme="light"]),
-[data-theme="dark"] {
-    --ink: #242422;
-    --green-deep: #606047;
-    --green-soft: #b6b976;
-    --accent-color: #b6b976;
-    --accent-strong: #b6b976;
-}
-
-#hero, .hero {
-    --section-dark: #212121;
-}
-
-#sobre-mim {
-    --section-dark: #2a2a2a;
-}
-
-#journey {
-    --section-dark: #242424;
-}
-
-#skills {
-    --section-dark: #2d2d2d;
-}
-
-#publicacao {
-    --section-dark: #2c2c2c;
-}
-
-#form-section {
-    --section-dark: #2a2a2a;
-}
-
-#portfolio.portfolio-section {
-    --section-dark: #232323;
-    --project-section-bg: #40403d;
-    background: var(--background-color) !important;
-}
-
-:root:not([data-theme="light"]) #header.header.scrolled > .header-shell {
-    background: rgba(68, 72, 57, .85) !important;
-}
-
-:root:not([data-theme="light"]) .footer {
-    background: #383838;
-}
-[data-theme="dark"] {
-    --ink: #292927;
-    --green-deep: #69694c;
-    --green-soft: #bec17d;
-}
-
-[data-theme="dark"] #hero,
-[data-theme="dark"] .hero {
-    --background-color: #292929;
-    background-color: #292929 !important;
-}
-
-[data-theme="dark"] #sobre-mim {
-    background-color: #323232 !important;
-}
-
-[data-theme="dark"] #journey {
-    background-color: #2c2c2c !important;
-}
-
-[data-theme="dark"] #portfolio.portfolio-section {
-    background-color: #2c2c2c !important;
-    --project-section-bg: #484844;
-}
-
-[data-theme="dark"] #skills {
-    background-color: #353535 !important;
-}
-
-[data-theme="dark"] #publicacao {
-    background-color: #303030 !important;
-}
-
-[data-theme="dark"] #form-section {
-    background-color: #343434 !important;
-}
-
-[data-theme="dark"] #header.header.scrolled > .header-shell {
-    background: rgba(76, 80, 65, .88) !important;
-}
-
-[data-theme="dark"] .footer {
-    background-color: #404040 !important;
-}
-:root:not([data-theme="light"]) {
-    --ink: #292927;
-    --background-color: #292927;
-    --green-deep: #747651;
-    --green-soft: #c2c681;
-    --accent-color: #c2c681;
-    --accent-strong: #d1d594;
-    --surface-1: rgba(255,255,255,.10);
-    --surface-2: rgba(255,255,255,.16);
-    --hairline: rgba(255,255,255,.22);
-}
-
-:root:not([data-theme="light"]) .hero {
-    --background-color: #282828;
-    background: #282828 !important;
-}
-
-:root:not([data-theme="light"]) #sobre-mim {
-    --background-color: #323232;
-    background: #323232 !important;
-}
-
-:root:not([data-theme="light"]) #journey {
-    --background-color: #2b2b2b;
-    background: #2b2b2b !important;
-}
-
-:root:not([data-theme="light"]) #portfolio.portfolio-section {
-    --background-color: #2b2b2b;
-    --project-section-bg: #454541;
-    background: #2b2b2b !important;
-}
-
-:root:not([data-theme="light"]) #skills {
-    --background-color: #363636;
-    background: #363636 !important;
-}
-
-:root:not([data-theme="light"]) #publicacao {
-    --background-color: #303030;
-    background: #303030 !important;
-}
-
-:root:not([data-theme="light"]) #form-section {
-    --background-color: #343434;
-    background: #343434 !important;
-}
-
-:root:not([data-theme="light"]) .footer {
-    background: #404040 !important;
-}
-
-:root:not([data-theme="light"]) #header.header.scrolled > .header-shell {
-    background: rgba(75, 80, 62, .88) !important;
-}
-
-:root:not([data-theme="light"]) .hero-actions .curriculum-trigger {
-    background: #bec37d !important;
-    border-color: #bec37d !important;
-    color: #22231c !important;
-}
-
-:root:not([data-theme="light"]) .hero-projects,
-:root:not([data-theme="light"]) .hero-contact {
-    background: rgba(255,255,255,.09) !important;
-    border-color: rgba(255,255,255,.28) !important;
-}
-
-:root:not([data-theme="light"]) .hero-projects:hover,
-:root:not([data-theme="light"]) .hero-contact:hover {
-    background: rgba(255,255,255,.16) !important;
-}
-:root:not([data-theme="light"]) #journey.journey-section {
-    --background-color: #30302e;
-    background: #30302e !important;
-}
-
-:root:not([data-theme="light"]) #journey .section-waves-enhanced {
-    opacity: .43 !important;
-}
-
-:root:not([data-theme="light"]) #journey .journey-column {
-    background: rgba(255,255,255,.095) !important;
-    border-color: rgba(255,255,255,.20) !important;
-}
-
-:root:not([data-theme="light"]) #form-section.contact-section {
-    --background-color: #373735;
-    background: #373735 !important;
-}
-
-:root:not([data-theme="light"]) #form-section .contact-panel {
-    background: rgba(255,255,255,.09) !important;
-    border-color: rgba(255,255,255,.20) !important;
-}
-
-:root:not([data-theme="light"]) #form-section input,
-:root:not([data-theme="light"]) #form-section textarea {
-    background: rgba(255,255,255,.065) !important;
-}
-:root:not([data-theme="light"]) #sobre-mim .about-profile {
-    background: rgba(255,255,255,.095);
-    border: 1px solid rgba(255,255,255,.20);
-    border-radius: var(--radius-lg);
-    backdrop-filter: blur(6px);
-    overflow: hidden;
-    padding: 0;
-}
-:root:not([data-theme="light"]) #header.header.scrolled > .header-shell {
-    background: #34382c !important;
-    background-image: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-}
-:root:not([data-theme="light"]) #header.header.scrolled > .header-shell {
-    background: rgba(52, 56, 44, .85) !important;
-    background-image: none !important;
-    backdrop-filter: blur(18px) !important;
-    -webkit-backdrop-filter: blur(18px) !important;
-}
-:root:not([data-theme="light"]) #header.header.scrolled > .header-shell {
-    background: rgba(52, 56, 44, .50) !important;
-    backdrop-filter: blur(24px) saturate(130%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(130%) !important;
-}

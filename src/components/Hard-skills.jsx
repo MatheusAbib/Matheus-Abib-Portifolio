@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import Section from './shared/Section';
-import Panel from './shared/Panel';
+
 
 const categories = [
   { key: 'frontend', labelKey: 'skill_category_front_end', items: [
@@ -41,19 +41,19 @@ const categories = [
 const SkillItem = ({ item, t }) => {
   const [name, icon, color, translationKey] = item;
   return (
-    <li className="inventory-skill" style={{ '--skill-color': color }}>
-      <iconify-icon icon={icon} width="28" height="28" aria-hidden="true" />
+    <li className="stack-skill" style={{ '--skill-color': color }}>
+      <iconify-icon icon={icon} width="30" height="30" aria-hidden="true" />
       <span>{translationKey ? t(translationKey) : name}</span>
     </li>
   );
 };
 
 const SkillCategory = ({ category, t }) => (
-  <div className="inventory-category">
-    <div className="inventory-category-heading">
+  <div className={"stack-category stack-"+category.key}>
+    <div className="stack-category-heading">
       <h3>{t(category.labelKey)}</h3>
     </div>
-    <ul className="inventory-items">
+    <ul className="stack-items">
       {category.items.map(item => <SkillItem key={item[0]} item={item} t={t} />)}
     </ul>
   </div>
@@ -67,13 +67,14 @@ const HardSkills = () => {
   const { t } = useTranslation();
   return (
     <Section id="skills" className="skills-section" titleKey="tech_title">
-      <Panel className="skills-inventory" title={t("skills_panel_title")}>
-        {categories.map(category => (
+      <div className="stack-list">
+        {[categories[0],categories[1],categories[3],categories[4],categories[2]].map(category => (
           <SkillCategory key={category.key} category={category} t={t} />
         ))}
-      </Panel>
+      </div>
     </Section>
   );
 };
 
 export default HardSkills;
+
