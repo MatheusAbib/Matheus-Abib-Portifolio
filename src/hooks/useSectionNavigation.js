@@ -4,7 +4,7 @@ import { useLenis } from './useLenis';
 export function useSectionNavigation() {
   const lenis = useLenis();
 
-  return useCallback((id) => {
+  return useCallback((id, options = {}) => {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         const element = document.getElementById(id);
@@ -21,6 +21,7 @@ export function useSectionNavigation() {
           lenis.resize();
           lenis.scrollTo(element, {
             offset: -offset,
+            ...options,
             immediate: reducedMotion
           });
         } else {

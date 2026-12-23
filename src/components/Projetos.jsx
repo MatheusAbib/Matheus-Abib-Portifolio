@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import useImageZoom from '../hooks/useImageZoom';
+import { useSectionNavigation } from '../hooks/useSectionNavigation';
 import { useTranslation } from '../hooks/useTranslation';
 import Section from './shared/Section';
 import { PROJECTS } from './projects/projectData';
@@ -11,10 +12,12 @@ import ProjectCarousel from './projects/ProjectCarousel';
 
 export default function Portfolio() {
   useImageZoom();
+  const scrollToSection = useSectionNavigation();
   const { t } = useTranslation();
   const [selected, setSelected] = useState(null);
   const [activeFilter, setActiveFilter] = useState('*');
   const [showAll, setShowAll] = useState(false);
+  const [isCollapsing, setIsCollapsing] = useState(false);
   const [view, setViewState] = useState(() => {
     try { return localStorage.getItem('portfolio-project-view') === 'carousel' ? 'carousel' : 'grid'; } catch { return 'grid'; }
   });
@@ -31,7 +34,25 @@ export default function Portfolio() {
     {view === 'grid' && <>
       <ProjectGrid projects={visibleProjects} onOpen={setSelected} />
       {canExpand && <div className="portfolio-more">
-        <button type="button" className="portfolio-filter" aria-expanded={showAll} onClick={() => setShowAll(value => !value)}>
+        <button type="button" className="portfolio-filter" aria-expanded={showAll} disabled={isCollapsing}
+          onClick={() => {
+            if (!showAll) {
+              setShowAll(true);
+              return;
+            }
+
+            setIsCollapsing(true);
+
+            scrollToSection("portfolio", {
+              duration: 1.3,
+              easing: t => -(Math.cos(Math.PI * t) - 1) / 2,
+              lock: true,
+              onComplete: () => {
+                setShowAll(false);
+                setIsCollapsing(false);
+              }
+            });
+          }}>
           {t(showAll ? 'portfolio_show_less' : 'portfolio_show_all').replace('{count}', String(projects.length))} <i className={`bi bi-chevron-${showAll ? 'up' : 'down'}`} aria-hidden="true" />
         </button>
       </div>}

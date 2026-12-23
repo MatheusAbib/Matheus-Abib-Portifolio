@@ -146,14 +146,6 @@
 }
 
 .hero-top { display: flex; justify-content: flex-end; }
-.hero-veil::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 12rem;
-  background: linear-gradient(to top, var(--background-color), color-mix(in srgb, var(--background-color) 25%, transparent) 5%, transparent);
-}
-
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
