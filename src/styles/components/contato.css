@@ -323,7 +323,7 @@
     height: auto;
     background: #dce2bf;
     border: 1px solid #a7aa63;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     color: #303522;
     font-family: var(--default-font);
     font-size: 13px;
