@@ -1,0 +1,56 @@
+
+
+body .project-preview-main {
+    gap: 30px;
+}
+
+body .project-preview-intro {
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--accent-color) 5%, var(--ink));
+}
+
+body .project-preview-section {
+    gap: 18px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--hairline);
+}
+
+body .project-preview-section:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+body .project-preview-heading {
+    gap: 10px;
+    letter-spacing: -.025em;
+}
+
+body .project-preview-heading::after {
+    display: none;
+}
+
+body .project-preview-subsection {
+    gap: 12px;
+}
+
+body .project-preview-detail {
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--accent-color) 3%, var(--ink));
+}
+
+body .project-preview-nav {
+    gap: 5px;
+    background: var(--ink);
+}
+
+body .project-preview-nav button {
+    border-radius: 6px;
+    padding: 8px 13px;
+}
+
+@media (max-width: 600px) {
+
+    body .project-preview-main {
+        gap: 22px;
+    }
+}

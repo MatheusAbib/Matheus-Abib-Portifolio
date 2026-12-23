@@ -1,4 +1,4 @@
-import SectionLabel from '../services/SectionLabel';
+import SectionLabel from './shared/SectionLabel';
 import { createPortal } from 'react-dom';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';

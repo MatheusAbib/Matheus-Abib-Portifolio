@@ -8,7 +8,7 @@ import Portfolio from '../components/Projetos';
 import ContactForm from '../components/Contato';
 import Footer from '../components/Footer';
 import SobreMim from '../components/Sobre-mim';
-import Tragetoria from '../components/Tragetoria';
+import Trajetoria from '../components/Trajetoria';
 import Inicio, { Numbers } from '../components/Inicio';
 import Publicacao from '../components/Publicacao';
 
@@ -44,7 +44,7 @@ const Home = () => {
         <SobreMim />
         <Portfolio />
         <Numbers />
-        <Tragetoria onCertificates={openCertificates} />
+        <Trajetoria onCertificates={openCertificates} />
         <HardSkills />
         <Publicacao />
         <ContactForm />

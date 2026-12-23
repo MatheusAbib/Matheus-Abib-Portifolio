@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { useTranslation } from '../hooks/useTranslation';
-import { useSectionNavigation } from '../hooks/useSectionNavigation';
+import { useTranslation } from '../../hooks/useTranslation';
+import { useSectionNavigation } from '../../hooks/useSectionNavigation';
 
 export default function ScrollTop(){
   const [show,setShow]=useState(false);

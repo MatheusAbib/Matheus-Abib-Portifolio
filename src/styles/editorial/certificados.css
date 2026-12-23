@@ -1,0 +1,14 @@
+
+
+@keyframes certificate-loading {
+    from { background-position: 200% 0; }
+    to { background-position: -20% 0; }
+}
+
+@media (max-width: 600px) {
+
+    body .cert-gallery-header,
+    body .cert-gallery-body {
+        padding: 16px;
+    }
+}

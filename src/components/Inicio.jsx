@@ -1,4 +1,4 @@
-import SectionLabel from '../services/SectionLabel';
+import SectionLabel from './shared/SectionLabel';
 import { ThemeSwitch } from './Header';
 import { useSectionNavigation } from '../hooks/useSectionNavigation';
 import { PROJECTS } from './projects/projectData';

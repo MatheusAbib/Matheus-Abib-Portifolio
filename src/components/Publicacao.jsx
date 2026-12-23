@@ -1,4 +1,4 @@
-import SectionLabel from '../services/SectionLabel';
+import SectionLabel from './shared/SectionLabel';
 import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 

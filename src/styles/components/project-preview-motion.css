@@ -1,0 +1,6 @@
+
+@media(prefers-reduced-motion:no-preference){
+  dialog.project-preview[open]:not(.is-closing) .project-preview-shell{animation:flowIn .57s cubic-bezier(.18,.8,.22,1) both}
+  dialog.project-preview[open]:not(.is-closing) :is(.project-preview-identity,.project-preview-links,.project-preview-meta){animation:flowLift .55s .14s both}
+  dialog.project-preview[open].is-closing .project-preview-shell{animation:flowIn .24s ease-in reverse both}
+}

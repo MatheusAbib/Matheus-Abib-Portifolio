@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from '../../hooks/useTranslation';
-import SectionLabel from '../../services/SectionLabel';
+import SectionLabel from './SectionLabel';
 
 const Section = ({ id, className, titleKey, children, decoration, afterContent }) => {
   const { t } = useTranslation();

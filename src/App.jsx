@@ -1,13 +1,12 @@
 import React, { useEffect } from 'react';
 import AOS from 'aos';
-import 'aos/dist/aos.css'; 
 import Home from './pages/Home';
 
-import ScrollTop from './services/ScrollTop'; 
+import ScrollTop from './components/shared/ScrollTop'; 
 import { TranslationProvider } from './hooks/useTranslation';
 import { LenisProvider } from './hooks/useLenis';
 import './styles/main.css';
-import './components/edition.css';
+import './styles/editorial.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
 function App() {

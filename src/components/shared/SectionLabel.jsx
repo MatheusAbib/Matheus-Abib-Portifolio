@@ -1,5 +1,5 @@
 import React from 'react';
-import {useTranslation} from '../hooks/useTranslation';
+import {useTranslation} from '../../hooks/useTranslation';
 
 const labels={
   hero:'', 'sobre-mim':'sticky_about', portfolio:'sticky_projects',
