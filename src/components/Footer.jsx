@@ -24,7 +24,7 @@ export default function Footer(){
           <p>{en?'Full-stack developer':'Desenvolvedor Full Stack'} · Mogi das Cruzes, SP</p>
         </div>
         <div className="signature-actions">
-          <CurriculumDropdown direction="up"/>
+          <CurriculumDropdown direction="up" fullLabel />
           <div className="signature-socials">
             {socials.map(([icon,name,url,value])=>
               <a key={icon} aria-label={`${name}: ${value}`} data-social-tooltip={value}

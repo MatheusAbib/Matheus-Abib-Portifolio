@@ -54,7 +54,7 @@ main #publicacao #paper-name > em {
 
 
 
- .paper-layout{gap:38px;}
+ .paper-layout{grid-template-columns:minmax(0,1fr);gap:38px;}
 }
 
 @media(max-width:720px){

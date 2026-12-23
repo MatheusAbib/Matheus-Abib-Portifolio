@@ -69,7 +69,7 @@
 .profile-facts :is(dt,dd){margin:0;font-weight:400;}
 .profile-facts dd{color:var(--accent-color);font-weight:600;}
 @media(max-width:720px){
- .bio{margin-top:32px;}
+ .bio{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:32px;}
 }
 .profile-modalities {
     display: flex;

@@ -16,9 +16,9 @@ body .intro-copy .hero-actions .curriculum-trigger{background:transparent;border
 @media (min-width: 769px) and (hover: hover) and (pointer: fine){
 body .intro-copy .hero-actions .curriculum-trigger:hover, .tone-switch:hover{background:var(--surface-1);}
 }
-.tone-switch,.intro-top button,.mail-line button,.message-title button{border:0;background:none;color:var(--fg);display:inline-grid;place-items:center;min-width:42px;min-height:42px;padding:0 6px;border-radius:100px;font-size:18px;}
+.tone-switch,.intro-top button,.mail-line button{border:0;background:none;color:var(--fg);display:inline-grid;place-items:center;min-width:42px;min-height:42px;padding:0 6px;border-radius:100px;font-size:18px;}
 #hero .hero-actions .curriculum-options{right:0;left:auto;white-space:nowrap;}
-.paper-links,.contact-links-ed,.mail-line,.message-title,.end-mark>div{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;}
+.paper-links,.contact-links-ed,.mail-line,.end-mark>div{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;}
 .paper-links a,.contact-links-ed a{display:inline-flex;gap:9px;align-items:center;}
 body :is(.paper-links,.contact-links-ed,.mail-line,.end-mark) a{color:var(--fg)!important;}
 @media (min-width: 769px) and (hover: hover) and (pointer: fine){

@@ -7,7 +7,7 @@ export const CURRICULA = [
   { key: 'cv_english', href: '/assets/CV/matheus_abib_resume.pdf', icon: 'bi-globe2' }
 ];
 
-const CurriculumDropdown = ({ direction = "up", visible = true, openOnHover = true }) => {
+const CurriculumDropdown = ({ direction = "up", visible = true, openOnHover = true, fullLabel = false }) => {
   const { t, language } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const optionsId = useId();
@@ -63,8 +63,14 @@ const CurriculumDropdown = ({ direction = "up", visible = true, openOnHover = tr
         aria-controls={isOpen ? optionsId : undefined}
       >
         <i className="bi bi-download" aria-hidden="true" />
-        <span className="curriculum-label-full">{t('about_cv_button')}</span>
-        <span className="curriculum-label-short">CV</span>
+        {fullLabel ? (
+          <span>{language === 'en' ? 'Resume' : 'Currículo'}</span>
+        ) : (
+          <>
+            <span className="curriculum-label-full">{t('about_cv_button')}</span>
+            <span className="curriculum-label-short">CV</span>
+          </>
+        )}
         <i className={`bi bi-chevron-${isOpen ? 'up' : 'down'}`} aria-hidden="true" />
       </button>
       {isOpen && (
