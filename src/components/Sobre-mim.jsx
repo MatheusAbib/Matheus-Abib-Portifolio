@@ -1,48 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import Section from './shared/Section';
 import Panel from './shared/Panel';
 import Badge, { BadgeGroup } from './shared/Badge';
-import CurriculumDropdown from './shared/CurriculumDropdown';
-
-const EMAIL = 'matheus.abib.ma@gmail.com';
-
-const SOCIAL_LINKS = [
-  { name: 'GitHub', icon: 'bi-github', href: 'https://github.com/MatheusAbib', tooltip: '/MatheusAbib' },
-  { name: 'LinkedIn', icon: 'bi-linkedin', href: 'https://www.linkedin.com/in/matheusabib/', tooltip: '/in/matheusabib' },
-  { name: 'WhatsApp', icon: 'bi-whatsapp', href: 'https://wa.me/5511975072008', tooltip: '(11) 97507-2008' }
-];
-
-
-
-const AboutActions = ({ onCopyEmail }) => {
-  const { t } = useTranslation();
-  const copyLabel = t('profile_copy_email');
-
-  return (
-    <div className="about-actions">
-      <CurriculumDropdown />
-      <div className="about-socials">
-        {SOCIAL_LINKS.map((link) => (
-          <a
-            key={link.name}
-            className="about-social-link"
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-tooltip={link.tooltip}
-            aria-label={link.name}
-          >
-            <i className={`bi ${link.icon}`} aria-hidden="true" />
-          </a>
-        ))}
-        <button type="button" className="about-social-link" onClick={onCopyEmail} data-tooltip={EMAIL} aria-label={copyLabel}>
-          <i className="bi bi-envelope" aria-hidden="true" />
-        </button>
-      </div>
-    </div>
-  );
-};
 
 const Biography = () => {
   const { t, translateHTML } = useTranslation();
@@ -82,7 +42,7 @@ const ProfileGroup = ({ icon, title, children }) => (
   </div>
 );
 
-const AboutProfile = ({ onCopyEmail }) => {
+const AboutProfile = () => {
   const { t } = useTranslation();
   
   const specialties = [t('profile_development'), t('profile_design'), t('profile_architecture'), t('profile_integration')];
@@ -129,43 +89,18 @@ const AboutProfile = ({ onCopyEmail }) => {
           </dd>
         </ProfileGroup>
       </dl>
-      <AboutActions onCopyEmail={onCopyEmail} />
     </Panel>
   );
 };
 
 const SobreMim = () => {
-  const { t } = useTranslation();
-  const [showNotification, setShowNotification] = useState(false);
-  const notificationTimeoutRef = useRef(null);
-
-  useEffect(() => () => clearTimeout(notificationTimeoutRef.current), []);
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      clearTimeout(notificationTimeoutRef.current);
-      setShowNotification(true);
-      notificationTimeoutRef.current = setTimeout(() => setShowNotification(false), 5000);
-    } catch {
-      window.location.href = `mailto:${EMAIL}`;
-    }
-  };
-
-  const notification = showNotification && (
-    <div className="email-notification show" role="status">
-      <i className="bi bi-check-circle-fill" aria-hidden="true" />
-      <span>{t('email_copied')}</span>
-    </div>
-  );
-
   return (
-    <Section id="sobre-mim" className="sobre-mim" titleKey="about_title" afterContent={notification}>
+    <Section id="sobre-mim" className="sobre-mim" titleKey="about_title">
       <div className="about-layout">
         <div className="about-introduction">
           <Biography />
         </div>
-        <AboutProfile onCopyEmail={copyEmail} />
+        <AboutProfile />
       </div>
     </Section>
   );

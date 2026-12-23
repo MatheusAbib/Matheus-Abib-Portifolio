@@ -1,4 +1,4 @@
-export const PROJECTS = [
+const projectList = [
 
   {
     "id": 9,
@@ -199,6 +199,11 @@ export const PROJECTS = [
     priority: 3
   }
 ];
+
+export const PROJECTS = projectList.map((project, index) => ({
+  ...project,
+  featured: index < 6
+}));
 
 export const FILTERS = [
   { key: '*', label: 'filter_all' },

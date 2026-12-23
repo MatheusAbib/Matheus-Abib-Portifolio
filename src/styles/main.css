@@ -37,7 +37,7 @@ body {
   color: var(--default-color);
 }
 
-body > *:last-child:not(.footer) {
+body > *:last-child:not(.footer):not(.portfolio-email-toast) {
   margin-bottom: 0 !important;
   padding-bottom: 0 !important;
 }

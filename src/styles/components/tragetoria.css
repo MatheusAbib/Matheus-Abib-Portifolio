@@ -8,7 +8,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.6;
+  opacity: 0.45;
   overflow: hidden;
 }
 
@@ -38,7 +38,7 @@
 
 .journey-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: clamp(1rem, 2vw, 2rem);
   align-items: stretch;
 }
@@ -69,14 +69,14 @@
 
 .journey-entries {
   display: grid;
-  grid-auto-rows: max-content;
+  grid-auto-rows: minmax(min-content, 1fr);
   align-content: start;
   flex: 1;
 }
 
 .journey-entry {
   min-width: 0;
-  padding: 1.35rem 0;
+  padding: 1.2rem 0;
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -90,7 +90,7 @@
   margin-bottom: 0.5rem;
   color: var(--fg-muted-2);
   font-size: max(0.8125rem, var(--type-caption));
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-regular);
   font-variant-numeric: tabular-nums;
 }
 
@@ -111,7 +111,7 @@
   margin: 0 0 0.8rem;
   color: var(--fg-muted-2);
   font-size: var(--type-secondary);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-regular);
 }
 
 .journey-content {
@@ -143,39 +143,6 @@
   row-gap: .55rem;
 }
 
-@supports (grid-template-rows: subgrid) {
-  @media (min-width: 769px) {
-    .journey-layout {
-      grid-template-rows: auto auto auto auto;
-      row-gap: 0;
-    }
-
-    .journey-layout > .journey-column {
-      display: grid;
-      grid-row: 1 / -1;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: subgrid;
-    }
-
-    .journey-column > .journey-column-body {
-      display: grid;
-      grid-row: 2 / -1;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: subgrid;
-    }
-
-    .journey-column-body > .journey-cert-footer {
-      grid-row: 3;
-    }
-
-    .journey-column-body > .journey-entries {
-      grid-row: 1 / 3;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: subgrid;
-    }
-  }
-}
-
 @media (max-width: 992px) {
   .journey-section .section-waves-enhanced {
     opacity: 0.3;
@@ -199,10 +166,12 @@
 }
 
 .journey-cert-footer {
-  margin-top: 1.4rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--hairline);
+  --journey-accent: var(--yellow-soft);
+  grid-column: 1 / -1;
+  justify-self: end;
+  width: min(100%, 400px);
   min-width: 0;
+  margin: 0;
 }
 .journey-cert-footer .cert-access {
   display: grid;
@@ -226,3 +195,87 @@
 .cert-caption { display: grid; gap: .18rem; overflow-wrap: anywhere; }
 .cert-caption strong { font-size: var(--type-body); font-weight: var(--weight-semibold); }
 .cert-caption > span { font-size: var(--type-label); color: var(--fg-muted-2); }
+
+[data-theme="light"] .journey-cert-footer {
+  --journey-accent: var(--yellow-deep);
+}
+
+.journey-column {
+  background: var(--surface-1);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.journey-entry h4 {
+  font-size: 1.05rem;
+}
+
+.journey-topics .portfolio-badge {
+  border-color: color-mix(
+    in srgb,
+    var(--journey-accent) 15%,
+    var(--hairline)
+  );
+  background: color-mix(
+    in srgb,
+    var(--journey-accent) 7%,
+    transparent
+  );
+}
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 769px) {
+    .journey-layout {
+      grid-template-rows: auto auto auto auto;
+      row-gap: 0;
+    }
+
+    .journey-layout > .journey-column {
+      display: grid;
+      grid-row: 1 / 4;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+    }
+
+    .journey-column > .journey-column-body {
+      display: grid;
+      grid-row: 2 / 4;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+    }
+
+    .journey-column-body > .journey-entries {
+      grid-row: 1 / 3;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+    }
+
+    .journey-layout > .journey-cert-footer {
+      grid-row: 4;
+      margin-top: 1rem;
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  .journey-section .section-waves-enhanced {
+    opacity: .3;
+  }
+}
+
+@media (max-width: 768px) {
+  .journey-entries {
+    grid-auto-rows: max-content;
+  }
+
+  .journey-section .section-waves-enhanced {
+    opacity: .05;
+  }
+}
+
+@media (max-width: 768px) {
+  .journey-layout > .journey-cert-footer {
+    width: 100%;
+    justify-self: stretch;
+  }
+}

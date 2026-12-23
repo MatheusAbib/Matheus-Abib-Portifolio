@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import Section from './shared/Section';
@@ -327,7 +328,7 @@ const ContactForm = () => {
 
   const overlay = showNotification && (
     <div
-      className="email-notification show"
+      className="portfolio-email-toast show"
       role="status"
       aria-live="polite"
     >
@@ -347,7 +348,7 @@ const ContactForm = () => {
       id="form-section"
       className="contact-section"
       titleKey="contact_section_title"
-      afterContent={overlay}
+      afterContent={overlay ? createPortal(overlay, document.body) : null}
     >
       
       <div

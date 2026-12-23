@@ -1,10 +1,17 @@
+import { getFatecSkills } from '../utils/fatecSkills';
+import Badge, { BadgeGroup } from './shared/Badge';
 import React, { useState, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import Badge, { BadgeGroup } from './shared/Badge';
-import Panel from './shared/Panel';
-import ImagePreviewModal from './shared/ImagePreviewModal';
 
 const certificates = [
+    {
+      id: 'diploma',
+      title_key: 'certificate_diploma_title',
+      institution: 'Fatec de Mogi das Cruzes',
+      date: '2026',
+      image: 'assets/img/services/Diploma-Fatec.png',
+      icon: 'bi bi-mortarboard'
+    },
     {
       id: 'webdev',
       title_key: 'certificate_webdev_title',
@@ -93,93 +100,222 @@ const certificates = [
       icon: 'bi bi-cpu'
     }
   ];
-const CertificateImage = ({ certificate, t }) => {
-  const [status, setStatus] = useState('loading');
-  return (
-    <div className="certificate-image">
-      {status === 'loading' && <div className="certificate-spinner" role="status" aria-label={t('cert_loading')} />}
-      {status === 'error' && <span>{t('cert_image_error')}</span>}
-      <img src={certificate.image} alt={t(certificate.title_key)} onLoad={() => setStatus('loaded')} onError={() => setStatus('error')} hidden={status !== 'loaded'} />
-    </div>
-  );
-};
 
 export function CertificateButton({ onClick }) {
-  const { t } = useTranslation();
+  const { language } = useTranslation();
+  const en = language === 'en';
+
   return (
-    <button className="cert-access" type="button" aria-haspopup="dialog" onClick={onClick}>
-      <i aria-hidden="true" className="bi bi-award" />
+    <button
+      className="cert-access"
+      type="button"
+      aria-haspopup="dialog"
+      onClick={onClick}
+    >
+      <i className="bi bi-award" aria-hidden="true" />
       <span className="cert-caption">
-        <strong>{t('cert_courses')}</strong>
-        <span>{t('cert_access')} ({certificates.length})</span>
+        <strong>
+          {en ? 'Certificates and diplomas' : 'Certificados e diplomas'}
+        </strong>
+        <span>
+          {en ? 'View documents' : 'Ver documentos'} ({certificates.length})
+        </span>
       </span>
-      <i aria-hidden="true" className="bi bi-arrow-right" />
+      <i className="bi bi-arrow-right" aria-hidden="true" />
     </button>
   );
 }
 
 const Certificates = ({ onClose }) => {
   const dialog = useRef(null);
+  const { t, language } = useTranslation();
+  const en = language === 'en';
+
+  const [index, setIndex] = useState(0);
+  const [imageStatus, setImageStatus] = useState('loading');
+
+  const selected = certificates[index];
+
+  const getTitle = certificate =>
+    certificate.id === 'diploma'
+      ? en
+        ? 'Systems Analysis and Development'
+        : 'Análise e Desenvolvimento de Sistemas'
+      : t(certificate.title_key);
+
+  const select = next => {
+    if (next === index) return;
+    setImageStatus('loading');
+    setIndex(next);
+  };
+
+  const navigate = direction => {
+    select(
+      (index + direction + certificates.length) % certificates.length
+    );
+  };
+
   useLayoutEffect(() => {
     const element = dialog.current;
     const previous = document.body.style.overflow;
     const trigger = document.activeElement;
+
     document.body.style.overflow = 'hidden';
     element.showModal();
+
     return () => {
       element.close();
       document.body.style.overflow = previous;
       trigger?.focus?.({ preventScroll: true });
     };
   }, []);
-  const { t, language } = useTranslation();
-  const [selected, setSelected] = useState(certificates[0]);
-  const [open, setOpen] = useState(false);
-  const labels = { 'Cloud Computing': 'Computação em nuvem', Database: 'Banco de dados', 'Data Analysis': 'Análise de dados', 'Spreadsheet Management': 'Gestão de planilhas', 'Machine Learning': 'Aprendizado de máquina', 'Deep Learning': 'Aprendizado profundo' };
+
   return (
-    <dialog ref={dialog} className="certificates-section cert-dialog" data-lenis-prevent
-      aria-labelledby="cert-heading" onCancel={event => {
+    <dialog
+      ref={dialog}
+      className="cert-dialog"
+      data-lenis-prevent
+      aria-labelledby="cert-heading"
+      onCancel={event => {
         event.preventDefault();
-        if (!open) onClose();
-      }} onClick={event => {
-        if (event.target === event.currentTarget && !open) onClose();
-      }}>
-      <Panel className="certificate-panel" titleId="cert-heading" title={t('cert_collection')}
-        headerAction={<button type="button" className="cert-dismiss" onClick={onClose} aria-label={t('cert_close')}><i className="bi bi-x-lg" aria-hidden="true" /></button>}>
-        <div className="certificate-collection">
-          <div className="certificate-list" role="group" aria-label={t('menu_certificates')}>
-            {certificates.map((cert, index) => (
-              <button key={cert.id} type="button" className="certificate-option" data-certificate={cert.id} aria-pressed={selected.id === cert.id} onClick={() => setSelected(cert)}>
-                <span className="certificate-number">{String(index + 1).padStart(2, '0')}</span>
-                <i className={cert.icon} aria-hidden="true" />
-                <span className="certificate-option-text"><strong>{t(cert.title_key)}</strong><small>{cert.institution}</small></span>
-                <i className="bi bi-chevron-right" aria-hidden="true" />
-              </button>
-            ))}
-          </div>
-          <article className="certificate-detail" data-certificate={selected.id} key={selected.id}>
-            <button type="button" className="certificate-preview" onClick={() => setOpen(true)} aria-label={t('cert_view')}>
-              <CertificateImage certificate={selected} t={t} />
-              <span className="certificate-expand"><i className="bi bi-arrows-fullscreen" aria-hidden="true" /></span>
-            </button>
-            <div className="certificate-heading">
-              <span className="certificate-detail-icon"><i className={selected.icon} aria-hidden="true" /></span>
-              <div className="certificate-heading-text">
-                <h3>{t(selected.title_key)}</h3>
-                <p className="certificate-institution">{selected.institution}</p>
-              </div>
-              <span className="certificate-year">{selected.date}</span>
+        onClose();
+      }}
+      onClick={event => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      onKeyDown={event => {
+        if (event.target.tagName === 'SELECT') return;
+
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          navigate(-1);
+        }
+
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          navigate(1);
+        }
+      }}
+    >
+      <div className="cert-gallery">
+        <header className="cert-gallery-header">
+          <h3 id="cert-heading">
+            {en ? 'Certificates and diplomas' : 'Certificados e diplomas'}
+          </h3>
+
+          <button
+            type="button"
+            className="cert-dismiss"
+            onClick={onClose}
+            aria-label={t('cert_close')}
+            autoFocus
+          >
+            <i className="bi bi-x-lg" aria-hidden="true" />
+          </button>
+        </header>
+
+        <div className="cert-gallery-body">
+          <div className="cert-gallery-navigation">
+    <button
+        type="button"
+        onClick={() => navigate(-1)}
+        aria-label={en ? 'Previous document' : 'Documento anterior'}
+    >
+        <i className="bi bi-chevron-left" aria-hidden="true" />
+    </button>
+
+    <div className="cert-navigation-label" aria-live="polite">
+        <strong>{getTitle(selected)}</strong>
+        
+    </div>
+
+    <button
+        type="button"
+        onClick={() => navigate(1)}
+        aria-label={en ? 'Next document' : 'Próximo documento'}
+    >
+        <i className="bi bi-chevron-right" aria-hidden="true" />
+    </button>
+</div>
+
+          <a
+            className="cert-gallery-image"
+            href={selected.image}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t('cert_original')}
+          >
+            {imageStatus === 'loading' && (
+              <span
+                className="certificate-spinner"
+                role="status"
+                aria-label={t('cert_loading')}
+              />
+            )}
+
+            {imageStatus === 'error' && (
+              <span>{t('cert_image_error')}</span>
+            )}
+
+            <img
+              key={selected.id}
+              src={selected.image}
+              alt={getTitle(selected)}
+              hidden={imageStatus !== 'loaded'}
+              onLoad={() => setImageStatus('loaded')}
+              onError={() => setImageStatus('error')}
+            />
+          <i className="bi bi-arrows-fullscreen" aria-hidden="true" />
+          </a>
+
+          <div className="cert-gallery-info">
+            <div>
+              
+              <p>{selected.institution} · {selected.date}</p>
             </div>
-            <p className="certificate-description">{t(selected.description_key)}</p>
-            <div className="certificate-skills"><span>{t('certificate_skills_developed')}</span><BadgeGroup color="var(--certificate-color)">{selected.skills.map(skill => <Badge key={skill}>{language === 'en' ? (skill === 'Redes Neurais' ? 'Neural Networks' : skill) : (labels[skill] || skill)}</Badge>)}</BadgeGroup></div>
-          </article>
+            <span className="cert-gallery-counter" aria-live="polite">{index + 1} {en ? 'of' : 'de'} {certificates.length}</span>
+
+            
+          </div>
+
+                    <div className="cert-gallery-details">
+            <p className="certificate-description">
+              {selected.id === 'diploma'
+                ? en
+                  ? 'Higher education degree in Systems Analysis and Development, covering software development, databases, systems architecture and software engineering.'
+                  : 'Graduação em Análise e Desenvolvimento de Sistemas, abrangendo desenvolvimento de software, bancos de dados, arquitetura de sistemas e engenharia de software.'
+                : t(selected.description_key)}
+            </p>
+
+            <div className="certificate-skills">
+              <span>{selected.id === 'diploma' ? (en ? 'Skills developed' : 'Competências desenvolvidas') : t('certificate_skills_developed')}</span>
+
+              <BadgeGroup color="var(--accent-color)">
+                {(selected.id === 'diploma'
+                  ? getFatecSkills(language)
+                  : selected.skills || []
+                ).map(skill => (
+                  <Badge key={skill}>
+                    {en
+                      ? (skill === 'Redes Neurais' ? 'Neural Networks' : skill)
+                      : ({
+                          'Cloud Computing': 'Computação em nuvem',
+                          'Database': 'Banco de dados',
+                          'Data Analysis': 'Análise de dados',
+                          'Spreadsheet Management': 'Gestão de planilhas',
+                          'Machine Learning': 'Aprendizado de máquina',
+                          'Deep Learning': 'Aprendizado profundo',
+                          'Software Development': 'Desenvolvimento de software',
+                          'Software Engineering': 'Engenharia de software'
+                        }[skill] || skill)}
+                  </Badge>
+                ))}
+              </BadgeGroup>
+            </div>
+          </div>
+
         </div>
-      </Panel>
-      {open && <ImagePreviewModal title={language === 'en' ? 'Certificate preview' : 'Visualização do certificado'} closeLabel={t('cert_close')} onClose={() => setOpen(false)} infoTitle={t(selected.title_key)} subtitle={<>{selected.institution} <span aria-hidden="true">·</span> {selected.date}</>} href={selected.image} linkLabel={t('cert_original')}>
-        <a className="certificate-original-link" href={selected.image} target="_blank" rel="noopener noreferrer" aria-label={t('cert_original')}>
-          <CertificateImage certificate={selected} t={t} />
-        </a>
-      </ImagePreviewModal>}
+      </div>
     </dialog>
   );
 };

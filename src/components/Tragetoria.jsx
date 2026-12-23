@@ -1,3 +1,4 @@
+import { getFatecSkills } from '../utils/fatecSkills';
 import { CertificateButton } from './Certificados';
 import { useTranslation } from '../hooks/useTranslation';
 import Section from './shared/Section';
@@ -21,11 +22,7 @@ const education = [
   },
   {
     id: 'journey_education_fatec',
-    topics: [
-      "Java", "Spring Boot", "C#", "MySQL", "Linux", "UI/UX",
-      "journey_topic_quality_assurance",
-      "journey_topic_artificial_intelligence"
-    ]
+    topics: []
   }
 ];
 
@@ -40,7 +37,11 @@ const JourneyTopics = ({ topics }) => {
 };
 
 const JourneyEntry = ({ entry }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+
+  const topics = entry.id === 'journey_education_fatec'
+    ? getFatecSkills(language, true)
+    : entry.topics;
 
   return (
     <article className={`journey-entry${entry.active ? ' journey-entry-active' : ''}`}>
@@ -48,12 +49,12 @@ const JourneyEntry = ({ entry }) => {
       <h4>{t(`${entry.id}_title`)}</h4>
       <p className="journey-role">{t(`${entry.id}_role`)}</p>
       <div className="journey-content" dangerouslySetInnerHTML={{ __html: t(`${entry.id}_text`) }} />
-      {entry.topics?.length > 0 && <JourneyTopics topics={entry.topics} />}
+      {topics?.length > 0 && <JourneyTopics topics={topics} />}
     </article>
   );
 };
 
-const JourneyColumn = ({ titleKey, entries, type, onCertificates }) => {
+const JourneyColumn = ({ titleKey, entries, type }) => {
   const { t } = useTranslation();
 
   return (
@@ -62,11 +63,6 @@ const JourneyColumn = ({ titleKey, entries, type, onCertificates }) => {
         <div className="journey-entries">
           {entries.map(entry => <JourneyEntry key={entry.id} entry={entry} />)}
         </div>
-        {onCertificates && (
-          <div className="journey-cert-footer">
-            <CertificateButton onClick={onCertificates} />
-          </div>
-        )}
       </div>
     </Panel>
   );
@@ -76,7 +72,12 @@ const Journey = ({ onCertificates }) => (
   <Section id="journey" className="journey-section" titleKey="journey_title" decoration={<div className="section-waves-enhanced" aria-hidden="true" />}>
     <div className="journey-layout">
       <JourneyColumn titleKey="journey_work" entries={experiences} type="work" />
-      <JourneyColumn titleKey="journey_education" entries={education} type="education" onCertificates={onCertificates} />
+      <JourneyColumn titleKey="journey_education" entries={education} type="education" />
+      {onCertificates && (
+        <div className="journey-cert-footer" data-aos="fade-up">
+          <CertificateButton onClick={onCertificates} />
+        </div>
+      )}
     </div>
   </Section>
 );

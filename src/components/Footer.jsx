@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import CurriculumDropdown from './shared/CurriculumDropdown';
@@ -38,13 +39,13 @@ const Footer = () => {
             <span className="footer-signature" aria-hidden="true" />
           </div>
           <div className="footer-actions">
-            <div className="about-socials">
+            <div className="footer-socials">
               {socialLinks.map(social => (
-                <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" className="about-social-link" data-tooltip={social.tooltip} aria-label={social.name} title={social.name}>
+                <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" className="footer-social-link" data-tooltip={social.tooltip} aria-label={social.name} title={social.name}>
                   <i className={social.icon} aria-hidden="true" />
                 </a>
               ))}
-              <button type="button" className="about-social-link" onClick={copyEmail} data-tooltip="matheus.abib.ma@gmail.com" aria-label={emailLabel} title={emailLabel}>
+              <button type="button" className="footer-social-link" onClick={copyEmail} data-tooltip="matheus.abib.ma@gmail.com" aria-label={emailLabel} title={emailLabel}>
                 <i className="bi bi-envelope" aria-hidden="true" />
               </button>
             </div>
@@ -61,7 +62,7 @@ const Footer = () => {
           </button>
         </div>
       </div>
-      {showNotification && <div className="email-notification show" role="status" aria-live="polite"><i className="bi bi-check-circle-fill" aria-hidden="true" /><span>{t('email_copied')}</span></div>}
+      {showNotification && createPortal(<div className="portfolio-email-toast show" role="status" aria-live="polite"><i className="bi bi-check-circle-fill" aria-hidden="true" /><span>{t('email_copied')}</span></div>, document.body)}
     </footer>
   );
 };
