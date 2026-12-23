@@ -135,7 +135,7 @@ export default function ProjectPreview({ project, onClose }) {
       <div className="project-preview-shell">
         <header className="project-preview-header">
           <span>{t('project_detail_header')}</span>
-          <span className="project-preview-signature" aria-hidden="true" />
+          
           <button ref={closeRef} type="button" className="project-preview-close" onClick={close} aria-label={t('portfolio_close')}><i className="bi bi-x-lg" aria-hidden="true" /></button>
         </header>
         {sections.length > 1 && <nav ref={navRef} {...navDrag} data-lenis-prevent-touch className="project-preview-nav" aria-label={t('project_detail_header')}>{sections.map((id) => <button key={id} type="button" aria-current={activeSection === id ? 'location' : undefined} className={activeSection === id ? 'active' : undefined} onClick={() => navigate(id)}>{t(`project_detail_${id}`)}</button>)}</nav>}
