@@ -134,3 +134,11 @@
   transform: translate(-50%, 0);
 }
 }
+
+#footer .curriculum-label-full {
+    display: inline;
+}
+
+#footer .curriculum-label-short {
+    display: none;
+}
