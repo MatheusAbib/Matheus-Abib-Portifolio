@@ -14,9 +14,29 @@ import ProjectDetailBlocks from './sections/ProjectDetailBlocks';
 import ProjectExternalLinks from './sections/ProjectExternalLinks';
 import { groupTechnologies } from './sections/groupTechnologies';
 import { localized } from './sections/localized';
-import '../../styles/components/project-preview.css';
 
 
+
+const sectionIcons = {
+  gallery: 'bi-images',
+  overview: 'bi-info-circle',
+  technologies: 'bi-code-slash',
+  features: 'bi-list-check',
+  technical_group: 'bi-cpu',
+  diagrams: 'bi-diagram-3',
+  documentation: 'bi-file-earmark-text',
+  identity_group: 'bi-palette',
+  palette: 'bi-palette',
+  identity: 'bi-palette',
+  inspirations: 'bi-lightbulb',
+  figma_projects: 'bi-bezier2',
+  powerbi_projects: 'bi-bar-chart',
+  architecture: 'bi-diagram-3',
+  database: 'bi-database',
+  integrations: 'bi-link-45deg'
+};
+
+const sectionIcon = key => sectionIcons[key] || 'bi-card-list';
 
 export default function ProjectPreview({ project, onClose }) {
   const { t, language } = useTranslation();
@@ -129,16 +149,16 @@ export default function ProjectPreview({ project, onClose }) {
     setActiveSection(id);
     scrollRef.current.scrollTo({ top: target.getBoundingClientRect().top - scrollRef.current.getBoundingClientRect().top + scrollRef.current.scrollTop - 20, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   };
-  const heading = key => <h3 className="project-preview-heading">{t(`project_detail_${key}`)}</h3>;
+  const heading = key => <h3 className="project-preview-heading"><i className={`bi ${sectionIcon(key)}`} aria-hidden="true" />{t(`project_detail_${key}`)}</h3>;
   return (
     <dialog ref={ref} data-lenis-prevent className={`project-preview${closing ? ' is-closing' : ''}`} aria-labelledby="project-preview-title" onCancel={event => { event.preventDefault(); close(); }} onClick={event => { if (event.target === event.currentTarget) close(); }}>
       <div className="project-preview-shell">
         <header className="project-preview-header">
-          <span>{t('project_detail_header')}</span>
+          <span><i className="bi bi-window-stack" aria-hidden="true" />{t('project_detail_header')}</span>
           
           <button ref={closeRef} type="button" className="project-preview-close" onClick={close} aria-label={t('portfolio_close')}><i className="bi bi-x-lg" aria-hidden="true" /></button>
         </header>
-        {sections.length > 1 && <nav ref={navRef} {...navDrag} data-lenis-prevent-touch className="project-preview-nav" aria-label={t('project_detail_header')}>{sections.map((id) => <button key={id} type="button" aria-current={activeSection === id ? 'location' : undefined} className={activeSection === id ? 'active' : undefined} onClick={() => navigate(id)}>{t(`project_detail_${id}`)}</button>)}</nav>}
+        {sections.length > 1 && <nav ref={navRef} {...navDrag} data-lenis-prevent-touch className="project-preview-nav" aria-label={t('project_detail_header')}>{sections.map((id) => <button key={id} type="button" aria-current={activeSection === id ? 'location' : undefined} className={activeSection === id ? 'active' : undefined} onClick={() => navigate(id)}><i className={`bi ${sectionIcon(id)}`} aria-hidden="true" />{t(`project_detail_${id}`)}</button>)}</nav>}
         <div className="project-preview-progress" role="progressbar" aria-label={t('reading_progress')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
           <div className="project-preview-progress-fill" style={{ clipPath: `inset(0 ${100 - progress}% 0 0)` }} />
         </div>

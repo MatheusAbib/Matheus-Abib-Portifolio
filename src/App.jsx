@@ -6,7 +6,6 @@ import ScrollTop from './components/shared/ScrollTop';
 import { TranslationProvider } from './hooks/useTranslation';
 import { LenisProvider } from './hooks/useLenis';
 import './styles/main.css';
-import './styles/editorial.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
 function App() {

@@ -1,7 +1,0 @@
-
-@keyframes revealTone{from{clip-path:circle(0 at var(--wave-x) var(--wave-y))}to{clip-path:circle(150vmax at var(--wave-x) var(--wave-y))}}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal;}
-::view-transition-new(root){animation:revealTone .65s cubic-bezier(.4,0,.16,1) both;}
-@media(prefers-reduced-motion:reduce){
- #publicacao .section-waves-enhanced::before,::view-transition-new(root){animation:none;}
-}

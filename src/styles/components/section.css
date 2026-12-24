@@ -3,23 +3,23 @@
   --section-dark: #191919;
 }
 
-#sobre-mim, .about-section {
+#sobre-mim {
   --section-tone: #777777;
   --section-dark: #222222;
 }
 
-#journey, .journey-section {
+#journey {
   --section-tone: #777777;
   --section-dark: #1c1c1c;
 }
 
-#skills, .skills-section, .hard-skills-section {
+#skills, .skills-section {
   --section-tone: #777777;
   --section-dark: #252525;
   background-color: color-mix(in srgb, var(--background-color) 92%, #73794e 8%);
 }
 
-#publicacao, .publicacao-section {
+#publicacao {
   --section-tone: #777777;
   --section-dark: #242424;
 }
@@ -34,14 +34,12 @@
   --section-dark: #222222;
 }
 
-.hero,
-.section {
+.hero, .section {
   --background-color: var(--section-dark, #191919);
   --section-decoration: color-mix(in srgb, var(--section-tone, #777777) 25%, var(--hairline));
 }
 
-[data-theme="light"] .hero,
-[data-theme="light"] .section {
+[data-theme="light"] .hero, [data-theme="light"] .section {
   --background-color: color-mix(in srgb, var(--ink) 95%, var(--section-tone, #777777) 5%);
 }
 
@@ -123,16 +121,162 @@
     padding-block: 48px;
     scroll-margin-top: 80px;
   }
-}
 
+}
 @media (max-width: 768px) {
   .section {
     padding-block: 40px;
   }
-}
 
+}
 @media (max-width: 420px) {
   .container {
     padding-inline: 4% !important;
   }
+
+}
+#portfolio .section-rail {
+  left: calc(1.5vw + var(--edge,0%));
+}
+
+.back-home {
+  position: fixed;
+  bottom: calc(22px + env(safe-area-inset-bottom,0px));
+  right: clamp(14px,2vw,34px);
+  z-index: 980;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--ink);
+  box-shadow: 0 4px 16px #1919111c;
+  font-size: 21px;
+  transition: transform .2s;
+}
+
+@media (hover: hover) and (min-width: 769px) and (pointer: fine) {
+  .back-home:hover {
+    transform: translateY(-3px);
+  }
+
+}
+body:has(dialog[open]) .back-home {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .section-rail, #portfolio .section-rail {
+    left: 1vw;
+  }
+
+  .back-home {
+    width: 40px;
+    height: 40px;
+    right: 10px;
+    bottom: calc(14px + env(safe-area-inset-bottom,0px));
+  }
+
+}
+.section-rail {
+  position: absolute;
+  inset: var(--pad) auto var(--pad) 1.5vw;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.section-rail .section-sticky-label {
+  position: sticky;
+  top: 110px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  writing-mode: vertical-rl;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  font: 600 .75rem/1 var(--heading-font);
+  color: var(--fg-muted);
+}
+
+.section-rail .section-sticky-label::before {
+  display: none;
+}
+
+.section-rail span {
+  font-family: var(--mono-font);
+  color: var(--accent-color);
+}
+
+.section-rail span::after {
+  content: "";
+  display: inline-block;
+  height: 28px;
+  width: 1px;
+  vertical-align: middle;
+  margin-top: 10px;
+  background: currentColor;
+}
+
+@media (max-width: 900px) {
+  .section-rail .section-sticky-label {
+    font-size: .65rem;
+    top: 88px;
+  }
+
+}
+@media (max-width: 600px) {
+  .section-rail .section-sticky-label {
+    letter-spacing: .04em;
+    font-size: .59rem;
+  }
+
+}
+@media (max-width: 768px) {
+  .section-rail .section-sticky-label {
+    top: 140px;
+    font-size: .62rem;
+    gap: 9px;
+  }
+
+  .section-rail span::after {
+    height: 22px;
+    margin-top: 8px;
+  }
+
+  main .section-rail {
+    display: none;
+  }
+
+}
+main .section-title, #hero-name {
+  display: block;
+  margin: 0;
+  font: 700 clamp(2.5rem,5.1vw,4.8rem)/1.08 var(--heading-font);
+  letter-spacing: -.058em;
+  color: var(--fg);
+  text-wrap: balance;
+}
+
+main :is(.section-title,#hero-name) em {
+  font: italic 400 1.12em/.98 var(--display);
+  letter-spacing: -.032em;
+  color: var(--accent-color);
+}
+
+main .sheet p:not(.kicker), .intro-copy>p:not(.kicker) {
+  color: var(--fg-muted);
+  font-size: clamp(1rem,1.24vw,1.17rem);
+  line-height: 1.72;
+  margin: 1em 0;
+  text-wrap: pretty;
+}
+
+body .ed-wrap, main .section>.section-container, main .work-stage>.section-container {
+  box-sizing: border-box;
+  width: 89%!important;
+  max-width: 1320px!important;
+  margin-inline: auto;
+  padding-inline: 0!important;
 }

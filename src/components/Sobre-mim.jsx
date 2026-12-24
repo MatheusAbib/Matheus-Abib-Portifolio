@@ -1,3 +1,4 @@
+import SocialLinks from './shared/SocialLinks';
 import SectionLabel from './shared/SectionLabel';
 import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
@@ -9,7 +10,7 @@ export default function About(){
     <SectionLabel sectionId="sobre-mim"/>
     <div className="ed-wrap">
 
-      <h2 id="story" className="section-title">{en?'Before I design a screen, I want to understand ':'Antes de desenhar uma tela, quero entender '}<em>{en?'who will use it.':'quem vai usar.'}</em></h2>
+      <h2 id="story" className="section-title">{en?'A little ':'Um pouco '}<em>{en?'about me.':'sobre mim.'}</em></h2>
       <div className="bio">
         <div className="bio-topics">
           <div className="bio-topic">
@@ -40,6 +41,7 @@ export default function About(){
           <div><i className="bi bi-translate" aria-hidden="true"/><div><strong>{t('profile_languages')}</strong>
             <dl>{[[en?'Portuguese':'Português',en?'Native':'Nativo'],[en?'English':'Inglês','C1'],[en?'Italian':'Italiano','A2']].map(([name,level])=><div key={name}><dt>{name}</dt><dd>{level}</dd></div>)}</dl>
           </div></div>
+          <SocialLinks className="profile-socials" />
         </aside>
       </div>
     </div>

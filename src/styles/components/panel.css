@@ -35,7 +35,8 @@
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
-.portfolio-panel-title { font-family: var(--heading-font);
+.portfolio-panel-title {
+  font-family: var(--heading-font);
   margin: 0;
   min-width: 0;
   color: var(--heading-color);
@@ -43,7 +44,6 @@
   font-weight: var(--weight-semibold);
   line-height: 1.35;
   overflow-wrap: anywhere;
-  
 }
 
 @media (max-width: 480px) {
@@ -55,4 +55,5 @@
     flex-basis: 55px;
     width: 55px;
   }
+
 }

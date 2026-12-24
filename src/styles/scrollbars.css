@@ -1,33 +1,22 @@
-html,
-body,
-body *,
-body *::before,
-body *::after {
-    scrollbar-width: thin !important;
+html, body, body *, body *::before, body *::after {
+  scrollbar-width: thin !important;
 }
 
 @supports selector(::-webkit-scrollbar) {
-    html,
-    body,
-    body *,
-    body *::before,
-    body *::after {
-        scrollbar-width: auto !important;
-        scrollbar-color: auto !important;
-    }
+  html, body, body *, body *::before, body *::after {
+    scrollbar-width: auto !important;
+    scrollbar-color: auto !important;
+  }
 
-    html::-webkit-scrollbar,
-    body::-webkit-scrollbar,
-    body *::-webkit-scrollbar {
-        width: 4px !important;
-        height: 4px !important;
-    }
+  html::-webkit-scrollbar, body::-webkit-scrollbar, body *::-webkit-scrollbar {
+    width: 4px !important;
+    height: 4px !important;
+  }
 
-    html::-webkit-scrollbar-thumb,
-    body::-webkit-scrollbar-thumb,
-    body *::-webkit-scrollbar-thumb {
-        border: 0 !important;
-        border-radius: 8px !important;
-        min-width: 0 !important;
-    }
+  html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb, body *::-webkit-scrollbar-thumb {
+    border: 0 !important;
+    border-radius: 8px !important;
+    min-width: 0 !important;
+  }
+
 }

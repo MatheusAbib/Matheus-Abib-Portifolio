@@ -1,13 +1,12 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from '../../hooks/useTranslation';
-import '../../styles/components/curriculum.css';
 
 export const CURRICULA = [
   { key: 'cv_portuguese', href: '/assets/CV/matheus_abib_curriculo.pdf', icon: 'bi-flag' },
   { key: 'cv_english', href: '/assets/CV/matheus_abib_resume.pdf', icon: 'bi-globe2' }
 ];
 
-const CurriculumDropdown = ({ direction = "up", visible = true, openOnHover = true, fullLabel = false }) => {
+const CurriculumDropdown = ({ direction = "up", visible = true, openOnHover = true, fullLabel = false, showDownloadIcon = true }) => {
   const { t, language } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const optionsId = useId();
@@ -62,7 +61,7 @@ const CurriculumDropdown = ({ direction = "up", visible = true, openOnHover = tr
         aria-expanded={isOpen}
         aria-controls={isOpen ? optionsId : undefined}
       >
-        <i className="bi bi-download" aria-hidden="true" />
+        {showDownloadIcon && <i className="bi bi-download" aria-hidden="true" />}
         {fullLabel ? (
           <span>{language === 'en' ? 'Resume' : 'Currículo'}</span>
         ) : (

@@ -186,7 +186,7 @@ const Header = ({theme, onCertificates}) => {
 
           <div className="header-actions">
             <ThemeSwitch theme={theme} />
-            <CurriculumDropdown openOnHover direction="down" visible={scrolled && !mobileNavActive} />
+            <CurriculumDropdown showDownloadIcon={false} openOnHover direction="down" visible={scrolled && !mobileNavActive} />
 
             <button
               type="button"
@@ -221,7 +221,7 @@ const Header = ({theme, onCertificates}) => {
                   <div className="header-menu-documents">
                     <span className="header-menu-label">{language === 'en' ? 'Documents' : 'Documentos'}</span>
                     <div className="header-menu-curriculum">
-  <CurriculumDropdown direction="down" openOnHover={false} />
+  <CurriculumDropdown showDownloadIcon={false} direction="down" openOnHover={false} />
 </div>
                     <button type="button" className="header-menu-document" aria-haspopup="dialog" onClick={() => { menuButtonRef.current?.focus(); closeMenus(); onCertificates(); }}>
                       <i className="bi bi-award" aria-hidden="true" />

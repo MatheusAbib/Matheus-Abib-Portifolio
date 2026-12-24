@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
-import '../styles/components/image-zoom.css';
 
-const frames = '.portfolio-project-image, .certificate-image, .project-gallery-image, .project-detail-diagram-button, .image-preview-zoom-frame';
+const frames = '.certificate-image, .project-gallery-image, .project-detail-diagram-button, .image-preview-zoom-frame';
 
 export default function useImageZoom() {
   useEffect(() => {

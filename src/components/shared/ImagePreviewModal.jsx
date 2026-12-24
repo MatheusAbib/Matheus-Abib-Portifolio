@@ -1,5 +1,4 @@
 import React, { useLayoutEffect, useEffect, useRef, useState, useId } from 'react';
-import '../../styles/components/image-preview-modal.css';
 
 export default function ImagePreviewModal({ title, closeLabel, onClose, children, infoTitle, subtitle, href, linkLabel, controls, nested = false }) {
   const dialog = useRef(null);

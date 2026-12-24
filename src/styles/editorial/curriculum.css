@@ -1,3 +1,0 @@
-
-body .curriculum-dropdown .curriculum-options::before{content:"";position:absolute;inset:auto -1px 100%;height:calc(.5rem + 3px);}
-body .curriculum-dropdown--up .curriculum-options::before{top:100%;bottom:auto;}

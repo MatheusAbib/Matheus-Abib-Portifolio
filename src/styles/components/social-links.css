@@ -1,0 +1,35 @@
+.social-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 12px;
+  color: var(--fg) !important;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  font-size: .85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background .2s, border-color .2s;
+}
+
+.social-links a i {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+@media (hover: hover) and (min-width: 769px) and (pointer: fine) {
+  .social-links a:hover {
+    background: color-mix(in srgb, var(--accent-color) 8%, transparent);
+    border-color: var(--accent-color);
+  }
+
+}

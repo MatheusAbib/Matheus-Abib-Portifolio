@@ -327,11 +327,11 @@ const Inicio = ({theme}) => {
           ).map(item => <li key={item}>{item}</li>)}
         </ul>
         <div className="hero-actions">
-          <button className="ed-button" type="button" onClick={()=>scrollToSection('portfolio')}>{en?'View my work':'Ver projetos'} <i className="bi bi-arrow-down-right" /></button>
           <CurriculumDropdown direction="down" />
           <button type="button" className="intro-contact" onClick={()=>scrollToSection('form-section')}>
             <i className="bi bi-envelope" aria-hidden="true"/> {t('menu_contact')}
           </button>
+          <button className="ed-button" type="button" onClick={()=>scrollToSection('portfolio')}>{en?'View my work':'Ver projetos'} <i className="bi bi-arrow-down-right" /></button>
         </div>
       </div>
     </div>

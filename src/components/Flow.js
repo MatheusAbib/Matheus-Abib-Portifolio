@@ -3,7 +3,6 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { useTranslation } from '../hooks/useTranslation';
-import '../styles/motion.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
