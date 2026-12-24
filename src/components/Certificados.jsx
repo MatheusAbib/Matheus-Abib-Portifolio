@@ -162,6 +162,7 @@ const Certificates = ({ onClose }) => {
 
     document.body.style.overflow = 'hidden';
     element.showModal();
+    element.querySelector('[data-dialog-heading]')?.focus({ preventScroll: true });
 
     return () => {
       element.close();
@@ -199,7 +200,7 @@ const Certificates = ({ onClose }) => {
     >
       <div className="cert-gallery">
         <header className="cert-gallery-header">
-          <h3 id="cert-heading">
+          <h3 id="cert-heading" tabIndex={-1} data-dialog-heading>
             {en ? 'Certificates and diplomas' : 'Certificados e diplomas'}
           </h3>
 
@@ -208,7 +209,7 @@ const Certificates = ({ onClose }) => {
             className="cert-dismiss"
             onClick={onClose}
             aria-label={t('cert_close')}
-            autoFocus
+            
           >
             <i className="bi bi-x-lg" aria-hidden="true" />
           </button>

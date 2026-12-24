@@ -45,7 +45,7 @@ export default function ProjectPreview({ project, onClose }) {
   const navDrag = useDragScroll();
   const [activeSection, setActiveSection] = useState('');
   const [progress, setProgress] = useState(0);
-  const closeRef = useRef(null);
+  
   const scrollRef = useRef(null);
   const selectedProjectSection = useRef(null);
   const timer = useRef(null);
@@ -74,7 +74,7 @@ export default function ProjectPreview({ project, onClose }) {
     return rank(a) - rank(b);
   });
   const sections = sectionGroups.map(group => group.id);
-  usePreviewLock(ref, closeRef, timer);
+  usePreviewLock(ref, timer);
   useEffect(() => {
     const scroll = scrollRef.current;
     const elements = Array.from(scroll.querySelectorAll('[data-project-section]'));
@@ -154,9 +154,9 @@ export default function ProjectPreview({ project, onClose }) {
     <dialog ref={ref} data-lenis-prevent className={`project-preview${closing ? ' is-closing' : ''}`} aria-labelledby="project-preview-title" onCancel={event => { event.preventDefault(); close(); }} onClick={event => { if (event.target === event.currentTarget) close(); }}>
       <div className="project-preview-shell">
         <header className="project-preview-header">
-          <span><i className="bi bi-window-stack" aria-hidden="true" />{t('project_detail_header')}</span>
+          <span tabIndex={-1} data-dialog-heading><i className="bi bi-window-stack" aria-hidden="true" />{t('project_detail_header')}</span>
           
-          <button ref={closeRef} type="button" className="project-preview-close" onClick={close} aria-label={t('portfolio_close')}><i className="bi bi-x-lg" aria-hidden="true" /></button>
+          <button type="button" className="project-preview-close" onClick={close} aria-label={t('portfolio_close')}><i className="bi bi-x-lg" aria-hidden="true" /></button>
         </header>
         {sections.length > 1 && <nav ref={navRef} {...navDrag} data-lenis-prevent-touch className="project-preview-nav" aria-label={t('project_detail_header')}>{sections.map((id) => <button key={id} type="button" aria-current={activeSection === id ? 'location' : undefined} className={activeSection === id ? 'active' : undefined} onClick={() => navigate(id)}><i className={`bi ${sectionIcon(id)}`} aria-hidden="true" />{t(`project_detail_${id}`)}</button>)}</nav>}
         <div className="project-preview-progress" role="progressbar" aria-label={t('reading_progress')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>

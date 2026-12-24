@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react';
 import { useLenis } from '../../hooks/useLenis';
 
-export default function usePreviewLock(ref, closeRef, timer) {
+export default function usePreviewLock(ref, timer) {
   const lenis = useLenis();
 
   useLayoutEffect(() => {
@@ -27,7 +27,7 @@ export default function usePreviewLock(ref, closeRef, timer) {
       overscrollBehavior: 'none'
     });
     dialog.showModal();
-    closeRef.current?.focus({ preventScroll: true });
+    dialog.querySelector('[data-dialog-heading]')?.focus({ preventScroll: true });
 
     const allowNative = event => event.stopPropagation();
     const preventOutside = event => {
@@ -55,5 +55,5 @@ export default function usePreviewLock(ref, closeRef, timer) {
       lenis?.scrollTo(y, { immediate: true, force: true });
       root.style.cssText = rootStyle;
     };
-  }, [ref, closeRef, timer, lenis]);
+  }, [ref, timer, lenis]);
 }

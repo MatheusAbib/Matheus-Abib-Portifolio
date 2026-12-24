@@ -322,3 +322,8 @@ main .section, main #form-section.contact-section, main #hero.hero {
   }
 
 }
+
+
+dialog [data-dialog-heading]:focus {
+  outline: none;
+}

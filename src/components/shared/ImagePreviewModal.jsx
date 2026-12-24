@@ -13,6 +13,7 @@ export default function ImagePreviewModal({ title, closeLabel, onClose, children
     const previous = document.body.style.overflow;
     if (!nested) document.body.style.overflow = 'hidden';
     element.showModal();
+    element.querySelector('[data-dialog-heading]')?.focus({ preventScroll: true });
     return () => {
       element.close();
       if (!nested) document.body.style.overflow = previous;
@@ -33,10 +34,10 @@ export default function ImagePreviewModal({ title, closeLabel, onClose, children
     <dialog ref={dialog} data-lenis-prevent className={`image-preview-modal${nested ? ' project-gallery-lightbox' : ''}${closing ? ' is-closing' : ''}`} aria-labelledby={id} onCancel={event => { event.preventDefault(); event.stopPropagation(); close(); }} onClick={event => { event.stopPropagation(); if (event.target === event.currentTarget) close(); }}>
       <div className="image-preview-modal-inner">
         <header className="image-preview-modal-header">
-          <h3 id={id}>{title}</h3>
+          <h3 id={id} tabIndex={-1} data-dialog-heading>{title}</h3>
           <div className="image-preview-modal-actions">
             <span className="image-preview-modal-signature" aria-hidden="true" />
-            <button type="button" onClick={close} aria-label={closeLabel} autoFocus><i className="bi bi-x-lg" aria-hidden="true" /></button>
+            <button type="button" onClick={close} aria-label={closeLabel}><i className="bi bi-x-lg" aria-hidden="true" /></button>
           </div>
         </header>
         <div className="image-preview-modal-viewer"><div className="image-preview-zoom-frame">{children}</div></div>
