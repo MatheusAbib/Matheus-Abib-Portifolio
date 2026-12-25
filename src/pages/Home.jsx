@@ -42,8 +42,8 @@ const Home = () => {
       <main>
         <Inicio theme={theme} />
         <SobreMim />
-        <Portfolio />
         <Numbers />
+        <Portfolio />
         <Trajetoria onCertificates={openCertificates} />
         <HardSkills />
         <Publicacao />
@@ -56,4 +56,3 @@ const Home = () => {
 };
 
 export default Home;
-

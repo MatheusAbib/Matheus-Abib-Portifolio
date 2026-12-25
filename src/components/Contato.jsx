@@ -46,9 +46,7 @@ const ContactForm = () => {
   const [formData, setFormData] = useState(initialFormData);
   const [fieldErrors, setFieldErrors] = useState(initialFieldErrors);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [responseMessage, setResponseMessage] = useState('');
-  const [responseType, setResponseType] = useState('');
-  const [showNotification, setShowNotification] = useState(false);
+  const [notification, setNotification] = useState(null);
 
   const notificationTimeoutRef = useRef(null);
 
@@ -85,9 +83,14 @@ const ContactForm = () => {
     (field) => !validateField(field, formData[field])
   );
 
-  const clearResponse = () => {
-    setResponseMessage('');
-    setResponseType('');
+  const notify = (message, type = 'success') => {
+    clearTimeout(notificationTimeoutRef.current);
+    setNotification({ message, type });
+
+    notificationTimeoutRef.current = setTimeout(() => {
+      setNotification(null);
+      notificationTimeoutRef.current = null;
+    }, 5000);
   };
 
   const handleChange = (event) => {
@@ -102,10 +105,6 @@ const ContactForm = () => {
       ...previous,
       [name]: previous[name] ? validateField(name, value) : ''
     }));
-
-    if (responseMessage) {
-      clearResponse();
-    }
   };
 
   const handleBlur = (event) => {
@@ -137,13 +136,12 @@ const ContactForm = () => {
     }
 
     if (!validateForm()) {
-      setResponseMessage('form_invalid');
-      setResponseType('error');
+      notify('form_invalid', 'error');
       return;
     }
 
     setIsSubmitting(true);
-    clearResponse();
+
 
     try {
       const response = await fetch('/', {
@@ -161,15 +159,11 @@ const ContactForm = () => {
         throw new Error('Erro ao enviar formulário');
       }
 
-      setResponseMessage('form_success');
-      setResponseType('success');
+      notify('form_success');
       setFormData({ ...initialFormData });
       setFieldErrors({ ...initialFieldErrors });
     } catch (error) {
-      setResponseMessage(
-        'form_error'
-      );
-      setResponseType('error');
+      notify('form_error', 'error');
     } finally {
       setIsSubmitting(false);
     }
@@ -179,15 +173,7 @@ const ContactForm = () => {
     try {
       await navigator.clipboard.writeText('matheus.abib.ma@gmail.com');
 
-      setShowNotification(true);
-
-      if (notificationTimeoutRef.current) {
-        clearTimeout(notificationTimeoutRef.current);
-      }
-
-      notificationTimeoutRef.current = setTimeout(() => {
-        setShowNotification(false);
-      }, 5000);
+      notify('email_copied');
     } catch (error) {
       console.error('Clipboard unavailable', error);
     }
@@ -222,22 +208,20 @@ const ContactForm = () => {
     );
   };
 
-  const overlay = showNotification && (
+  const overlay = notification && (
     <div
-      className="portfolio-email-toast show"
-      role="status"
-      aria-live="polite"
+      className={`portfolio-email-toast ${notification.type}`}
+      role={notification.type === 'error' ? 'alert' : 'status'}
+      aria-live={notification.type === 'error' ? 'assertive' : 'polite'}
     >
       <i
-        className="bi bi-check-circle-fill"
+        className={`bi ${notification.type === 'error' ? 'bi-exclamation-circle-fill' : 'bi-check-circle-fill'}`}
         aria-hidden="true"
-      ></i>
-
-      <span data-translate="email_copied">
-        {t('email_copied')}
-      </span>
+      />
+      <span>{t(notification.message)}</span>
     </div>
   );
+
 
   return (
     <section id="form-section" className="sheet contact-section" aria-labelledby="invitation">
@@ -471,29 +455,6 @@ const ContactForm = () => {
                   </>
                 )}
               </button>
-
-              {responseMessage && (
-                <div
-                  className={`form-response ${responseType}`}
-                  role={responseType === 'error' ? 'alert' : 'status'}
-                  aria-live={responseType === 'error' ? 'assertive' : 'polite'}
-                >
-                  <span className="form-response-icon">
-                    <i
-                      className={
-                        responseType === 'success'
-                          ? 'bi bi-check-circle'
-                          : 'bi bi-exclamation-circle'
-                      }
-                      aria-hidden="true"
-                    ></i>
-                  </span>
-
-                  <span className="form-response-text">
-                    {t(responseMessage)}
-                  </span>
-                </div>
-              )}
             </form>
           </section>
         </div>
@@ -504,4 +465,3 @@ const ContactForm = () => {
 };
 
 export default ContactForm;
-

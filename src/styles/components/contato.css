@@ -178,60 +178,12 @@
   animation: contactSpin 0.8s linear infinite;
 }
 
-.contact-form .form-response {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.85rem;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  margin: 0;
-  padding: 1rem 1.1rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  font-family: var(--default-font);
-  font-size: var(--type-notice);
-  font-weight: var(--weight-medium);
-  line-height: 1.7;
-  text-align: left;
-  animation: contactResponseIn 0.3s ease both;
-}
 
-.contact-form .form-response.success {
-  background: rgba(167, 170, 99, 0.1);
-  border-color: rgba(167, 170, 99, 0.4);
-  color: var(--accent-color);
-}
 
-.contact-form .form-response.error {
-  background: rgba(225, 128, 130, 0.08);
-  border-color: rgba(225, 128, 130, 0.35);
-  color: var(--red-soft);
-}
 
-.contact-form .form-response-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-}
 
-.contact-form .form-response-icon i {
-  font-size: 1.15rem;
-  line-height: 1;
-}
 
-.contact-form .form-response-text {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
 
-.contact-form .form-response:empty {
-  display: none;
-}
 
 .contact-form .form-input:focus-visible, .contact-form .submit-btn:focus-visible {
   outline: 2px solid var(--accent-color);
@@ -279,6 +231,16 @@
   line-height: 1;
 }
 
+.portfolio-email-toast.error {
+  background: #f1d8d6;
+  border-color: #c88b8d;
+  color: #753236;
+}
+
+.portfolio-email-toast.error i {
+  color: #963f43;
+}
+
 .portfolio-email-toast span {
   display: block;
   margin: 0;
@@ -286,30 +248,10 @@
   line-height: 1.4;
 }
 
-[data-theme="light"] .contact-form .form-response.success {
-  background: rgba(138, 141, 79, 0.08);
-  border-color: rgba(138, 141, 79, 0.3);
-  color: #626536;
-}
 
-[data-theme="light"] .contact-form .form-response.error {
-  background: rgba(134, 56, 58, 0.06);
-  border-color: rgba(134, 56, 58, 0.25);
-  color: #a33f45;
-}
 
 @keyframes contactSpin {to {
     transform: rotate(360deg);
-  }}
-
-@keyframes contactResponseIn {from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }}
 
 @media (max-width: 992px) {
@@ -385,11 +327,6 @@
     font-size: var(--type-button);
   }
 
-  .contact-form .form-response {
-    gap: 0.65rem;
-    padding: 0.85rem;
-    font-size: var(--type-notice);
-  }
 
 }
 @media (max-width: 360px) {
