@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../../hooks/useTranslation';
 import Panel from '../shared/Panel';
 import Badge, { BadgeGroup } from '../shared/Badge';
-import { CATEGORY_KEYS } from './projectData';
+import { CATEGORY_KEYS, PROJECT_ART } from './projectData';
 import { PROJECT_DETAILS } from './details';
 import usePreviewLock from './usePreviewLock';
 import ProjectGallery from './sections/ProjectGallery';
@@ -164,7 +164,7 @@ export default function ProjectPreview({ project, onClose }) {
         </div>
         <div ref={scrollRef} data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch className="project-preview-scroll">
           <div className="project-preview-main">
-            <div className="project-preview-intro">
+            <div className={`project-preview-intro project-art cover-${project.id}`} style={{ "--paper": PROJECT_ART[project.id]?.[0] || "#d0cabc" }}>
               <div className="project-preview-identity">
                 {logo && failedLogo !== logo && <div className="project-preview-logo-frame"><ProjectSkeletonImage className="project-preview-logo" src={logo} alt="" onError={() => setFailedLogo(logo)} /></div>}
                 <div className="project-preview-identity-text">

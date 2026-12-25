@@ -208,3 +208,12 @@ export const CATEGORY_KEYS = {
   Sistema: 'category_system'
 };
 
+
+
+export const PROJECT_ART={
+  9:['#b9c9a6','florenza/identificacao.webp'],
+  15:['#dfb69e','imperatore/login.webp','imperatore/insumos.webp'],
+  3:['#a5cfcc','desfumo/acompanhamento-pessoal.webp'],
+  2:['#c1c7de','organizador-arquivos/login02.png'],11:['#b5a2cd','uno/partida.png'],0:['#dfc58d'],6:['#adbfd0'],1:['#e1b29d'],
+  8:['#edd0c8','gataria/catalogo.png'],7:['#c48168','yummy-lamen/cardapio.png'],10:['#b4c7af'],12:['#acaccd','tocador-de-musica/album.png'],14:['#d3c5ac']
+};

@@ -36,5 +36,4 @@ body .flow-progress i {
   #publicacao .section-waves-enhanced::before, ::view-transition-new(root) {
     animation: none;
   }
-
 }

@@ -144,11 +144,6 @@
   line-height: 1.5;
 }
 
-.timeline-row summary>i {
-  font: 400 2rem/1 var(--heading-font);
-  text-align: center;
-  color: var(--accent-color);
-}
 
 .timeline-row[open] summary>i {
   transform: rotate(45deg);
@@ -214,13 +209,33 @@
   color: var(--accent-color);
 }
 
-.timeline-row summary>i {
-  border-radius: 50%;
-  background: var(--surface-1);
-  height: 36px;
+.timeline-row summary > i {
+  position: relative;
   display: grid;
   place-items: center;
-  transition: transform .2s;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface-1);
+  color: var(--accent-color);
+  font-size: 0;
+  align-self: center;
+  transform-origin: center;
+  transition: transform .3s ease;
+}
+
+.timeline-row summary > i::before,
+.timeline-row summary > i::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.timeline-row summary > i::after {
+  transform: rotate(90deg);
 }
 
 .timeline-row[open] summary strong {
