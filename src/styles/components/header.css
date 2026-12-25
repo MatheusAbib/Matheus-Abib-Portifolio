@@ -33,8 +33,8 @@
   width: 34px;
   height: 27px;
   background: var(--fg);
-  -webkit-mask: url("../../assets/header-mark.png") center/contain no-repeat;
-  mask: url("../../assets/header-mark.png") center/contain no-repeat;
+  -webkit-mask: var(--header-mark-image) center/contain no-repeat;
+  mask: var(--header-mark-image) center/contain no-repeat;
 }
 
 #header.header.scrolled .header-actions {
